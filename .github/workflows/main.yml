@@ -31,13 +31,13 @@ jobs:
       # 1. Checkout
       # ═══════════════════════════════════════════════════
       - name: Checkout code
-        uses: actions/checkout@v4      # ✅ v4 (v5 અસ્તિત્વમાં નથી)
+        uses: actions/checkout@v5      # ✅ v4 (v5 અસ્તિત્વમાં નથી)
 
       # ═══════════════════════════════════════════════════
       # 2. Python setup
       # ═══════════════════════════════════════════════════
       - name: Set up Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v6
         with:
           python-version: '3.10'
           cache: 'pip'
