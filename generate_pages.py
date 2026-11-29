@@ -554,10 +554,8 @@ def main():
     print(f"📰 કુલ {len(news_list)} ન્યૂઝ મળ્યા")
     top_news = news_list[:MAX_NEWS]
 
-    if os.path.exists('news'):
-        old_files = glob.glob('news/*.html')
-        for f in old_files: os.remove(f)
-        print(f"🧹 {len(old_files)} જૂની files સાફ કરી")
+    # 🛑 (અહીં પહેલા ફાઇલો ડિલીટ કરવાનો કોડ હતો, જે આપણે કાઢી નાખ્યો છે)
+    # હવે જૂની ફાઇલો ડિલીટ નહીં થાય, જેથી લિંક્સ કાયમ ચાલુ રહે.
 
     generated = []
     for i, news in enumerate(top_news):
