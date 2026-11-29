@@ -1,6 +1,76 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
   <url>
+    <loc>https://mybharatnews.github.io/bharatnews/news/market-news-df2c652cea11.html</loc>
+    <lastmod>2026-11-29</lastmod>
+    <news:news>
+      <news:publication><news:name>भारत न्यूज़</news:name><news:language>hi</news:language></news:publication>
+      <news:publication_date>2026-11-29T13:29:00+05:30</news:publication_date>
+      <news:title>भारत ने फ़ॉस्फ़ेटिक उर्वरकों के आयात में कटौती करने के लिए नई क्षमता पर दाँव लगाया है</news:title>
+      <news:keywords>share market, stock market, sensex, nifty, business</news:keywords>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://mybharatnews.github.io/bharatnews/news/market-news-71d8037e9675.html</loc>
+    <lastmod>2026-11-29</lastmod>
+    <news:news>
+      <news:publication><news:name>भारत न्यूज़</news:name><news:language>hi</news:language></news:publication>
+      <news:publication_date>2026-11-29T13:30:00+05:30</news:publication_date>
+      <news:title>सरकारी स्वामित्व वाली ईईएसएल की इंडक्शन कुकटॉप योजना का लक्ष्य छोटे व्यवसाय हैं; आंध्र प्रदेश, पश्चिम बंगाल, ब</news:title>
+      <news:keywords>share market, stock market, sensex, nifty, business</news:keywords>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://mybharatnews.github.io/bharatnews/news/market-news-d4a379c3db9b.html</loc>
+    <lastmod>2026-11-29</lastmod>
+    <news:news>
+      <news:publication><news:name>भारत न्यूज़</news:name><news:language>hi</news:language></news:publication>
+      <news:publication_date>2026-11-29T13:30:00+05:30</news:publication_date>
+      <news:title>MS धोनी रांची में एक और घर बनाने की योजना बना रहे हैं; इस बीच, यहाँ पर उनकी ₹6 करोड़ की कीमत वाली, 7 एकड़ में </news:title>
+      <news:keywords>share market, stock market, sensex, nifty, business</news:keywords>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://mybharatnews.github.io/bharatnews/news/market-news-cd13b71bb159.html</loc>
+    <lastmod>2026-11-29</lastmod>
+    <news:news>
+      <news:publication><news:name>भारत न्यूज़</news:name><news:language>hi</news:language></news:publication>
+      <news:publication_date>2026-11-29T13:30:00+05:30</news:publication_date>
+      <news:title>RBI दिसंबर की पॉलिसी में 50 bps की दर से ब्याज दरों में बढ़ोतरी कर सकता है: SBI रिसर्च</news:title>
+      <news:keywords>share market, stock market, sensex, nifty, business</news:keywords>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://mybharatnews.github.io/bharatnews/news/market-news-0fd14c0961d8.html</loc>
+    <lastmod>2026-11-29</lastmod>
+    <news:news>
+      <news:publication><news:name>भारत न्यूज़</news:name><news:language>hi</news:language></news:publication>
+      <news:publication_date>2026-11-29T13:30:00+05:30</news:publication_date>
+      <news:title>BSE, हिंदुस्तान जिंक उन 5 शेयरों में शामिल हैं, जिनका रेवेन्यू 1 साल में 170% तक बढ़ा है। विवरण देखें</news:title>
+      <news:keywords>share market, stock market, sensex, nifty, business</news:keywords>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://mybharatnews.github.io/bharatnews/news/market-news-7ebf97758180.html</loc>
+    <lastmod>2026-11-29</lastmod>
+    <news:news>
+      <news:publication><news:name>भारत न्यूज़</news:name><news:language>hi</news:language></news:publication>
+      <news:publication_date>2026-11-29T13:30:00+05:30</news:publication_date>
+      <news:title>इस महीने दुनिया के सबसे अच्छे शेयर बाज़ार में विकल्पों से संदेह की झलक मिलती है</news:title>
+      <news:keywords>share market, stock market, sensex, nifty, business</news:keywords>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://mybharatnews.github.io/bharatnews/news/market-news-574dc76dae72.html</loc>
+    <lastmod>2026-11-29</lastmod>
+    <news:news>
+      <news:publication><news:name>भारत न्यूज़</news:name><news:language>hi</news:language></news:publication>
+      <news:publication_date>2026-11-29T13:30:00+05:30</news:publication_date>
+      <news:title>रिफाइनर से लेकर होटल तक: जेफ़रीज़ के मुताबिक ये 7 अनजाने स्टॉक 28% तक रिटर्न दे सकते हैं, इन्हें खरीदें</news:title>
+      <news:keywords>share market, stock market, sensex, nifty, business</news:keywords>
+    </news:news>
+  </url>
+  <url>
     <loc>https://mybharatnews.github.io/bharatnews/news/market-news-0a4f7ee93322.html</loc>
     <lastmod>2026-11-29</lastmod>
     <news:news>
@@ -227,76 +297,6 @@
       <news:publication><news:name>भारत न्यूज़</news:name><news:language>hi</news:language></news:publication>
       <news:publication_date>2026-11-29T02:28:00+05:30</news:publication_date>
       <news:title>कोरियाई शेयरों में 116% की उछाल के बाद अब गिरावट का दौर शुरू हुआ है, जिसकी तुलना बहुत कम मामलों से की जा सकती </news:title>
-      <news:keywords>share market, stock market, sensex, nifty, business</news:keywords>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://mybharatnews.github.io/bharatnews/news/market-news-8832d6c40dd1.html</loc>
-    <lastmod>2026-11-29</lastmod>
-    <news:news>
-      <news:publication><news:name>भारत न्यूज़</news:name><news:language>hi</news:language></news:publication>
-      <news:publication_date>2026-11-29T02:28:00+05:30</news:publication_date>
-      <news:title>1 लाख यूज़र्स द्वारा एंथ्रोपिक के शेयरों में दिलचस्पी दिखाने के बाद, Groww ने और भी ग्लोबल IPOs के लिए प्री-ऑर</news:title>
-      <news:keywords>share market, stock market, sensex, nifty, business</news:keywords>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://mybharatnews.github.io/bharatnews/news/market-news-2fc8ca8811b5.html</loc>
-    <lastmod>2026-11-29</lastmod>
-    <news:news>
-      <news:publication><news:name>भारत न्यूज़</news:name><news:language>hi</news:language></news:publication>
-      <news:publication_date>2026-11-29T02:28:00+05:30</news:publication_date>
-      <news:title>अगले हफ़्ते अमेरिकी बाज़ार: निवेशकों की नज़रें जॉब डेटा, मैन्युफ़ैक्चरिंग और सेवा क्षेत्र की रिपोर्टों पर; सेल</news:title>
-      <news:keywords>share market, stock market, sensex, nifty, business</news:keywords>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://mybharatnews.github.io/bharatnews/news/market-news-246f3e2fd4b1.html</loc>
-    <lastmod>2026-11-29</lastmod>
-    <news:news>
-      <news:publication><news:name>भारत न्यूज़</news:name><news:language>hi</news:language></news:publication>
-      <news:publication_date>2026-11-28T23:48:00+05:30</news:publication_date>
-      <news:title>लॉस एंजिलीस क्षेत्र में 5.0 तीव्रता का भूकंप आया</news:title>
-      <news:keywords>share market, stock market, sensex, nifty, business</news:keywords>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://mybharatnews.github.io/bharatnews/news/market-news-6d2c3a2a1953.html</loc>
-    <lastmod>2026-11-29</lastmod>
-    <news:news>
-      <news:publication><news:name>भारत न्यूज़</news:name><news:language>hi</news:language></news:publication>
-      <news:publication_date>2026-11-28T23:48:00+05:30</news:publication_date>
-      <news:title>कैलिफ़ोर्निया में आया 4.7 तीव्रता का भूकंप, शेवरॉन की एल सेगुंडो रिफाइनरी से धुआँ उठता हुआ देखा गया | देखें</news:title>
-      <news:keywords>share market, stock market, sensex, nifty, business</news:keywords>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://mybharatnews.github.io/bharatnews/news/market-news-35d67e0d7e16.html</loc>
-    <lastmod>2026-11-29</lastmod>
-    <news:news>
-      <news:publication><news:name>भारत न्यूज़</news:name><news:language>hi</news:language></news:publication>
-      <news:publication_date>2026-11-28T23:48:00+05:30</news:publication_date>
-      <news:title>ब्रिटिश पेंशन विभाग पर हुआ साइबर हमला, कल्याणकारी भुगतानों पर कोई असर नहीं पड़ा</news:title>
-      <news:keywords>share market, stock market, sensex, nifty, business</news:keywords>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://mybharatnews.github.io/bharatnews/news/market-news-3943f9d953c6.html</loc>
-    <lastmod>2026-11-29</lastmod>
-    <news:news>
-      <news:publication><news:name>भारत न्यूज़</news:name><news:language>hi</news:language></news:publication>
-      <news:publication_date>2026-11-28T23:48:00+05:30</news:publication_date>
-      <news:title>‘जल-पुरुष’ राजेंद्र सिंह तेलंगाना से हैदराबाद के मूसी रिवरफ़्रंट योजना के लिए साबरमती मॉडल की नकल न करने का आग</news:title>
-      <news:keywords>share market, stock market, sensex, nifty, business</news:keywords>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://mybharatnews.github.io/bharatnews/news/market-news-6d3267b10df0.html</loc>
-    <lastmod>2026-11-29</lastmod>
-    <news:news>
-      <news:publication><news:name>भारत न्यूज़</news:name><news:language>hi</news:language></news:publication>
-      <news:publication_date>2026-11-28T23:48:00+05:30</news:publication_date>
-      <news:title>दलाल स्ट्रीट वीक अहेड: निफ़्टी के सामने 26,000–26,300 का अहम अवरोध; आगे कंसोलिडेशन की उम्मीद</news:title>
       <news:keywords>share market, stock market, sensex, nifty, business</news:keywords>
     </news:news>
   </url>
