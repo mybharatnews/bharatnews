@@ -15,61 +15,73 @@ RSS_SCHEDULE = {
         "https://www.moneycontrol.com/rss/business.xml",
         "https://www.livemint.com/rss/news",
         "https://economictimes.indiatimes.com/markets/rssfeeds/1977021501.cms",
+        "https://feeds.feedburner.com/ndtvnews-india-news", # નવું
     ],
     "02:30": [
         "https://www.thehindubusinessline.com/markets/feeder/default.rss",
         "https://www.moneycontrol.com/rss/marketreports.xml",
         "https://www.livemint.com/rss/markets",
+        "https://www.indiatoday.in/rss/1206514", # નવું
     ],
     "04:30": [
         "https://www.moneycontrol.com/rss/economy.xml",
         "https://economictimes.indiatimes.com/economy/rssfeeds/1373380680.cms",
         "https://www.livemint.com/rss/industry",
+        "https://zeenews.india.com/rss/india-national-news.xml", # નવું
     ],
     "06:30": [
         "https://www.zeebiz.com/rss/markets.xml",
         "https://www.moneycontrol.com/rss/latestnews.xml",
         "https://www.livemint.com/rss/companies",
+        "https://feeds.feedburner.com/ndtvnews-india-news", # નવું
     ],
     "08:30": [
         "https://www.moneycontrol.com/rss/results.xml",
         "https://economictimes.indiatimes.com/industry/rssfeeds/13352306.cms",
         "https://www.livemint.com/rss/money",
+        "https://www.indiatoday.in/rss/1206514", # નવું
     ],
     "10:30": [
         "https://www.moneycontrol.com/rss/iponews.xml",
         "https://www.livemint.com/rss/technology",
         "https://economictimes.indiatimes.com/tech/rssfeeds/13357270.cms",
+        "https://zeenews.india.com/rss/india-national-news.xml", # નવું
     ],
     "12:30": [
         "https://www.moneycontrol.com/rss/business.xml",
         "https://www.livemint.com/rss/news",
         "https://economictimes.indiatimes.com/markets/rssfeeds/1977021501.cms",
+        "https://feeds.feedburner.com/ndtvnews-india-news", # નવું
     ],
     "14:30": [
         "https://www.thehindubusinessline.com/markets/feeder/default.rss",
         "https://www.moneycontrol.com/rss/marketreports.xml",
         "https://www.livemint.com/rss/markets",
+        "https://www.indiatoday.in/rss/1206514", # નવું
     ],
     "16:30": [
         "https://www.moneycontrol.com/rss/economy.xml",
         "https://economictimes.indiatimes.com/economy/rssfeeds/1373380680.cms",
         "https://www.livemint.com/rss/industry",
+        "https://zeenews.india.com/rss/india-national-news.xml", # નવું
     ],
     "18:30": [
         "https://www.zeebiz.com/rss/markets.xml",
         "https://www.moneycontrol.com/rss/latestnews.xml",
         "https://www.livemint.com/rss/companies",
+        "https://feeds.feedburner.com/ndtvnews-india-news", # નવું
     ],
     "20:30": [
         "https://www.moneycontrol.com/rss/results.xml",
         "https://economictimes.indiatimes.com/industry/rssfeeds/13352306.cms",
         "https://www.livemint.com/rss/money",
+        "https://www.indiatoday.in/rss/1206514", # નવું
     ],
     "22:30": [
         "https://www.moneycontrol.com/rss/iponews.xml",
         "https://www.livemint.com/rss/technology",
         "https://economictimes.indiatimes.com/tech/rssfeeds/13357270.cms",
+        "https://zeenews.india.com/rss/india-national-news.xml", # નવું
     ],
 }
 
@@ -123,6 +135,12 @@ def get_source_name(url):
             return 'Zee Business'
         elif 'thehindubusinessline' in domain:
             return 'Hindu Business Line'
+        elif 'ndtv' in domain:
+            return 'NDTV'
+        elif 'indiatoday' in domain:
+            return 'India Today'
+        elif 'zeenews' in domain:
+            return 'Zee News'
         else:
             return domain
     except:
@@ -171,12 +189,10 @@ def get_rss_urls_for_now():
 
     schedule_times = sorted(RSS_SCHEDULE.keys())
 
-    # ચોક્કસ સમય મેળ ખાય છે કે નહીં
     if current_time in RSS_SCHEDULE:
         print(f"📡 {current_time} સ્લોટ ચેક થઈ રહ્યો છે...")
         return RSS_SCHEDULE[current_time]
 
-    # જો ચોક્કસ સમય ના મળે, તો સૌથી નજીકનો સમય લો (60 મિનિટની અંદર)
     current_minutes = now.hour * 60 + now.minute
 
     closest_slot = None
@@ -195,7 +211,6 @@ def get_rss_urls_for_now():
         print(f"📡 {closest_slot} સ્લોટ (નજીકનો) ચેક થઈ રહ્યો છે...")
         return RSS_SCHEDULE[closest_slot]
 
-    # જો કોઈ સ્લોટ ના મળે, તો ડિફોલ્ટ
     print("📡 ડિફોલ્ટ સ્લોટ ચેક થઈ રહ્યો છે...")
     return RSS_SCHEDULE["12:30"]
 
@@ -207,7 +222,6 @@ def fetch_and_translate_news():
     for url in rss_urls:
         try:
             feed = feedparser.parse(url)
-            # દરેક RSS માંથી ફક્ત 4 ન્યૂઝ લો
             entries_from_feed = feed.entries[:4]
             all_entries.extend(entries_from_feed)
             print(f"   └─ {url.split('/')[-1][:40]}: {len(entries_from_feed)} ન્યૂઝ")
@@ -216,7 +230,6 @@ def fetch_and_translate_news():
 
     print(f"\n📊 કુલ {len(all_entries)} ન્યૂઝ મળ્યા")
 
-    # ડુપ્લિકેટ દૂર કરો
     seen_links = set()
     unique_entries = []
     for entry in all_entries:
@@ -239,7 +252,6 @@ def fetch_and_translate_news():
         summary_en = clean_html(entry.get('summary', entry.get('description', '')))
         summary_en = summary_en[:300]
 
-        # જો પહેલેથી મોકલ્યું હોય, તો છોડી દો
         if link in sent_news:
             continue
 
@@ -270,7 +282,6 @@ def fetch_and_translate_news():
         }
         new_news.append(news_item)
 
-        # Telegram પર ફક્ત 5 નવા ન્યૂઝ
         if sent_count < max_telegram:
             success = send_to_telegram(title_hi, link, summary_hi, source_name)
             if success:
@@ -278,11 +289,9 @@ def fetch_and_translate_news():
                 sent_count += 1
             time.sleep(2)
 
-        # વેબસાઇટ માટે 15 ન્યૂઝ પૂરતા
         if len(new_news) >= 15:
             break
 
-    # જૂના + નવા ન્યૂઝ (ફક્ત 30 રાખો)
     all_news = new_news + existing_news
     all_news = all_news[:30]
 
