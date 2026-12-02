@@ -15,73 +15,73 @@ RSS_SCHEDULE = {
         "https://www.moneycontrol.com/rss/business.xml",
         "https://www.livemint.com/rss/news",
         "https://economictimes.indiatimes.com/markets/rssfeeds/1977021501.cms",
-        "https://feeds.feedburner.com/ndtvnews-india-news", # નવું
+        "https://feeds.feedburner.com/ndtvnews-india-news",
     ],
     "02:30": [
         "https://www.thehindubusinessline.com/markets/feeder/default.rss",
         "https://www.moneycontrol.com/rss/marketreports.xml",
         "https://www.livemint.com/rss/markets",
-        "https://www.indiatoday.in/rss/1206514", # નવું
+        "https://www.indiatoday.in/rss/1206514",
     ],
     "04:30": [
         "https://www.moneycontrol.com/rss/economy.xml",
         "https://economictimes.indiatimes.com/economy/rssfeeds/1373380680.cms",
         "https://www.livemint.com/rss/industry",
-        "https://zeenews.india.com/rss/india-national-news.xml", # નવું
+        "https://zeenews.india.com/rss/india-national-news.xml",
     ],
     "06:30": [
         "https://www.zeebiz.com/rss/markets.xml",
         "https://www.moneycontrol.com/rss/latestnews.xml",
         "https://www.livemint.com/rss/companies",
-        "https://feeds.feedburner.com/ndtvnews-india-news", # નવું
+        "https://feeds.feedburner.com/ndtvnews-india-news",
     ],
     "08:30": [
         "https://www.moneycontrol.com/rss/results.xml",
         "https://economictimes.indiatimes.com/industry/rssfeeds/13352306.cms",
         "https://www.livemint.com/rss/money",
-        "https://www.indiatoday.in/rss/1206514", # નવું
+        "https://www.indiatoday.in/rss/1206514",
     ],
     "10:30": [
         "https://www.moneycontrol.com/rss/iponews.xml",
         "https://www.livemint.com/rss/technology",
         "https://economictimes.indiatimes.com/tech/rssfeeds/13357270.cms",
-        "https://zeenews.india.com/rss/india-national-news.xml", # નવું
+        "https://zeenews.india.com/rss/india-national-news.xml",
     ],
     "12:30": [
         "https://www.moneycontrol.com/rss/business.xml",
         "https://www.livemint.com/rss/news",
         "https://economictimes.indiatimes.com/markets/rssfeeds/1977021501.cms",
-        "https://feeds.feedburner.com/ndtvnews-india-news", # નવું
+        "https://feeds.feedburner.com/ndtvnews-india-news",
     ],
     "14:30": [
         "https://www.thehindubusinessline.com/markets/feeder/default.rss",
         "https://www.moneycontrol.com/rss/marketreports.xml",
         "https://www.livemint.com/rss/markets",
-        "https://www.indiatoday.in/rss/1206514", # નવું
+        "https://www.indiatoday.in/rss/1206514",
     ],
     "16:30": [
         "https://www.moneycontrol.com/rss/economy.xml",
         "https://economictimes.indiatimes.com/economy/rssfeeds/1373380680.cms",
         "https://www.livemint.com/rss/industry",
-        "https://zeenews.india.com/rss/india-national-news.xml", # નવું
+        "https://zeenews.india.com/rss/india-national-news.xml",
     ],
     "18:30": [
         "https://www.zeebiz.com/rss/markets.xml",
         "https://www.moneycontrol.com/rss/latestnews.xml",
         "https://www.livemint.com/rss/companies",
-        "https://feeds.feedburner.com/ndtvnews-india-news", # નવું
+        "https://feeds.feedburner.com/ndtvnews-india-news",
     ],
     "20:30": [
         "https://www.moneycontrol.com/rss/results.xml",
         "https://economictimes.indiatimes.com/industry/rssfeeds/13352306.cms",
         "https://www.livemint.com/rss/money",
-        "https://www.indiatoday.in/rss/1206514", # નવું
+        "https://www.indiatoday.in/rss/1206514",
     ],
     "22:30": [
         "https://www.moneycontrol.com/rss/iponews.xml",
         "https://www.livemint.com/rss/technology",
         "https://economictimes.indiatimes.com/tech/rssfeeds/13357270.cms",
-        "https://zeenews.india.com/rss/india-national-news.xml", # નવું
+        "https://zeenews.india.com/rss/india-national-news.xml",
     ],
 }
 
@@ -252,6 +252,11 @@ def fetch_and_translate_news():
         summary_en = clean_html(entry.get('summary', entry.get('description', '')))
         summary_en = summary_en[:300]
 
+        # 🛑 ટૂંકા સમાચાર સ્કીપ કરો (જેમ કે ૫ શબ્દથી ઓછા હોય)
+        if len(title_en.split()) < 5:
+            print(f"⏩ ટૂંકા સમાચાર છોડી દીધા: {title_en[:30]}")
+            continue
+
         if link in sent_news:
             continue
 
@@ -270,14 +275,13 @@ def fetch_and_translate_news():
             print(f"✅ [{source_name}] {title_hi[:45]}...")
         except Exception as e:
             print(f"⚠️ ટ્રાન્સલેશન એરર: {e}")
-            # જો ટ્રાન્સલેશન ન થાય, તો ખાલી સ્ટ્રિંગ મૂકો, જેથી ખબર પડે કે અંગ્રેજી લખાણ નથી આવ્યું
-            title_hi = "સમાચાર ઉપલબ્ધ નથી" 
-            summary_hi = ""
+            title_hi = title_en
+            summary_hi = summary_en
 
-                        # જો ટ્રાન્સલેશન ન થાય, તો અંગ્રેજી ટાઇટલ જ રાખો
-        if title_hi == "સમાચાર ઉપલબ્ધ નથી" or not title_hi.strip():
-            title_hi = title_en # અંગ્રેજી ટાઇટલ વાપરો
-            print(f"⚠️ અંગ્રેજીમાં રાખ્યું: {title_en[:30]}...")
+        # 🛑 ખાલી ટાઇટલ સ્કીપ કરો
+        if not title_hi.strip() or title_hi == "સમાચાર ઉપલબ્ધ નથી":
+            print(f"⏩ ખાલી સમાચાર છોડી દીધા: {title_en[:30]}")
+            continue
 
         news_item = {
             "title": title_hi,
