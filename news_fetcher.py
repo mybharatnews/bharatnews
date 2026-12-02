@@ -274,6 +274,11 @@ def fetch_and_translate_news():
             title_hi = "સમાચાર ઉપલબ્ધ નથી" 
             summary_hi = ""
 
+                # જો ટ્રાન્સલેશન ન થાય અથવા ખાલી હોય, તો આ સમાચારને છોડી દો
+        if title_hi == "સમાચાર ઉપલબ્ધ નથી" or not title_hi.strip():
+            print("⏩ ખાલી સમાચાર છોડી દીધા (સ્કીપ)")
+            continue
+
         news_item = {
             "title": title_hi,
             "summary": summary_hi,
