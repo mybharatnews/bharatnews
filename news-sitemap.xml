@@ -1,6 +1,26 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
   <url>
+    <loc>https://mybharatnews.github.io/bharatnews/news/market-news-67f873817fb5.html</loc>
+    <lastmod>2026-12-02</lastmod>
+    <news:news>
+      <news:publication><news:name>भारत न्यूज़</news:name><news:language>hi</news:language></news:publication>
+      <news:publication_date>2026-12-02T14:50:00+05:30</news:publication_date>
+      <news:title>महा-पवार संकट | एनसीपी में गुटों के बीच झगड़ा</news:title>
+      <news:keywords>share market, stock market, sensex, nifty, business</news:keywords>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://mybharatnews.github.io/bharatnews/news/market-news-c3d8662c4499.html</loc>
+    <lastmod>2026-12-02</lastmod>
+    <news:news>
+      <news:publication><news:name>भारत न्यूज़</news:name><news:language>hi</news:language></news:publication>
+      <news:publication_date>2026-12-02T14:50:00+05:30</news:publication_date>
+      <news:title>मध्य प्रदेश | राज्य एक शानदार जेट के लिए तैयार है</news:title>
+      <news:keywords>share market, stock market, sensex, nifty, business</news:keywords>
+    </news:news>
+  </url>
+  <url>
     <loc>https://mybharatnews.github.io/bharatnews/news/market-news-e4b18485a7cf.html</loc>
     <lastmod>2026-12-02</lastmod>
     <news:news>
@@ -277,26 +297,6 @@
       <news:publication><news:name>भारत न्यूज़</news:name><news:language>hi</news:language></news:publication>
       <news:publication_date>2026-12-02T13:14:00+05:30</news:publication_date>
       <news:title>Kaynes Technology सहित 5 स्टॉक 52 हफ़्तों के निचले स्तर पर पहुँचे; एक महीने में शेयरों में 16% तक की गिरावट आई</news:title>
-      <news:keywords>share market, stock market, sensex, nifty, business</news:keywords>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://mybharatnews.github.io/bharatnews/news/market-news-d36c1b82122a.html</loc>
-    <lastmod>2026-12-02</lastmod>
-    <news:news>
-      <news:publication><news:name>भारत न्यूज़</news:name><news:language>hi</news:language></news:publication>
-      <news:publication_date>2026-12-02T13:14:00+05:30</news:publication_date>
-      <news:title>चीन की चुनौती के बीच भारतीय नौसेना का बड़ा विस्तार प्लान: 230 युद्धपोत, 500 विमान</news:title>
-      <news:keywords>share market, stock market, sensex, nifty, business</news:keywords>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://mybharatnews.github.io/bharatnews/news/market-news-62ea4e94cf79.html</loc>
-    <lastmod>2026-12-02</lastmod>
-    <news:news>
-      <news:publication><news:name>भारत न्यूज़</news:name><news:language>hi</news:language></news:publication>
-      <news:publication_date>2026-12-02T13:14:00+05:30</news:publication_date>
-      <news:title>रोहित पवार ने एनसीपी (शरद पवार) के पदों से इस्तीफा दिया, क्योंकि पार्टी ने परिसीमन का समर्थन किया; उन्होंने का</news:title>
       <news:keywords>share market, stock market, sensex, nifty, business</news:keywords>
     </news:news>
   </url>
