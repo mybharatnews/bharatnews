@@ -269,9 +269,10 @@ def fetch_and_translate_news():
 
             print(f"✅ [{source_name}] {title_hi[:45]}...")
         except Exception as e:
-            print(f"❌ ટ્રાન્સલેશન એરર: {e}")
-            title_hi = title_en
-            summary_hi = summary_en
+            print(f"⚠️ ટ્રાન્સલેશન એરર: {e}")
+            # જો ટ્રાન્સલેશન ન થાય, તો ખાલી સ્ટ્રિંગ મૂકો, જેથી ખબર પડે કે અંગ્રેજી લખાણ નથી આવ્યું
+            title_hi = "સમાચાર ઉપલબ્ધ નથી" 
+            summary_hi = ""
 
         news_item = {
             "title": title_hi,
