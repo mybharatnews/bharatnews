@@ -274,10 +274,10 @@ def fetch_and_translate_news():
             title_hi = "સમાચાર ઉપલબ્ધ નથી" 
             summary_hi = ""
 
-                # જો ટ્રાન્સલેશન ન થાય અથવા ખાલી હોય, તો આ સમાચારને છોડી દો
+                        # જો ટ્રાન્સલેશન ન થાય, તો અંગ્રેજી ટાઇટલ જ રાખો
         if title_hi == "સમાચાર ઉપલબ્ધ નથી" or not title_hi.strip():
-            print("⏩ ખાલી સમાચાર છોડી દીધા (સ્કીપ)")
-            continue
+            title_hi = title_en # અંગ્રેજી ટાઇટલ વાપરો
+            print(f"⚠️ અંગ્રેજીમાં રાખ્યું: {title_en[:30]}...")
 
         news_item = {
             "title": title_hi,
