@@ -252,8 +252,8 @@ def fetch_and_translate_news():
         summary_en = clean_html(entry.get('summary', entry.get('description', '')))
         summary_en = summary_en[:300]
 
-        # 🛑 ટૂંકા સમાચાર સ્કીપ કરો (જો ટાઇટલ ૩૫ અક્ષરથી ઓછું હોય)
-        if len(title_en) < 35:
+        # 🛑 ટૂંકા સમાચાર સ્કીપ કરો (જો ટાઇટલ ૨૫ અક્ષરથી ઓછું હોય)
+        if len(title_en) < 25:
             print(f"⏩ ટૂંકા સમાચાર છોડી દીધા: {title_en[:30]}")
             continue
 
