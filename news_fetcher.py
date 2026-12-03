@@ -202,26 +202,38 @@ def rewrite_news_with_gemini(title_en, summary_en):
     સારાંશ: [તમારો હિન્દી સારાંશ]
     """
 
+    
     try:
-        model = genai.GenerativeModel('gemini-1.5-flash')
-        response = model.generate_content(prompt)
-        text = response.text
-        
-        title_hi = ""
-        summary_hi = ""
-        
-        for line in text.split('\n'):
-            if line.startswith('ટાઇટલ:'):
-                title_hi = line.replace('ટાઇટલ:', '').strip()
-            elif line.startswith('સારાંશ:'):
-                summary_hi = line.replace('સારાંશ:', '').strip()
-                
+        response = client.models.generate_content(
+            model="gemini-2.5-flash",
+            contents=prompt,
+            config={
+                "response_mime_type": "application/json",
+                "response_schema": {
+                    "type": "OBJECT",
+                    "properties": {
+                        "title": {"type": "STRING"},
+                        "summary": {"type": "STRING"}
+                    },
+                    "required": ["title", "summary"]
+                }
+            }
+        )
+
+        result = json.loads(response.text)
+
+        title_hi = result.get("title", "").strip()
+        summary_hi = result.get("summary", "").strip()
+
         if title_hi and summary_hi:
             return title_hi, summary_hi
+
         return None, None
+
     except Exception as e:
-        print(f"Gemini એરર: {e}")
+        print(f"Gemini Error: {e}")
         return None, None
+
 
 def fetch_and_translate_news():
     rss_urls = get_rss_urls_for_now()
