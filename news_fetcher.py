@@ -85,18 +85,23 @@ RSS_SCHEDULE = {
     ],
 }
 
+
 # ═══════════════════════════════════════
 # Gemini API સેટઅપ
 # ═══════════════════════════════════════
-GEMINI_API_KEY = os.environ.get('GEMINI_API_KEY')
-if GEMINI_API_KEY:
-    genai.configure(api_key=GEMINI_API_KEY)
 
-TELEGRAM_BOT_TOKEN = os.environ.get('TELEGRAM_BOT_TOKEN')
-TELEGRAM_CHAT_ID = os.environ.get('TELEGRAM_CHAT_ID')
+from google import genai
 
-SENT_FILE = 'sent_news.json'
-NEWS_FILE = 'news_data.json'
+GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY")
+
+client = genai.Client(api_key=GEMINI_API_KEY) if GEMINI_API_KEY else None
+
+TELEGRAM_BOT_TOKEN = os.environ.get("TELEGRAM_BOT_TOKEN")
+TELEGRAM_CHAT_ID = os.environ.get("TELEGRAM_CHAT_ID")
+
+SENT_FILE = "sent_news.json"
+NEWS_FILE = "news_data.json"
+
 
 def clean_html(text):
     clean = re.compile('<.*?>')
