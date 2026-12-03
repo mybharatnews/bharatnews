@@ -54,10 +54,10 @@ jobs:
       # 4. Run News Fetcher
       - name: Run news fetcher
         env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: python news_fetcher.py
-        continue-on-error: true
 
       # 5. Generate News Pages
       - name: Generate News Pages
