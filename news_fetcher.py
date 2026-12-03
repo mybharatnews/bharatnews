@@ -5,7 +5,7 @@ import time
 import re
 import os
 import requests
-import google.generativeai as genai
+from google import genai
 
 # ═══════════════════════════════════════
 # RSS ફીડ ગ્રુપ (દર 2 કલાકે - 12 સ્લોટ)
