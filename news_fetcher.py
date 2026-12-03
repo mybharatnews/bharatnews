@@ -5,7 +5,7 @@ import time
 import re
 import os
 import requests
-from deep_translator import MyMemoryTranslator
+import google.generativeai as genai
 
 # ═══════════════════════════════════════
 # RSS ફીડ ગ્રુપ (દર 2 કલાકે - 12 સ્લોટ)
@@ -85,6 +85,13 @@ RSS_SCHEDULE = {
     ],
 }
 
+# ═══════════════════════════════════════
+# Gemini API સેટઅપ
+# ═══════════════════════════════════════
+GEMINI_API_KEY = os.environ.get('GEMINI_API_KEY')
+if GEMINI_API_KEY:
+    genai.configure(api_key=GEMINI_API_KEY)
+
 TELEGRAM_BOT_TOKEN = os.environ.get('TELEGRAM_BOT_TOKEN')
 TELEGRAM_CHAT_ID = os.environ.get('TELEGRAM_CHAT_ID')
 
@@ -149,10 +156,7 @@ def send_to_telegram(title, link, summary, source):
 
     try:
         response = requests.post(url, data=payload, timeout=10)
-        if response.status_code == 200:
-            return True
-        else:
-            return False
+        return response.status_code == 200
     except Exception:
         return False
 
@@ -180,6 +184,44 @@ def get_rss_urls_for_now():
         return RSS_SCHEDULE[closest_slot]
 
     return RSS_SCHEDULE["12:30"]
+
+def rewrite_news_with_gemini(title_en, summary_en):
+    """Gemini AI નો ઉપયોગ કરીને સમાચારને ફરીથી લખો"""
+    if not GEMINI_API_KEY:
+        return None, None
+
+    prompt = f"""
+    તમે એક હિન્દી ન્યૂઝ એડિટર છો. નીચે અંગ્રેજીમાં એક સમાચારનું ટાઇટલ અને સારાંશ આપેલો છે.
+    તમારે એને હિન્દીમાં એવી રીતે લખવાનું છે કે જે સાવ નવું લાગે (Paraphrase), પણ અર્થ બદલાવા ન જોઈએ.
+    
+    અંગ્રેજી ટાઇટલ: {title_en}
+    અંગ્રેજી સારાંશ: {summary_en}
+    
+    ફક્ત આ ફોર્મેટમાં જવાબ આપો:
+    ટાઇટલ: [તમારું હિન્દી ટાઇટલ]
+    સારાંશ: [તમારો હિન્દી સારાંશ]
+    """
+
+    try:
+        model = genai.GenerativeModel('gemini-1.5-flash')
+        response = model.generate_content(prompt)
+        text = response.text
+        
+        title_hi = ""
+        summary_hi = ""
+        
+        for line in text.split('\n'):
+            if line.startswith('ટાઇટલ:'):
+                title_hi = line.replace('ટાઇટલ:', '').strip()
+            elif line.startswith('સારાંશ:'):
+                summary_hi = line.replace('સારાંશ:', '').strip()
+                
+        if title_hi and summary_hi:
+            return title_hi, summary_hi
+        return None, None
+    except Exception as e:
+        print(f"Gemini એરર: {e}")
+        return None, None
 
 def fetch_and_translate_news():
     rss_urls = get_rss_urls_for_now()
@@ -209,46 +251,31 @@ def fetch_and_translate_news():
     new_news = []
     sent_count = 0
     max_telegram = 5
-    processed_links = set() # લૂપની અંદર ડુપ્લિકેટ ટાળવા માટે
+    processed_links = set()
 
-    for entry in unique_entries[:30]: # ૩૦ ચેક કરો, જેથી ૧૫ સારા મળી જાય
+    for entry in unique_entries[:30]:
         title_en = entry.title
         link = entry.link
         summary_en = clean_html(entry.get('summary', entry.get('description', '')))
-        summary_en = summary_en[:300]
+        summary_en = summary_en[:500]
 
         if link in processed_links or link in sent_news:
             continue
 
-        # 🛑 ટૂંકા સમાચાર સ્કીપ કરો (૩૫ અક્ષરથી ઓછા)
+        # 🛑 ટૂંકા સમાચાર સ્કીપ કરો
         if len(title_en) < 35:
             continue
 
         source_name = get_source_name(link)
 
-        try:
-            title_hi = MyMemoryTranslator(source='en-GB', target='hi-IN').translate(title_en)
-            time.sleep(1.5)
+        # ✨ Gemini AI થી સમાચાર ફરીથી લખો
+        title_hi, summary_hi = rewrite_news_with_gemini(title_en, summary_en)
 
-            if summary_en:
-                summary_hi = MyMemoryTranslator(source='en-GB', target='hi-IN').translate(summary_en)
-                time.sleep(1.5)
-            else:
-                summary_hi = ""
-
-            # 🛑 જો ટ્રાન્સલેશન ન થાય અને અંગ્રેજી જ રહે, તો સ્કીપ કરો
-            if title_hi.strip() == title_en.strip():
-                print(f"⏩ અંગ્રેજી સમાચાર છોડી દીધા: {title_en[:30]}...")
-                continue
-
-            print(f"✅ [{source_name}] {title_hi[:45]}...")
-        except Exception as e:
-            print(f"⚠️ ટ્રાન્સલેશન એરર: {e}")
-            continue # ટ્રાન્સલેશન ફેલ થાય તો પણ સ્કીપ કરો
-
-        # 🛑 ખાલી ટાઇટલ સ્કીપ કરો
-        if not title_hi.strip() or title_hi == "સમાચાર ઉપલબ્ધ નથી":
+        if not title_hi:
+            print(f"⏩ Gemini થી લખાણ ન બન્યું: {title_en[:30]}...")
             continue
+
+        print(f"✅ [{source_name}] {title_hi[:45]}...")
 
         news_item = {
             "title": title_hi,
@@ -270,7 +297,6 @@ def fetch_and_translate_news():
         if len(new_news) >= 15:
             break
 
-    # જૂના સમાચાર + નવા સમાચાર = કુલ ૩૦
     all_news = new_news + existing_news
     all_news = all_news[:30]
 
