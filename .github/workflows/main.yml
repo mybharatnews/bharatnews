@@ -1,4 +1,4 @@
-iiname: Auto Market News Update
+name: Auto Market News Update
 
 on:
   schedule:
