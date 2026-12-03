@@ -1,4 +1,4 @@
-name: Auto Market News Update
+iiname: Auto Market News Update
 
 on:
   schedule:
@@ -41,15 +41,16 @@ jobs:
           cache-dependency-path: requirements.txt
 
       # 3. Install dependencies
+      
       - name: Install dependencies
         run: |
           python -m pip install --upgrade pip
           python -m pip install -r requirements.txt
 
-          echo "Checking Google AI package..."
-          python -m pip show google-generativeai
-
-          python -c "import google.generativeai as genai; print('Google AI installed successfully')"
+          echo "Checking Google GenAI package..."
+          python -m pip show google-genai
+  
+          python -c "from google import genai; print('Google GenAI installed successfully')"
 
       # 4. Run News Fetcher
       - name: Run news fetcher
