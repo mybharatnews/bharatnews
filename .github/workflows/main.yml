@@ -51,6 +51,32 @@ jobs:
           python -m pip show google-genai
   
           python -c "from google import genai; print('Google GenAI installed successfully')"
+          
+      # Check Gemini model in all Python files
+      - name: Find Gemini Model in Repository
+        run: |
+          echo "========== BRANCH =========="
+          git branch --show-current
+
+          echo "========== COMMIT =========="
+          git rev-parse HEAD
+
+          echo "========== SEARCH GEMINI MODELS =========="
+          grep -RniE "gemini-2\.5-flash|gemini-3\.5-flash-lite" . \
+            --include="*.py" \
+            --exclude-dir=".git" || true
+
+          echo "========== NEWS FETCHER =========="
+          grep -n -A5 -B5 "generate_content" news_fetcher.py
+
+      # Run News Fetcher
+      - name: Run news fetcher
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python news_fetcher.py
+
 
       # 4. Run News Fetcher
       - name: Run news fetcher
