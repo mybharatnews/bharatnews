@@ -6,9 +6,10 @@ import re
 import os
 import requests
 from google import genai
+from google.genai import types
 
 # ═══════════════════════════════════════
-# RSS ફીડ ગ્રુપ (દર 2 કલાકે - 12 સ્લોટ)
+# RSS फ़ीड ग्रुप (हर 2 घंटे - 12 स्लॉट)
 # ═══════════════════════════════════════
 RSS_SCHEDULE = {
     "00:30": [
@@ -85,16 +86,13 @@ RSS_SCHEDULE = {
     ],
 }
 
-
 # ═══════════════════════════════════════
-# Gemini API સેટઅપ
+# Gemini API सेटअप
 # ═══════════════════════════════════════
-
-from google import genai
-
 GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY")
-
 client = genai.Client(api_key=GEMINI_API_KEY) if GEMINI_API_KEY else None
+
+MODEL_ID = "gemini-3.5-flash-lite"
 
 TELEGRAM_BOT_TOKEN = os.environ.get("TELEGRAM_BOT_TOKEN")
 TELEGRAM_CHAT_ID = os.environ.get("TELEGRAM_CHAT_ID")
@@ -107,22 +105,26 @@ def clean_html(text):
     clean = re.compile('<.*?>')
     return re.sub(clean, '', text).strip()
 
+
 def load_sent_news():
     if os.path.exists(SENT_FILE):
         with open(SENT_FILE, 'r', encoding='utf-8') as f:
             return set(json.load(f))
     return set()
 
+
 def save_sent_news(sent_set):
     sent_list = list(sent_set)[-500:]
     with open(SENT_FILE, 'w', encoding='utf-8') as f:
         json.dump(sent_list, f, ensure_ascii=False, indent=4)
+
 
 def load_existing_news():
     if os.path.exists(NEWS_FILE):
         with open(NEWS_FILE, 'r', encoding='utf-8') as f:
             return json.load(f)
     return []
+
 
 def get_source_name(url):
     try:
@@ -136,8 +138,9 @@ def get_source_name(url):
         elif 'indiatoday' in domain: return 'India Today'
         elif 'zeenews' in domain: return 'Zee News'
         else: return domain
-    except:
+    except Exception:
         return 'Bharat News'
+
 
 def send_to_telegram(title, link, summary, source):
     if not TELEGRAM_BOT_TOKEN or not TELEGRAM_CHAT_ID:
@@ -147,9 +150,9 @@ def send_to_telegram(title, link, summary, source):
 
 {summary[:200]}...
 
-🔗 [પૂરી ન્યૂઝ વાંચો]({link})
+🔗 [पूरी ख़बर पढ़ें]({link})
 
-📌 સ્રોત: {source}"""
+📌 स्रोत: {source}"""
 
     url = f"https://api.telegram.org/bot{TELEGRAM_BOT_TOKEN}/sendMessage"
     payload = {
@@ -164,6 +167,7 @@ def send_to_telegram(title, link, summary, source):
         return response.status_code == 200
     except Exception:
         return False
+
 
 def get_rss_urls_for_now():
     now = datetime.datetime.now()
@@ -190,43 +194,44 @@ def get_rss_urls_for_now():
 
     return RSS_SCHEDULE["12:30"]
 
+
 def rewrite_news_with_gemini(title_en, summary_en):
-    """Gemini AI નો ઉપયોગ કરીને સમાચારને ફરીથી લખો"""
-    if not GEMINI_API_KEY:
+    """Gemini AI का उपयोग करके समाचार को हिंदी में फिर से लिखें"""
+    if not client:
         return None, None
 
-    prompt = f"""
-    તમે એક હિન્દી ન્યૂઝ એડિટર છો. નીચે અંગ્રેજીમાં એક સમાચારનું ટાઇટલ અને સારાંશ આપેલો છે.
-    તમારે એને હિન્દીમાં એવી રીતે લખવાનું છે કે જે સાવ નવું લાગે (Paraphrase), પણ અર્થ બદલાવા ન જોઈએ.
-    
-    અંગ્રેજી ટાઇટલ: {title_en}
-    અંગ્રેજી સારાંશ: {summary_en}
-    
-    ફક્ત આ ફોર્મેટમાં જવાબ આપો:
-    ટાઇટલ: [તમારું હિન્દી ટાઇટલ]
-    સારાંશ: [તમારો હિન્દી સારાંશ]
-    """
+    prompt = f"""आप एक हिंदी न्यूज़ एडिटर हैं। नीचे अंग्रेज़ी में एक समाचार का शीर्षक और सारांश दिया गया है।
+आपको इसे हिंदी में ऐसे लिखना है कि यह बिल्कुल नया लगे (Paraphrase), लेकिन अर्थ न बदले।
 
-    
+अंग्रेज़ी शीर्षक: {title_en}
+अंग्रेज़ी सारांश: {summary_en}
+
+केवल JSON फ़ॉर्मेट में जवाब दें, जिसमें "title" और "summary" फ़ील्ड हों, दोनों हिंदी में।"""
+
     try:
+        # नए SDK में config को types.GenerateContentConfig के रूप में पास करें
         response = client.models.generate_content(
-            model="gemini-3.5-flash-lite",
+            model=MODEL_ID,
             contents=prompt,
-            config={
-                "response_mime_type": "application/json",
-                "response_schema": {
-                    "type": "OBJECT",
-                    "properties": {
-                        "title": {"type": "STRING"},
-                        "summary": {"type": "STRING"}
+            config=types.GenerateContentConfig(
+                response_mime_type="application/json",
+                response_schema=types.Schema(
+                    type=types.Type.OBJECT,
+                    properties={
+                        "title": types.Schema(type=types.Type.STRING),
+                        "summary": types.Schema(type=types.Type.STRING),
                     },
-                    "required": ["title", "summary"]
-                }
-            }
+                    required=["title", "summary"],
+                ),
+                temperature=0.4,
+            ),
         )
 
-        result = json.loads(response.text)
+        if not response.text:
+            print("⚠️ Gemini ने खाली जवाब दिया")
+            return None, None
 
+        result = json.loads(response.text)
         title_hi = result.get("title", "").strip()
         summary_hi = result.get("summary", "").strip()
 
@@ -251,7 +256,7 @@ def fetch_and_translate_news():
         except Exception:
             continue
 
-    print(f"\n📊 કુલ {len(all_entries)} ન્યૂઝ મળ્યા")
+    print(f"\n📊 कुल {len(all_entries)} समाचार मिले")
 
     seen_links = set()
     unique_entries = []
@@ -260,7 +265,7 @@ def fetch_and_translate_news():
             seen_links.add(entry.link)
             unique_entries.append(entry)
 
-    print(f"🔍 ડુપ્લિકેટ દૂર કર્યા પછી: {len(unique_entries)} યુનિક ન્યૂઝ\n")
+    print(f"🔍 डुप्लिकेट हटाने के बाद: {len(unique_entries)} यूनिक समाचार\n")
 
     sent_news = load_sent_news()
     existing_news = load_existing_news()
@@ -279,17 +284,17 @@ def fetch_and_translate_news():
         if link in processed_links or link in sent_news:
             continue
 
-        # 🛑 ટૂંકા સમાચાર સ્કીપ કરો
+        # 🛑 छोटे समाचार स्किप करें
         if len(title_en) < 35:
             continue
 
         source_name = get_source_name(link)
 
-        # ✨ Gemini AI થી સમાચાર ફરીથી લખો
+        # ✨ Gemini AI से समाचार हिंदी में फिर से लिखें
         title_hi, summary_hi = rewrite_news_with_gemini(title_en, summary_en)
 
         if not title_hi:
-            print(f"⏩ Gemini થી લખાણ ન બન્યું: {title_en[:30]}...")
+            print(f"⏩ Gemini से लेख नहीं बना: {title_en[:30]}...")
             continue
 
         print(f"✅ [{source_name}] {title_hi[:45]}...")
@@ -319,13 +324,14 @@ def fetch_and_translate_news():
 
     save_sent_news(sent_news)
 
-    print(f"\n📝 નવા ન્યૂઝ: {len(new_news)}")
-    print(f"📚 વેબસાઇટ પર કુલ: {len(all_news)}")
+    print(f"\n📝 नए समाचार: {len(new_news)}")
+    print(f"📚 वेबसाइट पर कुल: {len(all_news)}")
 
     return all_news
+
 
 if __name__ == "__main__":
     news = fetch_and_translate_news()
     with open(NEWS_FILE, 'w', encoding='utf-8') as f:
         json.dump(news, f, ensure_ascii=False, indent=4)
-    print(f"\n🎉 કુલ {len(news)} ન્યૂઝ સેવ થયા!")
+    print(f"\n🎉 कुल {len(news)} समाचार सेव हो गए!")
