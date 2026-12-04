@@ -1,5 +1,40 @@
 [
     {
+        "title": "GTA VI के डिज़ाइन दस्तावेज़ पहुँचे फ्रांस की नेशनल लाइब्रेरी: रॉकस्टार क्यों बचा रहा है खेल के राज़?",
+        "summary": "रॉकस्टार गेम्स ने जीटीए VI के अनछुए डिज़ाइन दस्तावेज़, स्केच और वर्किंग वर्ज़न फ्रांस के राष्ट्रीय पुस्तकालय को सौंप दिए हैं। शोधकर्ता 2027 की शुरुआत से अनुमति लेकर इस सामग्री का अध्ययन कर सकेंगे।",
+        "link": "https://www.livemint.com/technology/gta-vi-design-documents-enter-frances-national-library-why-is-rockstar-preserving-the-games-secrets-11796407184395.html",
+        "source": "Livemint",
+        "date": "04-12-2026 22:42"
+    },
+    {
+        "title": "किंग चार्ल्स तकनीक दिग्गजों के साथ मिलकर मानव-केंद्रित एआई सिद्धांतों का अनावरण कर रहे हैं",
+        "summary": "किंग चार्ल्स प्रमुख तकनीकी कंपनियों के सहयोग से 'मानव-केंद्रित' कृत्रिम बुद्धिमत्ता (AI) के सिद्धांतों की शुरुआत करने जा रहे हैं।",
+        "link": "https://www.livemint.com/technology/king-charles-unveiling-human-centered-ai-principles-with-tech-giants-11796387511686.html",
+        "source": "Livemint",
+        "date": "04-12-2026 22:42"
+    },
+    {
+        "title": "डोरडैश डेटा लीक: हैकर्स ने ग्राहकों के नाम, फोन नंबर और पते चुराने के लिए एआई टूल्स का किया इस्तेमाल",
+        "summary": "डोरडैश ने एक डेटा सेंधमारी की पुष्टि की है, जिसमें कथित तौर पर हैकर्स ने अमेरिका, कनाडा, ऑस्ट्रेलिया और न्यूजीलैंड में ग्राहकों के नाम, ईमेल, फोन नंबर और डिलीवरी पतों तक पहुंचने के लिए आर्टिफिशियल इंटेलिजेंस टूल्स का उपयोग किया।",
+        "link": "https://www.livemint.com/technology/tech-news/doordash-data-breach-hackers-use-ai-tools-to-steal-customer-names-phone-numbers-and-delivery-addresses-11796381271576.html",
+        "source": "Livemint",
+        "date": "04-12-2026 22:42"
+    },
+    {
+        "title": "मैकेंजी की रिपोर्ट: स्वचालन के अगले चरण को फंड देने के लिए ऑपरेशंस में फंसे पैसों को बाहर निकाल सकती है एआई",
+        "summary": "मैकेंजी की एक रिपोर्ट के अनुसार, कंपनियां आर्टिफिशियल इंटेलिजेंस (AI) का उपयोग करके उपकरण खर्च, इन्वेंट्री और बकाए बिलों में फंसे नकदी को पहचान सकती हैं और उसे बाहर निकाल सकती हैं, जिससे वे स्वचालन के अपने अगले चरण के लिए धन जुटा सकती हैं।",
+        "link": "https://economictimes.indiatimes.com/tech/artificial-intelligence/ai-can-unlock-cash-tied-up-in-operations-to-fund-next-wave-of-automation-mckinsey/articleshow/136441782.cms",
+        "source": "Economic Times",
+        "date": "04-12-2026 22:42"
+    },
+    {
+        "title": "सोनिया गांधी ने इंस्टाग्राम पर रखा कदम, साझा की अपनी आत्मकथा 'बिलोंगिंग: ए जर्नी ऑफ़ लव' की पहली झलक",
+        "summary": "उन्होंने कहा कि वह पाठकों के साथ इसे साझा करने के लिए उत्सुक हैं।",
+        "link": "https://zeenews.india.com/india/sonia-gandhi-joins-instagram-shares-first-glimpse-of-her-memoir-belonging-3076860.html",
+        "source": "Zee News",
+        "date": "04-12-2026 22:42"
+    },
+    {
         "title": "सीईओ और सीटीओ के लिए नई चुनौती: आर्टिफिशियल इंटेलिजेंस को टिकाऊ कारोबारी लाभ में बदलना",
         "summary": "तेजी से बदलते व्यावसायिक माहौल में, उद्योगपतियों को नई तकनीकों और बदलती ग्राहकों की प्राथमिकताओं के अनुसार खुद को ढालना होगा। सीनियर लीडर्स की रणनीतिक निर्णय लेने की क्षमता को मजबूत करने के लिए एनटीयू और ईटी ने एक विशेष कार्यकारी कार्यक्रम तैयार किया है। फरवरी 2027 से शुरू होने वाला यह पाठ्यक्रम व्यवसायों में एआई जैसी आधुनिक तकनीकों को शामिल करने और अन्य दिग्गजों के साथ नेटवर्क बनाने पर केंद्रित है।",
         "link": "https://economictimes.indiatimes.com/industry/services/education/the-new-cxo-challenge-is-turning-ai-adoption-and-technology-into-a-lasting-business-advantage/articleshow/136453227.cms",
@@ -172,41 +207,6 @@
         "summary": "गेहूं और सरसों का रकबा बढ़ने से किसानों ने डीएपी की खरीद बढ़ाई, हालांकि कॉम्प्लेक्स उर्वरकों की बिक्री में गिरावट दर्ज की गई।",
         "link": "https://www.thehindubusinessline.com/economy/dap-sales-surge-17-in-november-but-farmers-lift-5-less-urea/article71776968.ece",
         "source": "Hindu Business Line",
-        "date": "04-12-2026 13:49"
-    },
-    {
-        "title": "जियोजित ने एनआरआई के लिए पूरी तरह से डिजिटल खाता खोलने की सुविधा शुरू की",
-        "summary": "एफएटीएफ-अनुपालन वाले देशों में रहने वाले एनआरआई अब दूर बैठकर अपने ट्रेडिंग और डीमैट खाते खोल सकते हैं, जिससे भौगोलिक बाधाएं खत्म हुई हैं और प्रक्रिया आसान हुई है।",
-        "link": "https://www.thehindubusinessline.com/markets/geojit-launches-fully-digital-nri-account-opening-facility/article71777012.ece",
-        "source": "Hindu Business Line",
-        "date": "04-12-2026 13:49"
-    },
-    {
-        "title": "ब्रोकर की सलाह: विजया डायग्नोस्टिक (खरीदें)",
-        "summary": "जेएम फाइनेंशियल",
-        "link": "https://www.thehindubusinessline.com/markets/brokers-call-vijaya-diagnostic-buy/article71777150.ece",
-        "source": "Hindu Business Line",
-        "date": "04-12-2026 13:49"
-    },
-    {
-        "title": "सेंसेक्स और निफ्टी में लगातार तीसरे दिन तेजी, चौथी तिमाही के नतीजे तय करेंगे शेयरों की चाल",
-        "summary": "निकट अवधि की अस्थिरता मापने वाला इंडिया VIX 18 प्रतिशत की भारी गिरावट के साथ 10.42 के आसपास कारोबार कर रहा है",
-        "link": "https://www.moneycontrol.com/news/local-markets/sensex-nifty-extend-gains-to-3rd-day-q4-results-to-guide-stock-specific-action_17530901.html",
-        "source": "Moneycontrol",
-        "date": "04-12-2026 13:49"
-    },
-    {
-        "title": "इन्फ्रा.मार्केट के साथ विलय की ओर बढ़ी शालीमार पेंट्स, शेयर-स्वैप समझौते को एक्सचेंजों की मंजूरी",
-        "summary": "शालीमार पेंट्स को बीएसई और एनएसई से सैद्धांतिक मंजूरी मिल गई है, जिसके तहत वह इन्फ्रा.मार्केट के शेयरधारकों के साथ शेयर-स्वैप के जरिए शेयर और परिवर्तनीय वरीयता शेयर जारी करेगी।",
-        "link": "https://www.livemint.com/market/stock-market-news/shalimar-paints-moves-closer-to-infra-market-merger-as-exchanges-approve-share-swap-arrangement-how-will-the-deal-work-11796388300420.html",
-        "source": "Livemint",
-        "date": "04-12-2026 13:49"
-    },
-    {
-        "title": "डिफेंस सेक्टर के शेयरों में करना चाहते हैं निवेश? फिलिप कैपिटल ने बताए ये 4 बेहतरीन स्टॉक्स, 57% तक मिल सकता है रिटर्न",
-        "summary": "बढ़ते रक्षा बजट, घरेलू खरीद, गोला-बारूद के स्टॉक और निर्यात में बढ़ोतरी के दम पर फिलिप कैपिटल का भारतीय रक्षा क्षेत्र पर भरोसा कायम है। ब्रोकरेज फर्म ने सोलर इंडस्ट्रीज, एचएएल, डेटा पैटर्न, जीआरएसई, मझगांव डॉक, कोचीन शिपयार्ड, बीडीएल और बीईएल को अपने पसंदीदा शेयरों में शामिल किया है।",
-        "link": "https://www.livemint.com/market/stock-market-news/looking-to-buy-defence-stocks-phillipcapital-picks-hal-bel-bdl-grse-as-top-bets-which-stock-offers-57-upside-11796383617945.html",
-        "source": "Livemint",
         "date": "04-12-2026 13:49"
     }
 ]
