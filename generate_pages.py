@@ -543,6 +543,36 @@ def generate_rss(news_list, generated_files):
 # ═══════════════════════════════════════════════════════
 # ═══ Main ═══
 # ═══════════════════════════════════════════════════════
+def cleanup_old_news_files(keep_files, max_age_days=30):
+    """
+    જૂની ફાઇલો ડિલીટ કરો, પણ:
+    - keep_files (news_index.json માંની) ને કદી ન ડિલીટ કરો
+    - max_age_days થી ઓછી ઉંમરની ફાઇલો ન ડિલીટ કરો
+    """
+    if not os.path.exists('news'):
+        return
+
+    keep_set = set(keep_files)
+    cutoff = datetime.now(IST) - timedelta(days=max_age_days)
+    deleted = 0
+    kept = 0
+
+    for filename in glob.glob('news/*.html'):
+        basename = os.path.basename(filename)
+        if basename in keep_set:
+            kept += 1
+            continue
+        try:
+            mtime = datetime.fromtimestamp(os.path.getmtime(filename), tz=IST)
+            if mtime < cutoff:
+                os.remove(filename)
+                deleted += 1
+        except Exception as e:
+            print(f"⚠️ {basename} ડિલીટ કરવામાં એરર: {e}")
+
+    print(f"🗑️ જૂની ફાઇલો ડિલીટ: {deleted}, રાખેલી: {kept}")
+
+
 def main():
     if not os.path.exists('news_data.json'):
         print("❌ news_data.json મળી નથી!")
@@ -553,9 +583,6 @@ def main():
 
     print(f"📰 કુલ {len(news_list)} ન્યૂઝ મળ્યા")
     top_news = news_list[:MAX_NEWS]
-
-    # 🛑 (અહીં પહેલા ફાઇલો ડિલીટ કરવાનો કોડ હતો, જે આપણે કાઢી નાખ્યો છે)
-    # હવે જૂની ફાઇલો ડિલીટ નહીં થાય, જેથી લિંક્સ કાયમ ચાલુ રહે.
 
     generated = []
     for i, news in enumerate(top_news):
@@ -568,6 +595,10 @@ def main():
 
     print(f"\n🎉 કુલ {len(generated)} પેજ બન્યા!")
 
+    # ═══ જૂની ફાઇલોની સફાઈ ═══
+    # news_index.json માં જે ફાઇલો છે તે રાખો, બાકીની 30 દિવસથી જૂની હોય તો ડિલીટ કરો
+    cleanup_old_news_files(generated, max_age_days=30)
+
     with open('news_index.json', 'w', encoding='utf-8') as f:
         json.dump(generated, f, ensure_ascii=False, indent=4)
 
@@ -579,6 +610,7 @@ def main():
     generate_rss(top_news, generated)
 
     print("\n✅ બધું તૈયાર! 🎉")
+
 
 if __name__ == "__main__":
     main()
