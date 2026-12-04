@@ -24,7 +24,7 @@ concurrency:
 jobs:
   update-news:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 45
 
     steps:
 
@@ -41,7 +41,6 @@ jobs:
           cache-dependency-path: requirements.txt
 
       # 3. Install dependencies
-      
       - name: Install dependencies
         run: |
           python -m pip install --upgrade pip
@@ -49,20 +48,10 @@ jobs:
 
           echo "Checking Google GenAI package..."
           python -m pip show google-genai
-  
+
           python -c "from google import genai; print('Google GenAI installed successfully')"
-          
 
-      # Run News Fetcher
-      - name: Run news fetcher
-        env:
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
-          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-        run: python news_fetcher.py
-
-
-      # 4. Run News Fetcher
+      # 4. Run News Fetcher (ફક્ત એક જ વાર)
       - name: Run news fetcher
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
@@ -108,7 +97,7 @@ jobs:
           git config --global user.name "github-actions[bot]"
           git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
-          git pull --rebase --autostash origin main || true
+          git pull --rebase --autostash origin main
 
           git add -A
 
@@ -173,8 +162,9 @@ jobs:
               print("INDEXNOW_KEY secret not set. Skipping IndexNow.")
               exit(0)
 
-          host = "mybharatnews.github.io"
-          sitemap_url = f"https://{host}/bharatnews/sitemap.xml"
+          # GitHub Pages પ્રોજેક્ટ સાઇટ માટે હોસ્ટમાં પાથ પણ શામેલ કરો
+          host = "mybharatnews.github.io/bharatnews"
+          sitemap_url = f"https://{host}/sitemap.xml"
 
           try:
               response = requests.get(sitemap_url, timeout=15)
@@ -188,7 +178,7 @@ jobs:
               print("No URLs found in sitemap.")
               exit(0)
 
-          key_file_url = f"https://{host}/bharatnews/{key}.txt"
+          key_file_url = f"https://{host}/{key}.txt"
 
           try:
               kf = requests.get(key_file_url, timeout=10)
