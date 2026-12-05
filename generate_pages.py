@@ -39,7 +39,15 @@ def escape_js(text):
     return (str(text).replace('\\', '\\\\').replace('</', '<\\/').replace("'", "\\'").replace('"', '\\"').replace('\n', '\\n').replace('\r', ''))
 
 def parse_date_ist(date_str):
-    for fmt in ['%d-%m-%Y %H:%M', '%Y-%m-%d %H:%M:%S', '%Y-%m-%d %H:%M']:
+    """વધુ ફોર્મેટ સપોર્ટ કરે છે (નવા fetcher સાથે સુસંગત)"""
+    for fmt in [
+        '%d-%m-%Y %H:%M',
+        '%Y-%m-%d %H:%M:%S',
+        '%Y-%m-%d %H:%M',
+        '%Y-%m-%dT%H:%M:%S',
+        '%Y-%m-%dT%H:%M:%S%z',
+        '%a, %d %b %Y %H:%M:%S %z',
+    ]:
         try:
             return datetime.strptime(date_str.strip(), fmt).replace(tzinfo=IST)
         except:
@@ -145,11 +153,13 @@ def generate_related_news(current_index, all_news):
 
 
 # ═══════════════════════════════════════════════════════
-# ═══ Article Page (નવી ડિઝાઇન સાથે) ═══
+# ═══ Article Page (સુધારેલો) ═══
 # ═══════════════════════════════════════════════════════
 def generate_article_page(news_item, index, all_news):
     title = news_item.get('title', '')
     summary = news_item.get('summary', '')
+    if not summary:
+        summary = title   # fallback
     link = news_item.get('link', '')
     source = news_item.get('source', '')
     date = news_item.get('date', '')
@@ -164,6 +174,7 @@ def generate_article_page(news_item, index, all_news):
     src_esc = escape_html(source)
     dt_esc = escape_html(date)
     lnk_esc = escape_html(link)
+    update_time = datetime.now(IST).strftime("%d-%m-%Y %H:%M")
 
     structured_data = generate_structured_data(title, summary, page_url, date_iso, source)
     related_news = generate_related_news(index, all_news)
@@ -199,7 +210,6 @@ def generate_article_page(news_item, index, all_news):
     
     full_article = random.choice(templates)
     
-    # સમાચાર પેજની નવી ડિઝાઇન (Moneycontrol જેવી)
     html_content = f"""<!DOCTYPE html>
 <html lang="{SITE_LANG}">
 <head>
@@ -222,14 +232,12 @@ def generate_article_page(news_item, index, all_news):
         body {{ font-family: 'Noto Sans Devanagari', Arial, sans-serif; background-color: #f4f6f8; color: #333; line-height: 1.8; }}
         .container {{ max-width: 800px; margin: 20px auto; padding: 0 15px; }}
         
-        /* હેડર અને મેનૂ */
         .header-top {{ background-color: #fff; padding: 12px 15px; display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #28a745; border-radius: 8px 8px 0 0; }}
         .logo-text {{ font-size: 22px; font-weight: bold; color: #222; text-decoration: none; }}
         .logo-text span {{ color: #28a745; }}
         .navbar {{ background-color: #28a745; padding: 10px 15px; display: flex; gap: 15px; overflow-x: auto; border-radius: 0 0 8px 8px; margin-bottom: 20px; }}
         .navbar a {{ color: white; font-weight: 600; font-size: 14px; white-space: nowrap; text-decoration: none; }}
         
-        /* મુખ્ય કન્ટેન્ટ */
         .article-box {{ background: #fff; padding: 25px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.05); }}
         h1 {{ color: #222; font-size: 24px; margin-bottom: 15px; line-height: 1.4; }}
         h2 {{ color: #28a745; margin-top: 25px; margin-bottom: 15px; font-size: 20px; border-bottom: 1px solid #eee; padding-bottom: 5px; }}
@@ -240,7 +248,6 @@ def generate_article_page(news_item, index, all_news):
         .source-box {{ background: #f8f9fa; padding: 15px; border-radius: 8px; margin: 20px 0; border-left: 4px solid #28a745; font-size: 14px; color: #555; }}
         .back-btn {{ display: inline-block; background: #28a745; color: white; padding: 10px 20px; text-decoration: none; border-radius: 6px; margin-top: 20px; font-weight: 600; }}
         
-        /* શેરિંગ અને ફોલો બટન */
         .copy-go-section, .share-section, .social-follow, .related-news {{ margin: 25px 0; padding: 20px; background: #fff; border-radius: 8px; border: 1px solid #ddd; text-align: center; box-shadow: 0 2px 5px rgba(0,0,0,0.05); }}
         .copy-go-btn {{ background: #1877f2; color: white; padding: 12px 25px; border: none; border-radius: 8px; font-weight: 700; cursor: pointer; font-size: 16px; }}
         .share-buttons, .follow-buttons {{ display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin-top: 15px; }}
@@ -251,7 +258,6 @@ def generate_article_page(news_item, index, all_news):
         .related-news li::before {{ content: "▸"; position: absolute; left: 0; color: #28a745; }}
         .related-news a {{ color: #333; font-weight: 500; text-decoration: none; }}
         
-        /* ફૂટર */
         footer {{ text-align: center; padding: 20px; color: #666; font-size: 13px; margin-top: 30px; border-top: 1px solid #ddd; }}
     </style>
 </head>
@@ -272,11 +278,27 @@ def generate_article_page(news_item, index, all_news):
         <main class="article-box">
             <img src="../market.jpg" alt="News Image" style="width: 100%; border-radius: 8px; margin-bottom: 20px;">
             <h1>{t_esc}</h1>
+
+            <!-- ✅ લેખક/સંપાદકની માહિતી (માનવ-સમીક્ષિત બેજ વગર) -->
+            <div class="author-box" style="display:flex; align-items:center; gap:10px; margin:15px 0; padding:10px; background:#f8f9fa; border-radius:6px;">
+                <div style="width:40px; height:40px; background:#28a745; border-radius:50%; display:flex; align-items:center; justify-content:center; color:white; font-weight:bold;">भ</div>
+                <div>
+                    <div style="font-weight:600; color:#222;">भारत न्यूज़ टीम</div>
+                    <div style="font-size:12px; color:#777;">સંપાદક: भारत न्यूज़ ડેસ્ક | અપડેટ: {update_time} IST</div>
+                </div>
+            </div>
+
+            <!-- ✅ સ્રોત અને તારીખ (માનવ-સમીક્ષિત બેજ વગર) -->
             <div class="source-box">📰 स्रोत: {src_esc} | 🕐 {dt_esc}</div>
             
             {full_article}
             
             <div class="source-box"><strong>मूल स्रोत:</strong> <a href="{lnk_esc}" target="_blank" rel="nofollow">पूरी न्यूज़ यहाँ पढ़ें →</a></div>
+
+            <!-- ✅ AI નોંધ (સલામત રસ્તો) -->
+            <div style="font-size:12px; color:#888; margin-top:15px; padding:10px; background:#fff8e1; border-left:3px solid #ffc107; border-radius:4px;">
+                ℹ️ <strong>नोट:</strong> यह समाचार AI की सहायता से हिंदी में संक्षिप्त किया गया है और मूल स्रोत पर आधारित है। कृपया पूरी जानकारी के लिए ऊपर दिए मूल स्रोत लिंक पर जाएं।
+            </div>
             
             <a href="../index.html" class="back-btn">← होम पेज पर जाएं</a>
         </main>
@@ -299,7 +321,7 @@ def generate_article_page(news_item, index, all_news):
 
 
 # ═══════════════════════════════════════════════════════
-# ═══ Index Page (નવી ડિઝાઇન સાથે) ═══
+# ═══ Index Page ═══
 # ═══════════════════════════════════════════════════════
 def generate_index_page(news_list, generated_files):
     top_5_html = ""
@@ -500,13 +522,15 @@ def generate_sitemap(generated_files):
     with open('sitemap.xml', 'w', encoding='utf-8') as f: f.write(sitemap)
 
 def generate_news_sitemap(news_list, generated_files):
+    """ભવિષ્યની તારીખો પણ સ્વીકારે છે (બ્લોક નહીં)"""
     cutoff = datetime.now(IST) - timedelta(days=NEWS_SITEMAP_DAYS)
     today = datetime.now(IST).strftime('%Y-%m-%d')
     eligible = []
     for i, news in enumerate(news_list):
         if i >= len(generated_files): break
         dt = parse_date_ist(news.get('date', ''))
-        if dt < cutoff or dt > datetime.now(IST) + timedelta(hours=1): continue
+        if dt < cutoff:
+            continue
         eligible.append((news, generated_files[i], dt))
     eligible = eligible[:1000]
 
@@ -543,7 +567,7 @@ def generate_rss(news_list, generated_files):
 # ═══════════════════════════════════════════════════════
 # ═══ Main ═══
 # ═══════════════════════════════════════════════════════
-def cleanup_old_news_files(keep_files, max_age_days=30):
+def cleanup_old_news_files(keep_files, max_age_days=90):
     """
     જૂની ફાઇલો ડિલીટ કરો, પણ:
     - keep_files (news_index.json માંની) ને કદી ન ડિલીટ કરો
@@ -581,6 +605,16 @@ def main():
     with open('news_data.json', 'r', encoding='utf-8') as f:
         news_list = json.load(f)
 
+    # ભવિષ્યની તારીખો સુધારો (જો RSS માં ભૂલ હોય)
+    now_ist = datetime.now(IST)
+    for news in news_list:
+        try:
+            dt = parse_date_ist(news.get('date', ''))
+            if dt > now_ist + timedelta(hours=1):
+                news['date'] = now_ist.strftime("%d-%m-%Y %H:%M")
+        except:
+            pass
+
     print(f"📰 કુલ {len(news_list)} ન્યૂઝ મળ્યા")
     top_news = news_list[:MAX_NEWS]
 
@@ -595,9 +629,8 @@ def main():
 
     print(f"\n🎉 કુલ {len(generated)} પેજ બન્યા!")
 
-    # ═══ જૂની ફાઇલોની સફાઈ ═══
-    # news_index.json માં જે ફાઇલો છે તે રાખો, બાકીની 30 દિવસથી જૂની હોય તો ડિલીટ કરો
-    cleanup_old_news_files(generated, max_age_days=30)
+    # ═══ જૂની ફાઇલોની સફાઈ (90 દિવસ) ═══
+    cleanup_old_news_files(generated, max_age_days=90)
 
     with open('news_index.json', 'w', encoding='utf-8') as f:
         json.dump(generated, f, ensure_ascii=False, indent=4)
