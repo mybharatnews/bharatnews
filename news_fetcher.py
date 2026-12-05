@@ -177,12 +177,22 @@ def get_rss_urls_for_now():
 
 
 def rewrite_news_with_gemini(title_en, summary_en):
-    """Gemini AI થી હિન્દીમાં ફરી લખો"""
+    """Gemini AI થી હિન્દીમાં ફરી લખો (100-150 શબ્દ)"""
     if not client:
         return None, None
 
     prompt = f"""आप एक हिंदी न्यूज़ एडिटर हैं। नीचे अंग्रेज़ी में एक समाचार का शीर्षक और सारांश दिया गया है।
 आपको इसे हिंदी में ऐसे लिखना है कि यह बिल्कुल नया लगे (Paraphrase), लेकिन अर्थ न बदले।
+
+**महत्वपूर्ण निर्देश:**
+1. शीर्षक (title) छोटा और आकर्षक हो (15-25 शब्द)।
+2. सारांश (summary) कम से कम 100-150 शब्दों का हो।
+3. सारांश में निम्नलिखित बातें शामिल करें:
+   - मुख्य घटना क्या है?
+   - यह क्यों महत्वपूर्ण है?
+   - आम लोगों/निवेशकों पर क्या असर पड़ेगा?
+4. भाषा सरल, स्पष्ट और मानवीय हो (AI जैसी न लगे)।
+5. कोई भी तथ्य न बदलें, कोई नई जानकारी न जोड़ें।
 
 अंग्रेज़ी शीर्षक: {title_en}
 अंग्रेज़ी सारांश: {summary_en}
@@ -203,7 +213,7 @@ def rewrite_news_with_gemini(title_en, summary_en):
                     },
                     required=["title", "summary"],
                 ),
-                temperature=0.4,
+                temperature=0.5,   # 0.4 → 0.5 (થોડું વધુ સર્જનાત્મક)
             ),
         )
 
@@ -246,7 +256,7 @@ def fetch_and_translate_news():
             seen_links.add(entry.link)
             unique_entries.append(entry)
 
-    print(f"🔍 डुप्लिकेट हटाने के बाद: {len(unique_entries)} यूनिक समाचार\n")
+    print(f"🔍 डुप्लिकेट लिंक हटाने के बाद: {len(unique_entries)} यूनिक समाचार\n")
 
     sent_news = load_sent_news()
     existing_news = load_existing_news()
@@ -255,10 +265,18 @@ def fetch_and_translate_news():
     for n in existing_news:
         sent_news.add(n.get('link', ''))
 
+    # ✅ Title આધારિત ડુપ્લિકેટ ચેક માટે જૂના ટાઇટલનો સેટ
+    existing_titles = set()
+    for n in existing_news:
+        t = n.get('title', '').strip().lower()
+        if t:
+            existing_titles.add(t)
+
     new_news = []
     sent_count = 0
     max_telegram = 5
     processed_links = set()
+    processed_titles = set()   # ✅ નવા ટાઇટલ માટે
 
     for entry in unique_entries[:30]:
         title_en = entry.title
@@ -289,6 +307,12 @@ def fetch_and_translate_news():
             print(f"⏩ Gemini से लेख नहीं बना: {title_en[:30]}...")
             continue
 
+        # ✅ Title આધારિત ડુપ્લિકેટ ચેક (નવા + જૂના)
+        title_key = title_hi.strip().lower()
+        if title_key in existing_titles or title_key in processed_titles:
+            print(f"⏩ ડુપ્લિકેટ ટાઇટલ: {title_hi[:40]}...")
+            continue
+
         print(f"✅ [{source_name}] {title_hi[:45]}...")
 
         news_item = {
@@ -300,6 +324,7 @@ def fetch_and_translate_news():
         }
         new_news.append(news_item)
         processed_links.add(link)
+        processed_titles.add(title_key)
         sent_news.add(link)  # Telegram ન મોકલાય તો પણ ડુપ્લિકેટ ન થાય
 
         if sent_count < max_telegram:
@@ -323,13 +348,21 @@ def fetch_and_translate_news():
         except Exception:
             filtered_news.append(n)  # તારીખ ખોટી હોય તો રાખો
 
-    # ડુપ્લિકેટ લિંક હટાવો (જૂની + નવી)
+    # ડુપ્લિકેટ લિંક + ટાઇટલ હટાવો (જૂની + નવી)
     final_news = []
-    seen_final = set()
+    seen_final_links = set()
+    seen_final_titles = set()
     for n in filtered_news:
-        if n['link'] not in seen_final:
-            seen_final.add(n['link'])
-            final_news.append(n)
+        link_key = n['link']
+        title_key = n.get('title', '').strip().lower()
+        if link_key in seen_final_links:
+            continue
+        if title_key and title_key in seen_final_titles:
+            continue
+        seen_final_links.add(link_key)
+        if title_key:
+            seen_final_titles.add(title_key)
+        final_news.append(n)
 
     final_news = final_news[:30]
 
