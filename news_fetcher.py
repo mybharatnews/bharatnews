@@ -9,7 +9,7 @@ from google import genai
 from google.genai import types
 
 # ═══════════════════════════════════════
-# RSS फ़ीड ग्रुप (हर 2 घंटे - 12 स्लॉट)
+# RSS फ़ीड ग्रुप (हर 4 घंटे - 6 स्लॉट)
 # ═══════════════════════════════════════
 RSS_SCHEDULE = {
     "00:30": [
@@ -18,67 +18,31 @@ RSS_SCHEDULE = {
         "https://economictimes.indiatimes.com/markets/rssfeeds/1977021501.cms",
         "https://feeds.feedburner.com/ndtvnews-india-news",
     ],
-    "02:30": [
+    "04:30": [
         "https://www.thehindubusinessline.com/markets/feeder/default.rss",
         "https://www.moneycontrol.com/rss/marketreports.xml",
         "https://www.livemint.com/rss/markets",
         "https://www.indiatoday.in/rss/1206514",
     ],
-    "04:30": [
+    "08:30": [
         "https://www.moneycontrol.com/rss/economy.xml",
         "https://economictimes.indiatimes.com/economy/rssfeeds/1373380680.cms",
         "https://www.livemint.com/rss/industry",
-        "https://zeenews.india.com/rss/india-national-news.xml",
-    ],
-    "06:30": [
-        "https://www.zeebiz.com/rss/markets.xml",
-        "https://www.moneycontrol.com/rss/latestnews.xml",
-        "https://www.livemint.com/rss/companies",
-        "https://feeds.feedburner.com/ndtvnews-india-news",
-    ],
-    "08:30": [
-        "https://www.moneycontrol.com/rss/results.xml",
-        "https://economictimes.indiatimes.com/industry/rssfeeds/13352306.cms",
-        "https://www.livemint.com/rss/money",
-        "https://www.indiatoday.in/rss/1206514",
-    ],
-    "10:30": [
-        "https://www.moneycontrol.com/rss/iponews.xml",
-        "https://www.livemint.com/rss/technology",
-        "https://economictimes.indiatimes.com/tech/rssfeeds/13357270.cms",
         "https://zeenews.india.com/rss/india-national-news.xml",
     ],
     "12:30": [
-        "https://www.moneycontrol.com/rss/business.xml",
-        "https://www.livemint.com/rss/news",
-        "https://economictimes.indiatimes.com/markets/rssfeeds/1977021501.cms",
-        "https://feeds.feedburner.com/ndtvnews-india-news",
-    ],
-    "14:30": [
-        "https://www.thehindubusinessline.com/markets/feeder/default.rss",
-        "https://www.moneycontrol.com/rss/marketreports.xml",
-        "https://www.livemint.com/rss/markets",
-        "https://www.indiatoday.in/rss/1206514",
-    ],
-    "16:30": [
-        "https://www.moneycontrol.com/rss/economy.xml",
-        "https://economictimes.indiatimes.com/economy/rssfeeds/1373380680.cms",
-        "https://www.livemint.com/rss/industry",
-        "https://zeenews.india.com/rss/india-national-news.xml",
-    ],
-    "18:30": [
         "https://www.zeebiz.com/rss/markets.xml",
         "https://www.moneycontrol.com/rss/latestnews.xml",
         "https://www.livemint.com/rss/companies",
         "https://feeds.feedburner.com/ndtvnews-india-news",
     ],
-    "20:30": [
+    "16:30": [
         "https://www.moneycontrol.com/rss/results.xml",
         "https://economictimes.indiatimes.com/industry/rssfeeds/13352306.cms",
         "https://www.livemint.com/rss/money",
         "https://www.indiatoday.in/rss/1206514",
     ],
-    "22:30": [
+    "20:30": [
         "https://www.moneycontrol.com/rss/iponews.xml",
         "https://www.livemint.com/rss/technology",
         "https://economictimes.indiatimes.com/tech/rssfeeds/13357270.cms",
@@ -92,7 +56,7 @@ RSS_SCHEDULE = {
 GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY")
 client = genai.Client(api_key=GEMINI_API_KEY) if GEMINI_API_KEY else None
 
-MODEL_ID = "gemini-3.5-flash-lite"
+MODEL_ID = "gemini-3.5-flash-lite"  # તમારું ચાલુ મોડેલ
 
 TELEGRAM_BOT_TOKEN = os.environ.get("TELEGRAM_BOT_TOKEN")
 TELEGRAM_CHAT_ID = os.environ.get("TELEGRAM_CHAT_ID")
@@ -100,23 +64,41 @@ TELEGRAM_CHAT_ID = os.environ.get("TELEGRAM_CHAT_ID")
 SENT_FILE = "sent_news.json"
 NEWS_FILE = "news_data.json"
 
-
+# ═══════════════════════════════════════
+# સહાયક ફંક્શન્સ
+# ═══════════════════════════════════════
 def clean_html(text):
     clean = re.compile('<.*?>')
     return re.sub(clean, '', text).strip()
 
 
 def load_sent_news():
+    """90 દિવસથી જૂની લિંક કાઢી નાખો, પણ વધુમાં વધુ 2000 રાખો"""
     if os.path.exists(SENT_FILE):
         with open(SENT_FILE, 'r', encoding='utf-8') as f:
-            return set(json.load(f))
+            data = json.load(f)
+        # જૂનું ફોર્મેટ (ફક્ત લિસ્ટ) હોય તો તારીખ વગર
+        if isinstance(data, list):
+            return set(data)
+        # નવું ફોર્મેટ: {link: "YYYY-MM-DD"}
+        cutoff = (datetime.datetime.now() - datetime.timedelta(days=90)).strftime("%Y-%m-%d")
+        filtered = {k: v for k, v in data.items() if v >= cutoff}
+        # 2000 થી વધુ ન રાખો (તારીખ પ્રમાણે નવી પહેલા)
+        sorted_items = sorted(filtered.items(), key=lambda x: x[1], reverse=True)[:2000]
+        return set(k for k, v in sorted_items)
     return set()
 
 
 def save_sent_news(sent_set):
-    sent_list = list(sent_set)[-500:]
+    """લિંક સાથે આજની તારીખ સેવ કરો, 90 દિવસથી જૂની કાઢો, 2000 મર્યાદા"""
+    today = datetime.datetime.now().strftime("%Y-%m-%d")
+    sent_data = {link: today for link in sent_set}
+    cutoff = (datetime.datetime.now() - datetime.timedelta(days=90)).strftime("%Y-%m-%d")
+    sent_data = {k: v for k, v in sent_data.items() if v >= cutoff}
+    sorted_items = sorted(sent_data.items(), key=lambda x: x[1], reverse=True)[:2000]
+    sent_data = dict(sorted_items)
     with open(SENT_FILE, 'w', encoding='utf-8') as f:
-        json.dump(sent_list, f, ensure_ascii=False, indent=4)
+        json.dump(sent_data, f, ensure_ascii=False, indent=4)
 
 
 def load_existing_news():
@@ -143,14 +125,15 @@ def get_source_name(url):
 
 
 def send_to_telegram(title, link, summary, source):
+    """HTML parse_mode વાપરો જેથી Markdown error ન થાય"""
     if not TELEGRAM_BOT_TOKEN or not TELEGRAM_CHAT_ID:
         return False
 
-    message = f"""📰 *{title}*
+    message = f"""📰 <b>{title}</b>
 
 {summary[:200]}...
 
-🔗 [पूरी ख़बर पढ़ें]({link})
+🔗 <a href="{link}">पूरी ख़बर पढ़ें</a>
 
 📌 स्रोत: {source}"""
 
@@ -158,7 +141,7 @@ def send_to_telegram(title, link, summary, source):
     payload = {
         'chat_id': TELEGRAM_CHAT_ID,
         'text': message,
-        'parse_mode': 'Markdown',
+        'parse_mode': 'HTML',
         'disable_web_page_preview': False
     }
 
@@ -170,6 +153,7 @@ def send_to_telegram(title, link, summary, source):
 
 
 def get_rss_urls_for_now():
+    """વર્તમાન સમયનો સૌથી નજીકનો સ્લોટ પસંદ કરો (કોઈ પણ સમયે ચાલે)"""
     now = datetime.datetime.now()
     current_time = now.strftime("%H:%M")
     schedule_times = sorted(RSS_SCHEDULE.keys())
@@ -185,18 +169,15 @@ def get_rss_urls_for_now():
         h, m = map(int, time_str.split(':'))
         slot_minutes = h * 60 + m
         diff = abs(current_minutes - slot_minutes)
-        if diff < min_diff and diff <= 60:
+        if diff < min_diff:
             min_diff = diff
             closest_slot = time_str
 
-    if closest_slot:
-        return RSS_SCHEDULE[closest_slot]
-
-    return RSS_SCHEDULE["12:30"]
+    return RSS_SCHEDULE[closest_slot] if closest_slot else list(RSS_SCHEDULE.values())[0]
 
 
 def rewrite_news_with_gemini(title_en, summary_en):
-    """Gemini AI का उपयोग करके समाचार को हिंदी में फिर से लिखें"""
+    """Gemini AI થી હિન્દીમાં ફરી લખો"""
     if not client:
         return None, None
 
@@ -209,7 +190,6 @@ def rewrite_news_with_gemini(title_en, summary_en):
 केवल JSON फ़ॉर्मेट में जवाब दें, जिसमें "title" और "summary" फ़ील्ड हों, दोनों हिंदी में।"""
 
     try:
-        # नए SDK में config को types.GenerateContentConfig के रूप में पास करें
         response = client.models.generate_content(
             model=MODEL_ID,
             contents=prompt,
@@ -258,6 +238,7 @@ def fetch_and_translate_news():
 
     print(f"\n📊 कुल {len(all_entries)} समाचार मिले")
 
+    # ડુપ્લિકેટ લિંક હટાવો
     seen_links = set()
     unique_entries = []
     for entry in all_entries:
@@ -269,6 +250,10 @@ def fetch_and_translate_news():
 
     sent_news = load_sent_news()
     existing_news = load_existing_news()
+
+    # જૂની લિંક sent_news માં ઉમેરો (જેથી ડુપ્લિકેટ ન થાય)
+    for n in existing_news:
+        sent_news.add(n.get('link', ''))
 
     new_news = []
     sent_count = 0
@@ -284,16 +269,23 @@ def fetch_and_translate_news():
         if link in processed_links or link in sent_news:
             continue
 
-        # 🛑 छोटे समाचार स्किप करें
-        if len(title_en) < 35:
-            continue
+        # ખાલી સારાંશ હોય તો ટાઇટલ વાપરો
+        if not summary_en:
+            summary_en = title_en
+
+        # તારીખ RSS માંથી લો (સાચી પ્રકાશન તારીખ)
+        published = entry.get('published_parsed')
+        if published:
+            news_date = datetime.datetime(*published[:6]).strftime("%d-%m-%Y %H:%M")
+        else:
+            news_date = datetime.datetime.now().strftime("%d-%m-%Y %H:%M")
 
         source_name = get_source_name(link)
 
-        # ✨ Gemini AI से समाचार हिंदी में फिर से लिखें
+        # Gemini AI થી હિન્દીમાં ફરી લખો
         title_hi, summary_hi = rewrite_news_with_gemini(title_en, summary_en)
 
-        if not title_hi:
+        if not title_hi or len(title_hi) < 15:
             print(f"⏩ Gemini से लेख नहीं बना: {title_en[:30]}...")
             continue
 
@@ -304,30 +296,49 @@ def fetch_and_translate_news():
             "summary": summary_hi,
             "link": link,
             "source": source_name,
-            "date": datetime.datetime.now().strftime("%d-%m-%Y %H:%M")
+            "date": news_date
         }
         new_news.append(news_item)
         processed_links.add(link)
+        sent_news.add(link)  # Telegram ન મોકલાય તો પણ ડુપ્લિકેટ ન થાય
 
         if sent_count < max_telegram:
             success = send_to_telegram(title_hi, link, summary_hi, source_name)
             if success:
-                sent_news.add(link)
                 sent_count += 1
             time.sleep(2)
 
         if len(new_news) >= 15:
             break
 
+    # જૂની ખબરો 3 દિવસથી વધુ ન રાખો
+    cutoff_date = datetime.datetime.now() - datetime.timedelta(days=3)
     all_news = new_news + existing_news
-    all_news = all_news[:30]
+    filtered_news = []
+    for n in all_news:
+        try:
+            news_dt = datetime.datetime.strptime(n['date'], "%d-%m-%Y %H:%M")
+            if news_dt > cutoff_date:
+                filtered_news.append(n)
+        except Exception:
+            filtered_news.append(n)  # તારીખ ખોટી હોય તો રાખો
+
+    # ડુપ્લિકેટ લિંક હટાવો (જૂની + નવી)
+    final_news = []
+    seen_final = set()
+    for n in filtered_news:
+        if n['link'] not in seen_final:
+            seen_final.add(n['link'])
+            final_news.append(n)
+
+    final_news = final_news[:30]
 
     save_sent_news(sent_news)
 
     print(f"\n📝 नए समाचार: {len(new_news)}")
-    print(f"📚 वेबसाइट पर कुल: {len(all_news)}")
+    print(f"📚 वेबसाइट पर कुल: {len(final_news)}")
 
-    return all_news
+    return final_news
 
 
 if __name__ == "__main__":
