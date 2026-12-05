@@ -2,15 +2,13 @@ name: Auto Market News Update
 
 on:
   schedule:
-    # દર 3 કલાકે (IST)
-    - cron: '30 18 * * *'   # 00:00 IST
-    - cron: '30 21 * * *'   # 03:00 IST
-    - cron: '30 0 * * *'    # 06:00 IST
-    - cron: '30 3 * * *'    # 09:00 IST
-    - cron: '30 6 * * *'    # 12:00 IST
-    - cron: '30 9 * * *'    # 15:00 IST
-    - cron: '30 12 * * *'   # 18:00 IST
-    - cron: '30 15 * * *'   # 21:00 IST
+    # દર 4 કલાકે (IST) — fetcher ના 6 સ્લોટ સાથે મેળ
+    - cron: '30 18 * * *'   # 00:30 IST
+    - cron: '30 22 * * *'   # 04:30 IST
+    - cron: '30 2 * * *'    # 08:30 IST
+    - cron: '30 6 * * *'    # 12:30 IST
+    - cron: '30 10 * * *'   # 16:30 IST
+    - cron: '30 14 * * *'   # 20:30 IST
 
   workflow_dispatch:
 
@@ -24,7 +22,7 @@ concurrency:
 jobs:
   update-news:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 25   # 45 → 25
 
     steps:
 
@@ -51,7 +49,7 @@ jobs:
 
           python -c "from google import genai; print('Google GenAI installed successfully')"
 
-      # 4. Run News Fetcher (ફક્ત એક જ વાર)
+      # 4. Run News Fetcher
       - name: Run news fetcher
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
@@ -74,7 +72,7 @@ jobs:
 
           FAIL=0
 
-          for f in index.html sitemap.xml news-sitemap.xml sitemap_index.xml robots.txt rss.xml news_index.json; do
+          for f in index.html sitemap.xml news-sitemap.xml sitemap_index.xml robots.txt rss.xml news_index.json news_data.json sent_news.json; do
             if [ ! -f "$f" ]; then
               echo "Missing: $f"
               FAIL=1
@@ -97,6 +95,7 @@ jobs:
           git config --global user.name "github-actions[bot]"
           git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
+          git fetch origin main
           git pull --rebase --autostash origin main
 
           git add -A
@@ -162,9 +161,10 @@ jobs:
               print("INDEXNOW_KEY secret not set. Skipping IndexNow.")
               exit(0)
 
-          # GitHub Pages પ્રોજેક્ટ સાઇટ માટે હોસ્ટમાં પાથ પણ શામેલ કરો
-          host = "mybharatnews.github.io/bharatnews"
-          sitemap_url = f"https://{host}/sitemap.xml"
+          # ફક્ત hostname (પાથ નહીં)
+          host = "mybharatnews.github.io"
+          base_url = "https://mybharatnews.github.io/bharatnews"
+          sitemap_url = f"{base_url}/sitemap.xml"
 
           try:
               response = requests.get(sitemap_url, timeout=15)
@@ -178,18 +178,20 @@ jobs:
               print("No URLs found in sitemap.")
               exit(0)
 
-          key_file_url = f"https://{host}/{key}.txt"
+          key_file_url = f"{base_url}/{key}.txt"
 
           try:
               kf = requests.get(key_file_url, timeout=10)
 
               if kf.status_code != 200:
                   print(f"Key file not accessible: {key_file_url}")
+                  exit(0)   # key file ન હોય તો IndexNow ફેલ થશે
               else:
                   print(f"Key file verified: {key_file_url}")
 
           except Exception as e:
               print(f"Could not verify key file: {e}")
+              exit(0)
 
           urls = urls[:10000]
 
