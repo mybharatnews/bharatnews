@@ -56,7 +56,7 @@ RSS_SCHEDULE = {
 GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY")
 client = genai.Client(api_key=GEMINI_API_KEY) if GEMINI_API_KEY else None
 
-MODEL_ID = "gemini-3.5-flash-lite"  # તમારું ચાલુ મોડેલ
+MODEL_ID = "gemini-3.5-flash-lite"
 
 TELEGRAM_BOT_TOKEN = os.environ.get("TELEGRAM_BOT_TOKEN")
 TELEGRAM_CHAT_ID = os.environ.get("TELEGRAM_CHAT_ID")
@@ -71,19 +71,46 @@ def clean_html(text):
     clean = re.compile('<.*?>')
     return re.sub(clean, '', text).strip()
 
+def get_image_url(entry):
+    """RSS એન્ટ્રીમાંથી ઈમેજની લિંક શોધો"""
+    # 1. media_content માંથી
+    if hasattr(entry, 'media_content') and entry.media_content:
+        for media in entry.media_content:
+            if 'url' in media:
+                return media['url']
+    
+    # 2. media_thumbnail માંથી
+    if hasattr(entry, 'media_thumbnail') and entry.media_thumbnail:
+        for media in entry.media_thumbnail:
+            if 'url' in media:
+                return media['url']
+    
+    # 3. enclosures માંથી
+    if hasattr(entry, 'enclosures') and entry.enclosures:
+        for enc in entry.enclosures:
+            if 'image' in enc.get('type', '') or 'href' in enc:
+                return enc.get('href')
+    
+    # 4. HTML કન્ટેન્ટમાંથી (<img src="...">)
+    summary = entry.get('summary', entry.get('description', ''))
+    if summary:
+        match = re.search(r'<img[^>]+src="([^">]+)"', summary)
+        if match:
+            return match.group(1)
+
+    # 5. જો કંઈ ન મળે તો ડિફોલ્ટ ઈમેજ
+    return f"https://mybharatnews.github.io/bharatnews/market.jpg"
+
 
 def load_sent_news():
     """90 દિવસથી જૂની લિંક કાઢી નાખો, પણ વધુમાં વધુ 2000 રાખો"""
     if os.path.exists(SENT_FILE):
         with open(SENT_FILE, 'r', encoding='utf-8') as f:
             data = json.load(f)
-        # જૂનું ફોર્મેટ (ફક્ત લિસ્ટ) હોય તો તારીખ વગર
         if isinstance(data, list):
             return set(data)
-        # નવું ફોર્મેટ: {link: "YYYY-MM-DD"}
         cutoff = (datetime.datetime.now() - datetime.timedelta(days=90)).strftime("%Y-%m-%d")
         filtered = {k: v for k, v in data.items() if v >= cutoff}
-        # 2000 થી વધુ ન રાખો (તારીખ પ્રમાણે નવી પહેલા)
         sorted_items = sorted(filtered.items(), key=lambda x: x[1], reverse=True)[:2000]
         return set(k for k, v in sorted_items)
     return set()
@@ -125,7 +152,6 @@ def get_source_name(url):
 
 
 def send_to_telegram(title, link, summary, source):
-    """HTML parse_mode વાપરો જેથી Markdown error ન થાય"""
     if not TELEGRAM_BOT_TOKEN or not TELEGRAM_CHAT_ID:
         return False
 
@@ -153,7 +179,6 @@ def send_to_telegram(title, link, summary, source):
 
 
 def get_rss_urls_for_now():
-    """વર્તમાન સમયનો સૌથી નજીકનો સ્લોટ પસંદ કરો (કોઈ પણ સમયે ચાલે)"""
     now = datetime.datetime.now()
     current_time = now.strftime("%H:%M")
     schedule_times = sorted(RSS_SCHEDULE.keys())
@@ -177,7 +202,6 @@ def get_rss_urls_for_now():
 
 
 def rewrite_news_with_gemini(title_en, summary_en):
-    """Gemini AI થી હિન્દીમાં ફરી લખો (100-150 શબ્દ)"""
     if not client:
         return None, None
 
@@ -213,7 +237,7 @@ def rewrite_news_with_gemini(title_en, summary_en):
                     },
                     required=["title", "summary"],
                 ),
-                temperature=0.5,   # 0.4 → 0.5 (થોડું વધુ સર્જનાત્મક)
+                temperature=0.5,
             ),
         )
 
@@ -248,7 +272,6 @@ def fetch_and_translate_news():
 
     print(f"\n📊 कुल {len(all_entries)} समाचार मिले")
 
-    # ડુપ્લિકેટ લિંક હટાવો
     seen_links = set()
     unique_entries = []
     for entry in all_entries:
@@ -261,11 +284,9 @@ def fetch_and_translate_news():
     sent_news = load_sent_news()
     existing_news = load_existing_news()
 
-    # જૂની લિંક sent_news માં ઉમેરો (જેથી ડુપ્લિકેટ ન થાય)
     for n in existing_news:
         sent_news.add(n.get('link', ''))
 
-    # ✅ Title આધારિત ડુપ્લિકેટ ચેક માટે જૂના ટાઇટલનો સેટ
     existing_titles = set()
     for n in existing_news:
         t = n.get('title', '').strip().lower()
@@ -276,7 +297,7 @@ def fetch_and_translate_news():
     sent_count = 0
     max_telegram = 5
     processed_links = set()
-    processed_titles = set()   # ✅ નવા ટાઇટલ માટે
+    processed_titles = set()
 
     for entry in unique_entries[:30]:
         title_en = entry.title
@@ -287,11 +308,9 @@ def fetch_and_translate_news():
         if link in processed_links or link in sent_news:
             continue
 
-        # ખાલી સારાંશ હોય તો ટાઇટલ વાપરો
         if not summary_en:
             summary_en = title_en
 
-        # તારીખ RSS માંથી લો (સાચી પ્રકાશન તારીખ)
         published = entry.get('published_parsed')
         if published:
             news_date = datetime.datetime(*published[:6]).strftime("%d-%m-%Y %H:%M")
@@ -299,15 +318,14 @@ def fetch_and_translate_news():
             news_date = datetime.datetime.now().strftime("%d-%m-%Y %H:%M")
 
         source_name = get_source_name(link)
+        image_url = get_image_url(entry)  # ✅ ઈમેજ લો
 
-        # Gemini AI થી હિન્દીમાં ફરી લખો
         title_hi, summary_hi = rewrite_news_with_gemini(title_en, summary_en)
 
         if not title_hi or len(title_hi) < 15:
             print(f"⏩ Gemini से लेख नहीं बना: {title_en[:30]}...")
             continue
 
-        # ✅ Title આધારિત ડુપ્લિકેટ ચેક (નવા + જૂના)
         title_key = title_hi.strip().lower()
         if title_key in existing_titles or title_key in processed_titles:
             print(f"⏩ ડુપ્લિકેટ ટાઇટલ: {title_hi[:40]}...")
@@ -320,12 +338,13 @@ def fetch_and_translate_news():
             "summary": summary_hi,
             "link": link,
             "source": source_name,
-            "date": news_date
+            "date": news_date,
+            "image": image_url  # ✅ ઈમેજ સેવ કરો
         }
         new_news.append(news_item)
         processed_links.add(link)
         processed_titles.add(title_key)
-        sent_news.add(link)  # Telegram ન મોકલાય તો પણ ડુપ્લિકેટ ન થાય
+        sent_news.add(link)
 
         if sent_count < max_telegram:
             success = send_to_telegram(title_hi, link, summary_hi, source_name)
@@ -336,7 +355,6 @@ def fetch_and_translate_news():
         if len(new_news) >= 15:
             break
 
-    # જૂની ખબરો 3 દિવસથી વધુ ન રાખો
     cutoff_date = datetime.datetime.now() - datetime.timedelta(days=3)
     all_news = new_news + existing_news
     filtered_news = []
@@ -346,9 +364,8 @@ def fetch_and_translate_news():
             if news_dt > cutoff_date:
                 filtered_news.append(n)
         except Exception:
-            filtered_news.append(n)  # તારીખ ખોટી હોય તો રાખો
+            filtered_news.append(n)
 
-    # ડુપ્લિકેટ લિંક + ટાઇટલ હટાવો (જૂની + નવી)
     final_news = []
     seen_final_links = set()
     seen_final_titles = set()
