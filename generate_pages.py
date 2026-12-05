@@ -39,7 +39,6 @@ def escape_js(text):
     return (str(text).replace('\\', '\\\\').replace('</', '<\\/').replace("'", "\\'").replace('"', '\\"').replace('\n', '\\n').replace('\r', ''))
 
 def parse_date_ist(date_str):
-    """વધુ ફોર્મેટ સપોર્ટ કરે છે (નવા fetcher સાથે સુસંગત)"""
     for fmt in [
         '%d-%m-%Y %H:%M',
         '%Y-%m-%d %H:%M:%S',
@@ -62,7 +61,7 @@ def make_slug(news_item):
     h = hashlib.sha1(key).hexdigest()[:12]
     return f"market-news-{h}"
 
-def generate_structured_data(title, summary, page_url, date_iso, source):
+def generate_structured_data(title, summary, page_url, date_iso, source, image_url):
     data = {
         "@context": "https://schema.org",
         "@type": "NewsArticle",
@@ -72,7 +71,7 @@ def generate_structured_data(title, summary, page_url, date_iso, source):
         "dateModified": date_iso,
         "author": {"@type": "Organization", "name": SITE_NAME},
         "publisher": {"@type": "Organization", "name": SITE_NAME, "logo": {"@type": "ImageObject", "url": f"{SITE_URL}/icon.png"}},
-        "image": f"{SITE_URL}/market.jpg",
+        "image": image_url,
         "mainEntityOfPage": {"@type": "WebPage", "@id": page_url},
         "articleSection": "Business",
         "inLanguage": "hi-IN",
@@ -153,17 +152,20 @@ def generate_related_news(current_index, all_news):
 
 
 # ═══════════════════════════════════════════════════════
-# ═══ Article Page (સુધારેલો) ═══
+# ═══ Article Page ═══
 # ═══════════════════════════════════════════════════════
 def generate_article_page(news_item, index, all_news):
     title = news_item.get('title', '')
     summary = news_item.get('summary', '')
     if not summary:
-        summary = title   # fallback
+        summary = title
     link = news_item.get('link', '')
     source = news_item.get('source', '')
     date = news_item.get('date', '')
-
+    
+    # ✅ ઈમેજ મેળવો
+    image_url = news_item.get('image', f"{SITE_URL}/market.jpg")
+    
     filename = make_slug(news_item) + '.html'
     page_url = f"{SITE_URL}/news/{filename}"
     date_iso = parse_date_to_iso(date)
@@ -174,15 +176,15 @@ def generate_article_page(news_item, index, all_news):
     src_esc = escape_html(source)
     dt_esc = escape_html(date)
     lnk_esc = escape_html(link)
+    img_esc = escape_html(image_url)
     update_time = datetime.now(IST).strftime("%d-%m-%Y %H:%M")
 
-    structured_data = generate_structured_data(title, summary, page_url, date_iso, source)
+    structured_data = generate_structured_data(title, summary, page_url, date_iso, source, image_url)
     related_news = generate_related_news(index, all_news)
     share_buttons = generate_share_buttons(page_url, title)
     social_follow = generate_social_follow()
     copy_go_button = generate_copy_go_button(title, page_url)
 
-    # લખાણ જનરેટ કરવા માટે
     title_lower = title.lower()
     
     if "bgmi" in title_lower or "game" in title_lower or "gaming" in title_lower or "update" in title_lower:
@@ -222,9 +224,9 @@ def generate_article_page(news_item, index, all_news):
     <meta property="og:description" content="{s_esc}">
     <meta property="og:url" content="{page_url}">
     <meta property="og:type" content="article">
-    <meta property="og:image" content="{SITE_URL}/market.jpg">
+    <meta property="og:image" content="{img_esc}">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:image" content="{SITE_URL}/market.jpg">
+    <meta name="twitter:image" content="{img_esc}">
     {structured_data}
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;700&display=swap" rel="stylesheet">
     <style>
@@ -276,10 +278,9 @@ def generate_article_page(news_item, index, all_news):
         </header>
 
         <main class="article-box">
-            <img src="../market.jpg" alt="News Image" style="width: 100%; border-radius: 8px; margin-bottom: 20px;">
+            <img src="{img_esc}" alt="{t_esc}" style="width: 100%; border-radius: 8px; margin-bottom: 20px;" onerror="this.src='../market.jpg';">
             <h1>{t_esc}</h1>
 
-            <!-- ✅ લેખક/સંપાદકની માહિતી (માનવ-સમીક્ષિત બેજ વગર) -->
             <div class="author-box" style="display:flex; align-items:center; gap:10px; margin:15px 0; padding:10px; background:#f8f9fa; border-radius:6px;">
                 <div style="width:40px; height:40px; background:#28a745; border-radius:50%; display:flex; align-items:center; justify-content:center; color:white; font-weight:bold;">भ</div>
                 <div>
@@ -288,14 +289,12 @@ def generate_article_page(news_item, index, all_news):
                 </div>
             </div>
 
-            <!-- ✅ સ્રોત અને તારીખ (માનવ-સમીક્ષિત બેજ વગર) -->
             <div class="source-box">📰 स्रोत: {src_esc} | 🕐 {dt_esc}</div>
             
             {full_article}
             
             <div class="source-box"><strong>मूल स्रोत:</strong> <a href="{lnk_esc}" target="_blank" rel="nofollow">पूरी न्यूज़ यहाँ पढ़ें →</a></div>
 
-            <!-- ✅ AI નોંધ (સલામત રસ્તો) -->
             <div style="font-size:12px; color:#888; margin-top:15px; padding:10px; background:#fff8e1; border-left:3px solid #ffc107; border-radius:4px;">
                 ℹ️ <strong>नोट:</strong> यह समाचार AI की सहायता से हिंदी में संक्षिप्त किया गया है और मूल स्रोत पर आधारित है। कृपया पूरी जानकारी के लिए ऊपर दिए मूल स्रोत लिंक पर जाएं।
             </div>
@@ -335,10 +334,14 @@ def generate_index_page(news_list, generated_files):
         summary = escape_html(news.get('summary', '')[:150])
         source = escape_html(news.get('source', ''))
         date = escape_html(news.get('date', ''))
+        
+        # ✅ ઈમેજ લો
+        img_url = escape_html(news.get('image', f"{SITE_URL}/market.jpg"))
+
         news_cards += f'''
         <article class="news-card">
             <div class="news-flex">
-                <img src="market.jpg" alt="News Image">
+                <img src="{img_url}" alt="{title}" onerror="this.src='market.jpg';">
                 <div class="news-content">
                     <h2><a href="news/{filename}">{title}</a></h2>
                     <div class="news-meta">📰 {source} | 🕐 {date}</div>
@@ -522,7 +525,6 @@ def generate_sitemap(generated_files):
     with open('sitemap.xml', 'w', encoding='utf-8') as f: f.write(sitemap)
 
 def generate_news_sitemap(news_list, generated_files):
-    """ભવિષ્યની તારીખો પણ સ્વીકારે છે (બ્લોક નહીં)"""
     cutoff = datetime.now(IST) - timedelta(days=NEWS_SITEMAP_DAYS)
     today = datetime.now(IST).strftime('%Y-%m-%d')
     eligible = []
@@ -568,11 +570,6 @@ def generate_rss(news_list, generated_files):
 # ═══ Main ═══
 # ═══════════════════════════════════════════════════════
 def cleanup_old_news_files(keep_files, max_age_days=90):
-    """
-    જૂની ફાઇલો ડિલીટ કરો, પણ:
-    - keep_files (news_index.json માંની) ને કદી ન ડિલીટ કરો
-    - max_age_days થી ઓછી ઉંમરની ફાઇલો ન ડિલીટ કરો
-    """
     if not os.path.exists('news'):
         return
 
@@ -605,7 +602,6 @@ def main():
     with open('news_data.json', 'r', encoding='utf-8') as f:
         news_list = json.load(f)
 
-    # ભવિષ્યની તારીખો સુધારો (જો RSS માં ભૂલ હોય)
     now_ist = datetime.now(IST)
     for news in news_list:
         try:
@@ -629,7 +625,6 @@ def main():
 
     print(f"\n🎉 કુલ {len(generated)} પેજ બન્યા!")
 
-    # ═══ જૂની ફાઇલોની સફાઈ (90 દિવસ) ═══
     cleanup_old_news_files(generated, max_age_days=90)
 
     with open('news_index.json', 'w', encoding='utf-8') as f:
