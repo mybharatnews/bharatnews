@@ -131,7 +131,16 @@ def save_sent_news(sent_set):
 def load_existing_news():
     if os.path.exists(NEWS_FILE):
         with open(NEWS_FILE, 'r', encoding='utf-8') as f:
-            return json.load(f)
+            data = json.load(f)
+            
+        # ✅ નવો સુધારો: જે ખબરોમાં ઈમેજ નથી તેને અહીં જ કાઢી નાખો
+        clean_news = []
+        for n in data:
+            # જો ઈમેજ હોય અને ખાલી ન હોય તો જ લિસ્ટમાં રાખો
+            if n.get('image') and str(n.get('image')).strip() != '':
+                clean_news.append(n)
+                
+        return clean_news
     return []
 
 
