@@ -5,6 +5,7 @@ import time
 import re
 import os
 import requests
+import random  # ✅ નવું ઉમેર્યું (રેન્ડમ વિચાર માટે)
 from google import genai
 from google.genai import types
 
@@ -73,37 +74,30 @@ def clean_html(text):
 
 def get_image_url(entry):
     """RSS એન્ટ્રીમાંથી ઈમેજની લિંક શોધો"""
-    # 1. media_content માંથી
     if hasattr(entry, 'media_content') and entry.media_content:
         for media in entry.media_content:
             if 'url' in media:
                 return media['url']
     
-    # 2. media_thumbnail માંથી
     if hasattr(entry, 'media_thumbnail') and entry.media_thumbnail:
         for media in entry.media_thumbnail:
             if 'url' in media:
                 return media['url']
     
-    # 3. enclosures માંથી
     if hasattr(entry, 'enclosures') and entry.enclosures:
         for enc in entry.enclosures:
             if 'image' in enc.get('type', '') or 'href' in enc:
                 return enc.get('href')
     
-    # 4. HTML કન્ટેન્ટમાંથી (<img src="...">)
     summary = entry.get('summary', entry.get('description', ''))
     if summary:
         match = re.search(r'<img[^>]+src="([^">]+)"', summary)
         if match:
             return match.group(1)
 
-    # 5. જો કંઈ ન મળે તો ડિફોલ્ટ ઈમેજ
     return f"https://mybharatnews.github.io/bharatnews/market.jpg"
 
-
 def load_sent_news():
-    """90 દિવસથી જૂની લિંક કાઢી નાખો, પણ વધુમાં વધુ 2000 રાખો"""
     if os.path.exists(SENT_FILE):
         with open(SENT_FILE, 'r', encoding='utf-8') as f:
             data = json.load(f)
@@ -115,9 +109,7 @@ def load_sent_news():
         return set(k for k, v in sorted_items)
     return set()
 
-
 def save_sent_news(sent_set):
-    """લિંક સાથે આજની તારીખ સેવ કરો, 90 દિવસથી જૂની કાઢો, 2000 મર્યાદા"""
     today = datetime.datetime.now().strftime("%Y-%m-%d")
     sent_data = {link: today for link in sent_set}
     cutoff = (datetime.datetime.now() - datetime.timedelta(days=90)).strftime("%Y-%m-%d")
@@ -127,22 +119,16 @@ def save_sent_news(sent_set):
     with open(SENT_FILE, 'w', encoding='utf-8') as f:
         json.dump(sent_data, f, ensure_ascii=False, indent=4)
 
-
 def load_existing_news():
     if os.path.exists(NEWS_FILE):
         with open(NEWS_FILE, 'r', encoding='utf-8') as f:
             data = json.load(f)
-            
-        # ✅ નવો સુધારો: જે ખબરોમાં ઈમેજ નથી તેને અહીં જ કાઢી નાખો
         clean_news = []
         for n in data:
-            # જો ઈમેજ હોય અને ખાલી ન હોય તો જ લિસ્ટમાં રાખો
             if n.get('image') and str(n.get('image')).strip() != '':
                 clean_news.append(n)
-                
         return clean_news
     return []
-
 
 def get_source_name(url):
     try:
@@ -158,7 +144,6 @@ def get_source_name(url):
         else: return domain
     except Exception:
         return 'Bharat News'
-
 
 def send_to_telegram(title, link, summary, source):
     if not TELEGRAM_BOT_TOKEN or not TELEGRAM_CHAT_ID:
@@ -186,7 +171,6 @@ def send_to_telegram(title, link, summary, source):
     except Exception:
         return False
 
-
 def get_rss_urls_for_now():
     now = datetime.datetime.now()
     current_time = now.strftime("%H:%M")
@@ -209,28 +193,34 @@ def get_rss_urls_for_now():
 
     return RSS_SCHEDULE[closest_slot] if closest_slot else list(RSS_SCHEDULE.values())[0]
 
-
+# ✅ સુધારેલું Gemini પ્રોમ્પ્ટ ફંક્શન (માનવીય સ્પર્શ માટે)
 def rewrite_news_with_gemini(title_en, summary_en):
     if not client:
         return None, None
 
-    prompt = f"""आप एक हिंदी न्यूज़ एडिटर हैं। नीचे अंग्रेज़ी में एक समाचार का शीर्षक और सारांश दिया गया है।
-आपको इसे हिंदी में ऐसे लिखना है कि यह बिल्कुल नया लगे (Paraphrase), लेकिन अर्थ न बदले।
+    # માનવીય સ્પર્શ (Human Touch) આપવા માટે અલગ-અલગ વિચારો
+    perspectives = [
+        "આ ખબર સામાન્ય લોકો માટે કેમ મહત્વની છે તે સમજાવો.",
+        "આ ખબર ભારતીય અર્થતંત્ર પર શું અસર કરશે તે ઉમેરો.",
+        "આ ખબર નાના રોકાણકારો માટે શું અર્થ ધરાવે છે તે જણાવો.",
+        "આ ખબરની સામાન્ય માણસના જીવન પર શું અસર થશે તે લખો."
+    ]
+    perspective_instruction = random.choice(perspectives)
 
-**महत्वपूर्ण निर्देश:**
-1. शीर्षक (title) छोटा और आकर्षक हो (15-25 शब्द)।
-2. सारांश (summary) कम से कम 100-150 शब्दों का हो।
-3. सारांश में निम्नलिखित बातें शामिल करें:
-   - मुख्य घटना क्या है?
-   - यह क्यों महत्वपूर्ण है?
-   - आम लोगों/निवेशकों पर क्या असर पड़ेगा?
-4. भाषा सरल, स्पष्ट और मानवीय हो (AI जैसी न लगे)।
-5. कोई भी तथ्य न बदलें, कोई नई जानकारी न जोड़ें।
+    prompt = f"""आप एक अनुभवी हिंदी न्यूज़ एडिटर हैं। नीचे अंग्रेज़ी में एक समाचार का शीर्षक और सारांश दिया गया है।
+
+**महत्वपूर्ण निर्देश (Google News Guidelines के लिए):**
+1. **Paraphrase (पुनर्लेखन):** इसे हिंदी में बिल्कुल नए अंदाज में लिखें। शब्द-दर-शब्द अनुवाद न करें।
+2. **Human Touch (मानवीय स्पर्श):** AI जैसी रोबोटिक भाषा का उपयोग न करें। ऐसा लिखें जैसे कोई पत्रकार खुद समझा रहा हो।
+3. **शीर्षक (Title):** छोटा, आकर्षक और क्लिक करने योग्य हो (15-25 शब्द)।
+4. **सारांश (Summary):** कम से कम 120-150 शब्दों का हो।
+5. **विशेष निर्देश:** {perspective_instruction}
+6. **तथ्य:** कोई भी तथ्य न बदलें, कोई नई झूठी जानकारी न जोड़ें।
 
 अंग्रेज़ी शीर्षक: {title_en}
 अंग्रेज़ी सारांश: {summary_en}
 
-केवल JSON फ़ॉर्मेट में जवाब दें, जिसमें "title" और "summary" फ़ील्ड हों, दोनों हिंदी में।"""
+केवल JSON फ़ॉर्मेट में जवाब दें, जिसमें "title" और "summary" फ़ील्ड हों, दोनों शुद्ध हिंदी में।"""
 
     try:
         response = client.models.generate_content(
@@ -246,7 +236,7 @@ def rewrite_news_with_gemini(title_en, summary_en):
                     },
                     required=["title", "summary"],
                 ),
-                temperature=0.5,
+                temperature=0.7, # ✅ 0.5 થી 0.7 કર્યું જેથી ભાષા વધુ કુદરતી અને અલગ લાગે
             ),
         )
 
@@ -327,7 +317,7 @@ def fetch_and_translate_news():
             news_date = datetime.datetime.now().strftime("%d-%m-%Y %H:%M")
 
         source_name = get_source_name(link)
-        image_url = get_image_url(entry)  # ✅ ઈમેજ લો
+        image_url = get_image_url(entry)
 
         title_hi, summary_hi = rewrite_news_with_gemini(title_en, summary_en)
 
@@ -348,7 +338,7 @@ def fetch_and_translate_news():
             "link": link,
             "source": source_name,
             "date": news_date,
-            "image": image_url  # ✅ ઈમેજ સેવ કરો
+            "image": image_url
         }
         new_news.append(news_item)
         processed_links.add(link)
