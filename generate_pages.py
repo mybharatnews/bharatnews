@@ -553,7 +553,7 @@ def generate_sitemap_index():
     with open('sitemap_index.xml', 'w', encoding='utf-8') as f: f.write(idx)
 
 def generate_robots():
-        robots = f"""User-agent: *
+    robots = f"""User-agent: *
 Allow: /
 Disallow: /news_index.json
 Disallow: /news_data.json
