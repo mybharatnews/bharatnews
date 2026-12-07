@@ -567,7 +567,7 @@ Allow: /
 Sitemap: {SITE_URL}/sitemap.xml
 Sitemap: {SITE_URL}/news-sitemap.xml
 """
-    with open('robots.txt', 'w', encoding='utf-8') as f: f.write(robots)
+with open('robots.txt', 'w', encoding='utf-8') as f: f.write(robots)
 
 def generate_rss(news_list, generated_files):
     now = email.utils.format_datetime(datetime.now(IST))
