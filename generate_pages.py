@@ -553,22 +553,20 @@ def generate_sitemap_index():
     with open('sitemap_index.xml', 'w', encoding='utf-8') as f: f.write(idx)
 
 def generate_robots():
-    robots = f"""User-agent: *
-Allow: /
-Disallow: /news_index.json
-Disallow: /news_data.json
-Disallow: /sitemap.xml
-Disallow: /news-sitemap.xml
-Disallow: /sitemap_index.xml
-
-User-agent: Googlebot-News
-Allow: /
-
-Sitemap: {SITE_URL}/sitemap.xml
-Sitemap: {SITE_URL}/news-sitemap.xml
-"""
-with open('robots.txt', 'w', encoding='utf-8') as f: f.write(robots)
-
+    robots = "User-agent: *\n"
+    robots += "Allow: /\n"
+    robots += "Disallow: /news_index.json\n"
+    robots += "Disallow: /news_data.json\n"
+    robots += "Disallow: /sitemap.xml\n"
+    robots += "Disallow: /news-sitemap.xml\n"
+    robots += "Disallow: /sitemap_index.xml\n\n"
+    robots += "User-agent: Googlebot-News\n"
+    robots += "Allow: /\n\n"
+    robots += f"Sitemap: {SITE_URL}/sitemap.xml\n"
+    robots += f"Sitemap: {SITE_URL}/news-sitemap.xml\n"
+    
+    with open('robots.txt', 'w', encoding='utf-8') as f:
+        f.write(robots)
 def generate_rss(news_list, generated_files):
     now = email.utils.format_datetime(datetime.now(IST))
     rss_items = ""
