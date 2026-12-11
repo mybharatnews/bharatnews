@@ -1,6 +1,16 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
   <url>
+    <loc>https://mybharatnews.github.io/bharatnews/news/market-news-4ebc443918c5.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <news:news>
+      <news:publication><news:name>भारत न्यूज़</news:name><news:language>hi</news:language></news:publication>
+      <news:publication_date>2026-12-11T08:05:00+05:30</news:publication_date>
+      <news:title>मुंबई, हैदराबाद और चेन्नई में बिजली की मांग में बड़ा उछाल, साल 2030 तक डेटा सेंटर खा जाएंगे एक तिहाई बिजली!</news:title>
+      <news:keywords>share market, stock market, sensex, nifty, business</news:keywords>
+    </news:news>
+  </url>
+  <url>
     <loc>https://mybharatnews.github.io/bharatnews/news/market-news-00ebae8f06e5.html</loc>
     <lastmod>2026-12-11</lastmod>
     <news:news>
@@ -287,16 +297,6 @@
       <news:publication><news:name>भारत न्यूज़</news:name><news:language>hi</news:language></news:publication>
       <news:publication_date>2026-12-10T07:43:00+05:30</news:publication_date>
       <news:title>फ्लिपकार्ट और ब्लिंकिट की आंधी के बीच अमेज़ॅन का नया दांव: भारत में कैसे पलटेगी बाजी?</news:title>
-      <news:keywords>share market, stock market, sensex, nifty, business</news:keywords>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://mybharatnews.github.io/bharatnews/news/market-news-15c3c0c09c71.html</loc>
-    <lastmod>2026-12-11</lastmod>
-    <news:news>
-      <news:publication><news:name>भारत न्यूज़</news:name><news:language>hi</news:language></news:publication>
-      <news:publication_date>2026-12-10T09:45:00+05:30</news:publication_date>
-      <news:title>2029 अभी दूर है: कांग्रेस और आरजेडी-एनसीपी (एसपी) के बीच गठबंधन टूटने की कोई जल्दबाजी नहीं</news:title>
       <news:keywords>share market, stock market, sensex, nifty, business</news:keywords>
     </news:news>
   </url>
