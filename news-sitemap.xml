@@ -1,6 +1,16 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
   <url>
+    <loc>https://mybharatnews.github.io/bharatnews/news/market-news-d47a7a892c5a.html</loc>
+    <lastmod>2026-12-13</lastmod>
+    <news:news>
+      <news:publication><news:name>भारत न्यूज़</news:name><news:language>hi</news:language></news:publication>
+      <news:publication_date>2026-12-13T09:14:00+05:30</news:publication_date>
+      <news:title>आंध्र प्रदेश के कुप्पम में बड़ा निवेश: 11 कंपनियों ने किए 1,279 करोड़ के समझौते, मिलेंगे 16,000 नए रोजगार</news:title>
+      <news:keywords>share market, stock market, sensex, nifty, business</news:keywords>
+    </news:news>
+  </url>
+  <url>
     <loc>https://mybharatnews.github.io/bharatnews/news/market-news-e13e262c8e5b.html</loc>
     <lastmod>2026-12-13</lastmod>
     <news:news>
@@ -287,16 +297,6 @@
       <news:publication><news:name>भारत न्यूज़</news:name><news:language>hi</news:language></news:publication>
       <news:publication_date>2026-12-12T04:53:00+05:30</news:publication_date>
       <news:title>ड्रैगन के देश में उतरा आर्टिफिशियल इंटेलिजेंस का बादशाह, चीन में अपनी पहली कंपनी बनाकर अमेरिका को चौंकाया</news:title>
-      <news:keywords>share market, stock market, sensex, nifty, business</news:keywords>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://mybharatnews.github.io/bharatnews/news/market-news-1b4424b43787.html</loc>
-    <lastmod>2026-12-13</lastmod>
-    <news:news>
-      <news:publication><news:name>भारत न्यूज़</news:name><news:language>hi</news:language></news:publication>
-      <news:publication_date>2026-12-12T13:38:00+05:30</news:publication_date>
-      <news:title>बिना सिम के नहीं चलेंगे मैसेजिंग ऐप्स? 1 जनवरी 2027 से बदल जाएंगे चैटिंग के सभी नियम</news:title>
       <news:keywords>share market, stock market, sensex, nifty, business</news:keywords>
     </news:news>
   </url>
