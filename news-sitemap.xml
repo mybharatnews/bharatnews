@@ -1,6 +1,26 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
   <url>
+    <loc>https://mybharatnews.github.io/bharatnews/news/market-news-4ba11013c155.html</loc>
+    <lastmod>2026-12-14</lastmod>
+    <news:news>
+      <news:publication><news:name>भारत न्यूज़</news:name><news:language>hi</news:language></news:publication>
+      <news:publication_date>2026-12-13T19:40:00+05:30</news:publication_date>
+      <news:title>चीनी के महंगे होने का मंडरा रहा है खतरा, सरकार ने धीमी आयात गति पर जताई गहरी चिंता</news:title>
+      <news:keywords>share market, stock market, sensex, nifty, business</news:keywords>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://mybharatnews.github.io/bharatnews/news/market-news-7c507c63c615.html</loc>
+    <lastmod>2026-12-14</lastmod>
+    <news:news>
+      <news:publication><news:name>भारत न्यूज़</news:name><news:language>hi</news:language></news:publication>
+      <news:publication_date>2026-12-14T09:10:00+05:30</news:publication_date>
+      <news:title>अहान पांडे और चंकी पांडे ने मुंबई के पॉश इलाके पाली हिल में खरीदी 7.5 करोड़ रुपये की शानदार प्रॉपर्टी</news:title>
+      <news:keywords>share market, stock market, sensex, nifty, business</news:keywords>
+    </news:news>
+  </url>
+  <url>
     <loc>https://mybharatnews.github.io/bharatnews/news/market-news-ddfcc2134a1b.html</loc>
     <lastmod>2026-12-14</lastmod>
     <news:news>
@@ -277,26 +297,6 @@
       <news:publication><news:name>भारत न्यूज़</news:name><news:language>hi</news:language></news:publication>
       <news:publication_date>2026-12-13T11:54:00+05:30</news:publication_date>
       <news:title>पायलटों की भर्ती के लिए नया सुरक्षा ढांचा तैयार कर रही हैं एयरलाइंस, क्या अब छिपाना होगा पुराना इतिहास?</news:title>
-      <news:keywords>share market, stock market, sensex, nifty, business</news:keywords>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://mybharatnews.github.io/bharatnews/news/market-news-ed22add7f580.html</loc>
-    <lastmod>2026-12-14</lastmod>
-    <news:news>
-      <news:publication><news:name>भारत न्यूज़</news:name><news:language>hi</news:language></news:publication>
-      <news:publication_date>2026-12-13T10:57:00+05:30</news:publication_date>
-      <news:title>टीबीएस मोटर का बड़ा ऐलान: वित्तीय वर्ष 2028 से शुरू होगी फ्लेक्स-फ्यूल टू-व्हीलर की डिलीवरी, पेट्रोल और इलेक्ट</news:title>
-      <news:keywords>share market, stock market, sensex, nifty, business</news:keywords>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://mybharatnews.github.io/bharatnews/news/market-news-3550e6378712.html</loc>
-    <lastmod>2026-12-14</lastmod>
-    <news:news>
-      <news:publication><news:name>भारत न्यूज़</news:name><news:language>hi</news:language></news:publication>
-      <news:publication_date>2026-12-13T09:48:00+05:30</news:publication_date>
-      <news:title>आदित्य बिड़ला रियल एस्टेट का बड़ा दांव: अगले 5 साल में ऑफिस रेंटल इनकम को 10 गुना बढ़ाने का लक्ष्य</news:title>
       <news:keywords>share market, stock market, sensex, nifty, business</news:keywords>
     </news:news>
   </url>
