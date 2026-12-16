@@ -1,6 +1,16 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
   <url>
+    <loc>https://mybharatnews.github.io/bharatnews/news/market-news-b10ad63c9604.html</loc>
+    <lastmod>2026-12-16</lastmod>
+    <news:news>
+      <news:publication><news:name>भारत न्यूज़</news:name><news:language>hi</news:language></news:publication>
+      <news:publication_date>2026-12-16T07:50:00+05:30</news:publication_date>
+      <news:title>क्या भारत की एआई महाशक्ति बनने की राह में सबसे बड़ा रोड़ा बन रही है स्किल्स की भारी कमी?</news:title>
+      <news:keywords>share market, stock market, sensex, nifty, business</news:keywords>
+    </news:news>
+  </url>
+  <url>
     <loc>https://mybharatnews.github.io/bharatnews/news/market-news-c3c125cb8e2f.html</loc>
     <lastmod>2026-12-16</lastmod>
     <news:news>
@@ -287,16 +297,6 @@
       <news:publication><news:name>भारत न्यूज़</news:name><news:language>hi</news:language></news:publication>
       <news:publication_date>2026-12-15T09:33:00+05:30</news:publication_date>
       <news:title>Nvidia का बड़ा दांव: अमेज़न को एआई चिप्स के लिए मिला एक साल तक का समय,मेटा को भी राहत</news:title>
-      <news:keywords>share market, stock market, sensex, nifty, business</news:keywords>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://mybharatnews.github.io/bharatnews/news/market-news-231fb8c6db86.html</loc>
-    <lastmod>2026-12-16</lastmod>
-    <news:news>
-      <news:publication><news:name>भारत न्यूज़</news:name><news:language>hi</news:language></news:publication>
-      <news:publication_date>2026-12-15T08:59:00+05:30</news:publication_date>
-      <news:title>AI के दौर में कैसे बदल गए हैं भारत के बच्चे? जाने-माने क्विज़मास्टर ने खोले बड़े राज</news:title>
       <news:keywords>share market, stock market, sensex, nifty, business</news:keywords>
     </news:news>
   </url>
