@@ -7,6 +7,18 @@
         <priority>1.0</priority>
     </url>
     <url>
+        <loc>https://mybharatnews.github.io/bharatnews/news/market-news-149b09c2f2da.html</loc>
+        <lastmod>2026-12-16</lastmod>
+        <changefreq>daily</changefreq>
+        <priority>0.8</priority>
+    </url>
+    <url>
+        <loc>https://mybharatnews.github.io/bharatnews/news/market-news-4bd6387e5ac3.html</loc>
+        <lastmod>2026-12-16</lastmod>
+        <changefreq>daily</changefreq>
+        <priority>0.8</priority>
+    </url>
+    <url>
         <loc>https://mybharatnews.github.io/bharatnews/news/market-news-b10ad63c9604.html</loc>
         <lastmod>2026-12-16</lastmod>
         <changefreq>daily</changefreq>
@@ -170,18 +182,6 @@
     </url>
     <url>
         <loc>https://mybharatnews.github.io/bharatnews/news/market-news-2d7211c9880f.html</loc>
-        <lastmod>2026-12-16</lastmod>
-        <changefreq>daily</changefreq>
-        <priority>0.8</priority>
-    </url>
-    <url>
-        <loc>https://mybharatnews.github.io/bharatnews/news/market-news-df6a2b606b42.html</loc>
-        <lastmod>2026-12-16</lastmod>
-        <changefreq>daily</changefreq>
-        <priority>0.8</priority>
-    </url>
-    <url>
-        <loc>https://mybharatnews.github.io/bharatnews/news/market-news-9f7d1beb31bf.html</loc>
         <lastmod>2026-12-16</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
