@@ -1,6 +1,36 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
   <url>
+    <loc>https://mybharatnews.github.io/bharatnews/news/market-news-d9c4810f07a5.html</loc>
+    <lastmod>2026-12-18</lastmod>
+    <news:news>
+      <news:publication><news:name>भारत न्यूज़</news:name><news:language>hi</news:language></news:publication>
+      <news:publication_date>2026-12-17T19:13:00+05:30</news:publication_date>
+      <news:title>क्लॉड एआई का कमाल: अब कंप्यूटर पर बोलकर टाइप करें और पाएं लाइव अनुवाद का शानदार अनुभव</news:title>
+      <news:keywords>share market, stock market, sensex, nifty, business</news:keywords>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://mybharatnews.github.io/bharatnews/news/market-news-de8fd0d2196d.html</loc>
+    <lastmod>2026-12-18</lastmod>
+    <news:news>
+      <news:publication><news:name>भारत न्यूज़</news:name><news:language>hi</news:language></news:publication>
+      <news:publication_date>2026-12-17T19:10:00+05:30</news:publication_date>
+      <news:title>माइक्रोसॉफ्ट के एआई टूल को लगा झटका, क्या कम हो रहा है ग्राहकों का उत्साह? जानिए अंदर की बात</news:title>
+      <news:keywords>share market, stock market, sensex, nifty, business</news:keywords>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://mybharatnews.github.io/bharatnews/news/market-news-528e71ea6f33.html</loc>
+    <lastmod>2026-12-18</lastmod>
+    <news:news>
+      <news:publication><news:name>भारत न्यूज़</news:name><news:language>hi</news:language></news:publication>
+      <news:publication_date>2026-12-17T19:08:00+05:30</news:publication_date>
+      <news:title>आर्टिफिशियल इंटेलिजेंस की दुनिया में तहलका: एनवीडिया का नया बिजनेस मॉडल, क्या क्लाउड कंपनियों की बढ़ेगी मुश्कि</news:title>
+      <news:keywords>share market, stock market, sensex, nifty, business</news:keywords>
+    </news:news>
+  </url>
+  <url>
     <loc>https://mybharatnews.github.io/bharatnews/news/market-news-5bea17a65782.html</loc>
     <lastmod>2026-12-18</lastmod>
     <news:news>
@@ -267,36 +297,6 @@
       <news:publication><news:name>भारत न्यूज़</news:name><news:language>hi</news:language></news:publication>
       <news:publication_date>2026-12-17T03:30:00+05:30</news:publication_date>
       <news:title>वर्ष 2027 में पूरी तरह बदल जाएगी वकीलों की दुनिया: सुप्रीम कोर्ट के नए नियम और एआई का होगा कड़ा पहरा</news:title>
-      <news:keywords>share market, stock market, sensex, nifty, business</news:keywords>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://mybharatnews.github.io/bharatnews/news/market-news-e771839fd1c4.html</loc>
-    <lastmod>2026-12-18</lastmod>
-    <news:news>
-      <news:publication><news:name>भारत न्यूज़</news:name><news:language>hi</news:language></news:publication>
-      <news:publication_date>2026-12-17T02:09:00+05:30</news:publication_date>
-      <news:title>गिफ्ट निफ्टी के कमजोर संकेतों से भारतीय बाजार में सतर्क शुरुआत के आसार, एशियाई बाजारों का रुख भी मिलाजुला</news:title>
-      <news:keywords>share market, stock market, sensex, nifty, business</news:keywords>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://mybharatnews.github.io/bharatnews/news/market-news-e351fe35ccb6.html</loc>
-    <lastmod>2026-12-18</lastmod>
-    <news:news>
-      <news:publication><news:name>भारत न्यूज़</news:name><news:language>hi</news:language></news:publication>
-      <news:publication_date>2026-12-17T02:10:00+05:30</news:publication_date>
-      <news:title>शेयर बाजार लाइव अपडेट: आज खरीदें भारत हेवी इलेक्ट्रिकल्स लिमिटेड (BHEL) का शेयर, मिल सकता है बंपर मुनाफा!</news:title>
-      <news:keywords>share market, stock market, sensex, nifty, business</news:keywords>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://mybharatnews.github.io/bharatnews/news/market-news-740d4e033641.html</loc>
-    <lastmod>2026-12-18</lastmod>
-    <news:news>
-      <news:publication><news:name>भारत न्यूज़</news:name><news:language>hi</news:language></news:publication>
-      <news:publication_date>2026-12-17T01:57:00+05:30</news:publication_date>
-      <news:title>हैंडाल्को, जियो फाइनेंशियल और पतंजलि सहित आज के बाजार में इन चुनिंदा शेयरों पर रहेगी निवेशकों की पैनी नजर</news:title>
       <news:keywords>share market, stock market, sensex, nifty, business</news:keywords>
     </news:news>
   </url>
