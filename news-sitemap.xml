@@ -1,6 +1,16 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
   <url>
+    <loc>https://mybharatnews.github.io/bharatnews/news/market-news-5015fe5be7ba.html</loc>
+    <lastmod>2026-12-21</lastmod>
+    <news:news>
+      <news:publication><news:name>भारत न्यूज़</news:name><news:language>hi</news:language></news:publication>
+      <news:publication_date>2026-12-20T05:42:00+05:30</news:publication_date>
+      <news:title>Vivo V80 FE, Oppo Reno 16c या Nothing 4a Pro: पचास हजार के बजट में कौन सा स्मार्टफोन देगा सबसे दमदार फीचर्स?</news:title>
+      <news:keywords>share market, stock market, sensex, nifty, business</news:keywords>
+    </news:news>
+  </url>
+  <url>
     <loc>https://mybharatnews.github.io/bharatnews/news/market-news-79effbdd8031.html</loc>
     <lastmod>2026-12-21</lastmod>
     <news:news>
@@ -287,16 +297,6 @@
       <news:publication><news:name>भारत न्यूज़</news:name><news:language>hi</news:language></news:publication>
       <news:publication_date>2026-12-19T09:42:00+05:30</news:publication_date>
       <news:title>भारत की आर्थिक तरक्की का सबसे बड़ा राज क्या है? एनएसई के सीईओ आशीष कुमार चौहान ने खोला बड़ा राज</news:title>
-      <news:keywords>share market, stock market, sensex, nifty, business</news:keywords>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://mybharatnews.github.io/bharatnews/news/market-news-02c19a93f7dc.html</loc>
-    <lastmod>2026-12-21</lastmod>
-    <news:news>
-      <news:publication><news:name>भारत न्यूज़</news:name><news:language>hi</news:language></news:publication>
-      <news:publication_date>2026-12-19T09:32:00+05:30</news:publication_date>
-      <news:title>सुरक्षित सरकारी बॉन्डों पर पांच प्रतिशत रिटर्न मिलने से बिटकॉइन के लिए बढ़ी मुश्किलें, क्या निवेशकों का मोहभंग</news:title>
       <news:keywords>share market, stock market, sensex, nifty, business</news:keywords>
     </news:news>
   </url>
