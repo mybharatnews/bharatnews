@@ -1,6 +1,26 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
   <url>
+    <loc>https://mybharatnews.github.io/bharatnews/news/market-news-479dabb23d1a.html</loc>
+    <lastmod>2026-12-27</lastmod>
+    <news:news>
+      <news:publication><news:name>भारत न्यूज़</news:name><news:language>hi</news:language></news:publication>
+      <news:publication_date>2026-12-26T10:56:00+05:30</news:publication_date>
+      <news:title>आधार और पैन लीक से घबराए लोग! नागपुर की इस नई तकनीक से क्या सच में सुरक्षित रहेगा आपका डेटा?</news:title>
+      <news:keywords>share market, stock market, sensex, nifty, business</news:keywords>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://mybharatnews.github.io/bharatnews/news/market-news-6801658cb596.html</loc>
+    <lastmod>2026-12-27</lastmod>
+    <news:news>
+      <news:publication><news:name>भारत न्यूज़</news:name><news:language>hi</news:language></news:publication>
+      <news:publication_date>2026-12-26T03:31:00+05:30</news:publication_date>
+      <news:title>इटली की दिग्गज भुगतान कंपनी नेक्सी पर बड़ा साइबर हमला, ग्राहकों का संवेदनशील पेमेंट डेटा हुआ चोरी</news:title>
+      <news:keywords>share market, stock market, sensex, nifty, business</news:keywords>
+    </news:news>
+  </url>
+  <url>
     <loc>https://mybharatnews.github.io/bharatnews/news/market-news-d1a724a60901.html</loc>
     <lastmod>2026-12-27</lastmod>
     <news:news>
@@ -277,26 +297,6 @@
       <news:publication><news:name>भारत न्यूज़</news:name><news:language>hi</news:language></news:publication>
       <news:publication_date>2026-12-26T02:19:00+05:30</news:publication_date>
       <news:title>जम्मू-कश्मीर के बांदीपोरा में भारी बर्फबारी के बीच भयानक हिमस्खलन, 3 लोगों की मौत और एक लापता</news:title>
-      <news:keywords>share market, stock market, sensex, nifty, business</news:keywords>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://mybharatnews.github.io/bharatnews/news/market-news-0defb44cca55.html</loc>
-    <lastmod>2026-12-27</lastmod>
-    <news:news>
-      <news:publication><news:name>भारत न्यूज़</news:name><news:language>hi</news:language></news:publication>
-      <news:publication_date>2026-12-26T02:11:00+05:30</news:publication_date>
-      <news:title>उत्तर प्रदेश की शातिर महिला का हैरान करने वाला कारनामा: तीन बार रचाई शादी, पतियों को ठगा और सरकारी योजनाओं का </news:title>
-      <news:keywords>share market, stock market, sensex, nifty, business</news:keywords>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://mybharatnews.github.io/bharatnews/news/market-news-75783ca73126.html</loc>
-    <lastmod>2026-12-27</lastmod>
-    <news:news>
-      <news:publication><news:name>भारत न्यूज़</news:name><news:language>hi</news:language></news:publication>
-      <news:publication_date>2026-12-26T01:57:00+05:30</news:publication_date>
-      <news:title>भोपाल में चाय छलकने पर खौफनाक वारदात: मामूली विवाद के बाद युवक को 3 किलोमीटर तक कार से घसीटा, चार गिरफ्तार</news:title>
       <news:keywords>share market, stock market, sensex, nifty, business</news:keywords>
     </news:news>
   </url>
