@@ -571,11 +571,7 @@ def generate_news_sitemap(news_list, generated_files):
         eligible.append((news, generated_files[i], dt))
     eligible = eligible[:1000]
 
-    news_sitemap = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">\n'
-    for news, filename, dt in eligible:
-        title = escape_xml(news.get('title', '')[:110])
-        page_url = f"{SITE_URL}/news/{filename}"
-        news_sitemap += f'''  <url>\n    <loc>{escape_xml(page_url)}</loc>\n    <lastmod>{today}</lastmod>\n    <news:news>\n      <news:publication><news:name>{escape_xml(SITE_NAME)}</news:name><news:language>hi</news:language></news:publication>\n      <news:publication_date>{dt.isoformat()}</news:publication_date>\n      <news:title>{title}</news:title>\n      <news:keywords></news:keywords>    </news:news>\n  </url>\n'''
+    news_sitemap += f'''  <url>\n    <loc>{escape_xml(page_url)}</loc>\n    <lastmod>{today}</lastmod>\n    <news:news>\n      <news:publication><news:name>{escape_xml(SITE_NAME)}</news:name><news:language>hi</news:language></news:publication>\n      <news:publication_date>{dt.isoformat()}</news:publication_date>\n      <news:title>{title}</news:title>\n    </news:news>\n  </url>\n'''
     news_sitemap += '</urlset>'
     with open('news-sitemap.xml', 'w', encoding='utf-8') as f: f.write(news_sitemap)
 
