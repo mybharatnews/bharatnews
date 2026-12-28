@@ -2,12 +2,10 @@ User-agent: *
 Allow: /
 Disallow: /news_index.json
 Disallow: /news_data.json
-Disallow: /sitemap.xml
-Disallow: /news-sitemap.xml
-Disallow: /sitemap_index.xml
 
 User-agent: Googlebot-News
 Allow: /
 
 Sitemap: https://mybharatnews.github.io/bharatnews/sitemap.xml
 Sitemap: https://mybharatnews.github.io/bharatnews/news-sitemap.xml
+Sitemap: https://mybharatnews.github.io/bharatnews/sitemap_index.xml
