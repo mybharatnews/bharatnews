@@ -1,6 +1,24 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
   <url>
+    <loc>https://mybharatnews.github.io/bharatnews/news/market-news-770c7766c42d.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <news:news>
+      <news:publication><news:name>भारत न्यूज़</news:name><news:language>hi</news:language></news:publication>
+      <news:publication_date>2026-12-28T15:14:00+05:30</news:publication_date>
+      <news:title>स्पाइसजेट के कर्मचारियों पर टूटा दुखों का पहाड़, एक तरफ कैंसर पीड़ित पत्नी का इलाज तो दूसरी तरफ महीनों से रुका</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://mybharatnews.github.io/bharatnews/news/market-news-0bd22acd6779.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <news:news>
+      <news:publication><news:name>भारत न्यूज़</news:name><news:language>hi</news:language></news:publication>
+      <news:publication_date>2026-12-28T06:21:00+05:30</news:publication_date>
+      <news:title>भारत में बनेगा दुनिया का सबसे आधुनिक जहाज़ी बेड़ा: स्वान डिफेंस को डेनमार्क से मिला बड़ा ऑर्डर, गुजरात के पिपा</news:title>
+    </news:news>
+  </url>
+  <url>
     <loc>https://mybharatnews.github.io/bharatnews/news/market-news-1adbe6b1e35f.html</loc>
     <lastmod>2026-12-28</lastmod>
     <news:news>
@@ -250,24 +268,6 @@
       <news:publication><news:name>भारत न्यूज़</news:name><news:language>hi</news:language></news:publication>
       <news:publication_date>2026-12-27T16:40:00+05:30</news:publication_date>
       <news:title>खराब प्रदर्शन के चलते नौकरी से बर्खास्तगी और पेंशन छीनना: जानिए क्यों यूनाइटेड इंडिया इंश्योरेंस के 1999 के इस</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://mybharatnews.github.io/bharatnews/news/market-news-b4907a1c4497.html</loc>
-    <lastmod>2026-12-28</lastmod>
-    <news:news>
-      <news:publication><news:name>भारत न्यूज़</news:name><news:language>hi</news:language></news:publication>
-      <news:publication_date>2026-12-27T15:57:00+05:30</news:publication_date>
-      <news:title>2027 में सोना बनेगा चुनौती या तांबा चमकाएगा किस्मत? जानिए निवेशकों के लिए क्या है खास रणनीति</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://mybharatnews.github.io/bharatnews/news/market-news-c448d73f19ed.html</loc>
-    <lastmod>2026-12-28</lastmod>
-    <news:news>
-      <news:publication><news:name>भारत न्यूज़</news:name><news:language>hi</news:language></news:publication>
-      <news:publication_date>2026-12-27T12:16:00+05:30</news:publication_date>
-      <news:title>वी वर्क इंडिया का बड़ा धमाका: हैदराबाद में एम्जेन के साथ 464 करोड़ रुपये की डील, जानिए कब से शुरू होगा नया ऑफि</news:title>
     </news:news>
   </url>
 </urlset>
