@@ -1,6 +1,24 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
   <url>
+    <loc>https://mybharatnews.github.io/bharatnews/news/market-news-4b49a60c9550.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <news:news>
+      <news:publication><news:name>भारत न्यूज़</news:name><news:language>hi</news:language></news:publication>
+      <news:publication_date>2026-12-28T12:54:00+05:30</news:publication_date>
+      <news:title>भारतीय शादियों में बदला शगुन का अंदाज़: बादाम के खूबसूरत तोहफों और पर्सनल टच से सजे रहे हैं नए रिश्ते</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://mybharatnews.github.io/bharatnews/news/market-news-496228be9919.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <news:news>
+      <news:publication><news:name>भारत न्यूज़</news:name><news:language>hi</news:language></news:publication>
+      <news:publication_date>2026-12-28T16:18:00+05:30</news:publication_date>
+      <news:title>जनवरी 2027 से बदल रहे हैं आपकी जेब से जुड़े बड़े नियम, जानिए टैक्स, यूपीआई और क्रेडिट कार्ड पर इसका क्या असर ह</news:title>
+    </news:news>
+  </url>
+  <url>
     <loc>https://mybharatnews.github.io/bharatnews/news/market-news-770c7766c42d.html</loc>
     <lastmod>2026-12-28</lastmod>
     <news:news>
@@ -250,24 +268,6 @@
       <news:publication><news:name>भारत न्यूज़</news:name><news:language>hi</news:language></news:publication>
       <news:publication_date>2026-12-27T06:04:00+05:30</news:publication_date>
       <news:title>जेनरिक से इनोवेशन तक: भारतीय फार्मा सेक्टर 2027 में करेगा बड़ी छलांग, दुनिया भर में मचेगी हलचल</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://mybharatnews.github.io/bharatnews/news/market-news-d1d6c0f322ef.html</loc>
-    <lastmod>2026-12-28</lastmod>
-    <news:news>
-      <news:publication><news:name>भारत न्यूज़</news:name><news:language>hi</news:language></news:publication>
-      <news:publication_date>2026-12-27T16:52:00+05:30</news:publication_date>
-      <news:title>वर्ष 2026 में सोना 16% और चांदी 41% लुढ़की: कीमती धातुओं में अचानक आई इस बड़ी गिरावट के पीछे क्या है असली वजह </news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://mybharatnews.github.io/bharatnews/news/market-news-c06872f220ff.html</loc>
-    <lastmod>2026-12-28</lastmod>
-    <news:news>
-      <news:publication><news:name>भारत न्यूज़</news:name><news:language>hi</news:language></news:publication>
-      <news:publication_date>2026-12-27T16:40:00+05:30</news:publication_date>
-      <news:title>खराब प्रदर्शन के चलते नौकरी से बर्खास्तगी और पेंशन छीनना: जानिए क्यों यूनाइटेड इंडिया इंश्योरेंस के 1999 के इस</news:title>
     </news:news>
   </url>
 </urlset>
