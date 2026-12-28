@@ -163,7 +163,6 @@ def generate_article_page(news_item, index, all_news):
     source = news_item.get('source', '')
     date = news_item.get('date', '')
     
-    # ✅ ઈમેજ મેળવો
     image_url = news_item.get('image', f"{SITE_URL}/market.jpg")
     
     filename = make_slug(news_item) + '.html'
@@ -199,7 +198,6 @@ def generate_article_page(news_item, index, all_news):
             """
         ]
     else:
-        # દરેક ખબરમાં અલગ લખાણ આવે તે માટે 3 અલગ ટેમ્પલેટ
         templates = [
             f"""
             <p><strong>{sf_esc}</strong></p>
@@ -352,7 +350,6 @@ def generate_index_page(news_list, generated_files):
         source = escape_html(news.get('source', ''))
         date = escape_html(news.get('date', ''))
         
-        # ✅ ઈમેજ લો
         img_url = escape_html(news.get('image', f"{SITE_URL}/market.jpg"))
 
         news_cards += f'''
@@ -529,17 +526,38 @@ def generate_index_page(news_list, generated_files):
     with open('index.html', 'w', encoding='utf-8') as f:
         f.write(html_content)
 
+
 # ═══════════════════════════════════════════════════════
 # ═══ Sitemaps & Feeds ═══
 # ═══════════════════════════════════════════════════════
+
 def generate_sitemap(generated_files):
+    """
+    આ ફંક્શન news/ ફોલ્ડરમાંની બધી જૂની અને નવી HTML ફાઇલોને sitemapમાં ઉમેરે છે.
+    જેથી એક પણ URL મિસ ન થાય.
+    """
     today = datetime.now(IST).strftime('%Y-%m-%d')
-    urls = [f"{SITE_URL}/"] + [f"{SITE_URL}/news/{f}" for f in generated_files]
+    
+    # news ફોલ્ડરમાંથી બધી html ફાઇલો શોધો
+    all_news_files = set(os.path.basename(f) for f in glob.glob('news/*.html'))
+    
+    # નવી બનેલી ફાઇલો પણ ઉમેરો
+    all_news_files.update(generated_files)
+    
+    # સૌથી નવી ફાઇલો પહેલા આવે તે માટે ક્રમ ગોઠવો (optional)
+    sorted_files = sorted(all_news_files, reverse=True)
+    
+    urls = [f"{SITE_URL}/"] + [f"{SITE_URL}/news/{f}" for f in sorted_files]
+    
     sitemap = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     for url in urls:
-        sitemap += f'    <url>\n        <loc>{escape_xml(url)}</loc>\n        <lastmod>{today}</lastmod>\n        <changefreq>daily</changefreq>\n        <priority>{"1.0" if url == SITE_URL+"/" else "0.8"}</priority>\n    </url>\n'
+        sitemap += f'    <url>\n        <loc>{escape_xml(url)}</loc>\n        <lastmod>{today}</lastmod>\n    </url>\n'
     sitemap += '</urlset>'
-    with open('sitemap.xml', 'w', encoding='utf-8') as f: f.write(sitemap)
+    
+    with open('sitemap.xml', 'w', encoding='utf-8') as f: 
+        f.write(sitemap)
+    
+    print(f"🗺️ sitemap.xml માં કુલ {len(urls)} URL ઉમેરાયા (જૂના + નવા બધા)")
 
 def generate_news_sitemap(news_list, generated_files):
     cutoff = datetime.now(IST) - timedelta(days=NEWS_SITEMAP_DAYS)
@@ -572,18 +590,18 @@ def generate_sitemap_index():
 def generate_robots():
     robots = "User-agent: *\n"
     robots += "Allow: /\n"
+    # નીચેની લાઇનમાંથી sitemap ના નામ કાઢી નાખ્યા છે જેથી Google sitemap વાંચી શકે
     robots += "Disallow: /news_index.json\n"
-    robots += "Disallow: /news_data.json\n"
-    robots += "Disallow: /sitemap.xml\n"
-    robots += "Disallow: /news-sitemap.xml\n"
-    robots += "Disallow: /sitemap_index.xml\n\n"
+    robots += "Disallow: /news_data.json\n\n"
     robots += "User-agent: Googlebot-News\n"
     robots += "Allow: /\n\n"
     robots += f"Sitemap: {SITE_URL}/sitemap.xml\n"
     robots += f"Sitemap: {SITE_URL}/news-sitemap.xml\n"
+    robots += f"Sitemap: {SITE_URL}/sitemap_index.xml\n"
     
     with open('robots.txt', 'w', encoding='utf-8') as f:
         f.write(robots)
+
 def generate_rss(news_list, generated_files):
     now = email.utils.format_datetime(datetime.now(IST))
     rss_items = ""
@@ -593,6 +611,7 @@ def generate_rss(news_list, generated_files):
         rss_items += f'''    <item>\n      <title>{escape_xml(news.get('title', ''))}</title>\n      <link>{escape_xml(page_url)}</link>\n      <description>{escape_xml(news.get('summary', '')[:300])}</description>\n      <pubDate>{pub_date}</pubDate>\n      <guid>{escape_xml(page_url)}</guid>\n    </item>\n'''
     rss = f'''<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">\n  <channel>\n    <title>{escape_xml(SITE_NAME)} - શેર બજારની તાજી હિન્દી અપડેટ્સ</title>\n    <link>{SITE_URL}/</link>\n    <description>શેર બજાર, બિઝનેસ અને અર્થતંત્રની તાજી હિન્દી અપડેટ્સ</description>\n    <language>hi-in</language>\n    <lastBuildDate>{now}</lastBuildDate>\n    <atom:link href="{SITE_URL}/rss.xml" rel="self" type="application/rss+xml"/>\n{rss_items}  </channel>\n</rss>'''
     with open('rss.xml', 'w', encoding='utf-8') as f: f.write(rss)
+
 
 # ═══════════════════════════════════════════════════════
 # ═══ Main ═══
@@ -616,6 +635,8 @@ def cleanup_old_news_files(keep_files, max_age_days=90):
             if mtime < cutoff:
                 os.remove(filename)
                 deleted += 1
+            else:
+                kept += 1  # નવી ફાઇલો પણ રાખો
         except Exception as e:
             print(f"⚠️ {basename} ડિલીટ કરવામાં એરર: {e}")
 
