@@ -5,7 +5,7 @@ import time
 import re
 import os
 import requests
-import random  # ✅ નવું ઉમેર્યું (રેન્ડમ વિચાર માટે)
+import random
 from google import genai
 from google.genai import types
 
@@ -193,7 +193,19 @@ def get_rss_urls_for_now():
 
     return RSS_SCHEDULE[closest_slot] if closest_slot else list(RSS_SCHEDULE.values())[0]
 
-# ✅ સુધારેલું Gemini પ્રોમ્પ્ટ ફંક્શન (માનવીય સ્પર્શ માટે)
+# ✅ નવું ફંક્શન: બે ટાઇટલ કેટલા સરખા છે તે ચેક કરો
+def titles_are_similar(t1, t2, threshold=0.65):
+    """બે ટાઇટલના શબ્દોની સરખામણી કરીને સિમિલારિટી ચેક કરો"""
+    if not t1 or not t2:
+        return False
+    words1 = set(t1.lower().split())
+    words2 = set(t2.lower().split())
+    if not words1 or not words2:
+        return False
+    common = words1 & words2
+    similarity = len(common) / min(len(words1), len(words2))
+    return similarity >= threshold
+
 def rewrite_news_with_gemini(title_en, summary_en):
     if not client:
         return None, None
@@ -226,7 +238,7 @@ def rewrite_news_with_gemini(title_en, summary_en):
                     },
                     required=["title", "summary"],
                 ),
-                temperature=0.7, # 0.7 રાખવાથી ભાષા વધુ કુદરતી લાગે છે
+                temperature=0.7,
             ),
         )
 
@@ -276,17 +288,18 @@ def fetch_and_translate_news():
     for n in existing_news:
         sent_news.add(n.get('link', ''))
 
-    existing_titles = set()
+    # ✅ હાલના ટાઇટલની યાદી બનાવો (સિમિલારિટી ચેક માટે)
+    existing_titles = []
     for n in existing_news:
-        t = n.get('title', '').strip().lower()
+        t = n.get('title', '').strip()
         if t:
-            existing_titles.add(t)
+            existing_titles.append(t)
 
     new_news = []
     sent_count = 0
     max_telegram = 5
     processed_links = set()
-    processed_titles = set()
+    processed_titles = []
 
     for entry in unique_entries[:30]:
         title_en = entry.title
@@ -315,9 +328,14 @@ def fetch_and_translate_news():
             print(f"⏩ Gemini से लेख नहीं बना: {title_en[:30]}...")
             continue
 
-        title_key = title_hi.strip().lower()
-        if title_key in existing_titles or title_key in processed_titles:
-            print(f"⏩ ડુપ્લિકેટ ટાઇટલ: {title_hi[:40]}...")
+        # ✅ સિમિલારિટી ચેક (existing + processed)
+        is_dup = False
+        for ex_title in existing_titles + processed_titles:
+            if titles_are_similar(title_hi, ex_title):
+                print(f"🔁 સિમિલર ટાઇટલ સ્કિપ: {title_hi[:45]}...")
+                is_dup = True
+                break
+        if is_dup:
             continue
 
         print(f"✅ [{source_name}] {title_hi[:45]}...")
@@ -332,7 +350,7 @@ def fetch_and_translate_news():
         }
         new_news.append(news_item)
         processed_links.add(link)
-        processed_titles.add(title_key)
+        processed_titles.append(title_hi)
         sent_news.add(link)
 
         if sent_count < max_telegram:
@@ -357,17 +375,23 @@ def fetch_and_translate_news():
 
     final_news = []
     seen_final_links = set()
-    seen_final_titles = set()
+    final_titles = []
     for n in filtered_news:
         link_key = n['link']
-        title_key = n.get('title', '').strip().lower()
+        title_val = n.get('title', '').strip()
         if link_key in seen_final_links:
             continue
-        if title_key and title_key in seen_final_titles:
-            continue
+        if title_val:
+            dup = False
+            for t in final_titles:
+                if titles_are_similar(title_val, t):
+                    dup = True
+                    break
+            if dup:
+                continue
         seen_final_links.add(link_key)
-        if title_key:
-            seen_final_titles.add(title_key)
+        if title_val:
+            final_titles.append(title_val)
         final_news.append(n)
 
     final_news = final_news[:30]
