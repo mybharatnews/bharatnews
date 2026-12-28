@@ -1,6 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
   <url>
+    <loc>https://mybharatnews.github.io/bharatnews/news/market-news-aeae85908ae5.html</loc>
+    <lastmod>2026-12-29</lastmod>
+    <news:news>
+      <news:publication><news:name>भारत न्यूज़</news:name><news:language>hi</news:language></news:publication>
+      <news:publication_date>2026-12-28T11:11:00+05:30</news:publication_date>
+      <news:title>ब्रिटेन की छह विमानन कंपनियों पर जीपीएस स्पूफिंग का बड़ा हमला, क्या इसके पीछे रूस का है हाथ?</news:title>
+    </news:news>
+  </url>
+  <url>
     <loc>https://mybharatnews.github.io/bharatnews/news/market-news-b844ca0110f0.html</loc>
     <lastmod>2026-12-29</lastmod>
     <news:news>
@@ -259,15 +268,6 @@
       <news:publication><news:name>भारत न्यूज़</news:name><news:language>hi</news:language></news:publication>
       <news:publication_date>2026-12-27T18:30:00+05:30</news:publication_date>
       <news:title>बंगाल में ट्रक ड्राइवर की मौत पर राहुल गांधी का बड़ा हमला, कहा- ठंडे खून से हत्या न्याय नहीं है!</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://mybharatnews.github.io/bharatnews/news/market-news-333782f7a273.html</loc>
-    <lastmod>2026-12-29</lastmod>
-    <news:news>
-      <news:publication><news:name>भारत न्यूज़</news:name><news:language>hi</news:language></news:publication>
-      <news:publication_date>2026-12-27T17:01:00+05:30</news:publication_date>
-      <news:title>क्रिसमस से ठीक पहले वोडाफोन यूके पर बड़ा साइबर हमला, ग्राहकों का डेटा खतरे में पड़ा और मचा हड़कंप</news:title>
     </news:news>
   </url>
 </urlset>
