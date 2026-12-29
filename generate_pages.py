@@ -1,3 +1,5 @@
+
+    main()
 import json
 import os
 import re
@@ -18,7 +20,8 @@ SITE_LANG = "hi"
 WHATSAPP_CHANNEL = "https://whatsapp.com/channel/0029VbD6VLP6buMSzAGWNE3V"
 TELEGRAM_CHANNEL = "https://t.me/indianews_official"
 FACEBOOK_PAGE = "https://www.facebook.com/profile.php?id=61595205934642"
-INSTAGRAM_PAGE = "https://www.instagram.com/vi_patel_00/"
+INSTAGRAM_PAGE = "https://www.instagram.com/vi_patel_00/"  # ✅ તમારું Instagram લિંક
+
 IST = ZoneInfo("Asia/Kolkata")
 MAX_NEWS = 30
 MAX_NEWS_SITEMAP = 10
@@ -80,20 +83,23 @@ def generate_structured_data(title, summary, page_url, date_iso, source, image_u
     }
     return ('<script type="application/ld+json">\n' + json.dumps(data, ensure_ascii=False, indent=2) + '\n</script>')
 
-def generate_copy_go_button(title, page_url):
+def generate_copy_go_button(title, page_url, image_url):
     js_title = escape_js(title)
     js_url = escape_js(page_url)
+    js_img = escape_js(image_url)
     js_fb = escape_js(FACEBOOK_PAGE)
     js_wa = escape_js(WHATSAPP_CHANNEL)
     js_tg = escape_js(TELEGRAM_CHANNEL)
     js_ig = escape_js(INSTAGRAM_PAGE)
     js_site = escape_js(SITE_URL + "/")
+    js_site_name = escape_js(SITE_NAME)
+    js_fallback_img = escape_js(f"{SITE_URL}/market.jpg")
 
     return f'''
     <div class="copy-go-section">
         <h3>📤 Post to Social Media</h3>
         <button onclick="copyAndGoToFacebook()" class="copy-go-btn">📘 Facebook પર પોસ્ટ કરો (Copy & Go)</button>
-        <button onclick="copyAndGoToInstagram()" class="copy-go-btn" style="background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);">📸 Instagram પર પોસ્ટ કરો (Copy & Go)</button>
+        <button onclick="copyAndGoToInstagram()" class="copy-go-btn" style="background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);">📸 Instagram ફોટો + કેપ્શન બનાવો (Download & Go)</button>
         <div id="copy-status" style="margin-top: 10px; font-size: 14px;"></div>
     </div>
     <script>
@@ -106,14 +112,125 @@ def generate_copy_go_button(title, page_url):
         if (navigator.clipboard) {{ navigator.clipboard.writeText(caption).then(onDone); }}
         else {{ const t=document.createElement('textarea'); t.value=caption; document.body.appendChild(t); t.select(); document.execCommand('copy'); document.body.removeChild(t); onDone(); }}
     }}
+
     function copyAndGoToInstagram() {{
-        const caption = "📰 " + "{js_title}" + "\\n\\n🔗 पूरी खबर: " + "{js_url}" + "\\n\\n📊 Bharat News Hindi\\n🌐 {js_site}\\n💬 WhatsApp: {js_wa}\\n📢 Telegram: {js_tg}\\n\\n#ShareMarket #Nifty #Sensex #Instagram #News";
-        function onDone() {{
-            document.getElementById('copy-status').innerHTML = '<span style="color: #dc2743;">✅ Caption copy થઈ ગયું! Instagram ખોલો...</span>';
-            setTimeout(function() {{ window.open("{js_ig}", '_blank'); }}, 500);
+        const title = "{js_title}";
+        const url = "{js_url}";
+        const imgSrc = "{js_img}";
+        const fallbackImg = "{js_fallback_img}";
+        const siteName = "{js_site_name}";
+        const siteUrl = "{js_site}";
+        const wa = "{js_wa}";
+        const tg = "{js_tg}";
+        const ig = "{js_ig}";
+
+        const caption = "📰 " + title + "\\n\\n🔗 पूरी खबर: " + url + "\\n\\n📊 " + siteName + "\\n🌐 " + siteUrl + "\\n💬 WhatsApp: " + wa + "\\n📢 Telegram: " + tg + "\\n\\n#ShareMarket #Nifty #Sensex #Instagram #News";
+
+        // Copy caption
+        if (navigator.clipboard) {{ navigator.clipboard.writeText(caption); }}
+        else {{ const t=document.createElement('textarea'); t.value=caption; document.body.appendChild(t); t.select(); document.execCommand('copy'); document.body.removeChild(t); }}
+
+        document.getElementById('copy-status').innerHTML = '<span style="color: #dc2743;">⏳ Instagram ફોટો બની રહ્યો છે...</span>';
+
+        // Create canvas
+        const canvas = document.createElement('canvas');
+        const size = 1080;
+        canvas.width = size;
+        canvas.height = size;
+        const ctx = canvas.getContext('2d');
+
+        function drawPost(img) {{
+            // Background gradient
+            const grad = ctx.createLinearGradient(0, 0, size, size);
+            grad.addColorStop(0, '#0f172a');
+            grad.addColorStop(1, '#1e293b');
+            ctx.fillStyle = grad;
+            ctx.fillRect(0, 0, size, size);
+
+            // Draw image area (top half with rounded corners style)
+            if (img) {{
+                const imgSize = 620;
+                const imgX = (size - imgSize) / 2;
+                const imgY = 50;
+                ctx.save();
+                ctx.beginPath();
+                ctx.roundRect(imgX, imgY, imgSize, imgSize, 30);
+                ctx.clip();
+                // Cover fit
+                const ratio = Math.max(imgSize / img.width, imgSize / img.height);
+                const nw = img.width * ratio;
+                const nh = img.height * ratio;
+                const nx = imgX + (imgSize - nw) / 2;
+                const ny = imgY + (imgSize - nh) / 2;
+                ctx.drawImage(img, nx, ny, nw, nh);
+                ctx.restore();
+            }}
+
+            // Site badge
+            ctx.fillStyle = '#28a745';
+            ctx.beginPath();
+            ctx.roundRect(50, 700, 260, 60, 15);
+            ctx.fill();
+            ctx.fillStyle = '#ffffff';
+            ctx.font = 'bold 34px Arial, sans-serif';
+            ctx.fillText(siteName, 75, 742);
+
+            // Title text wrapping
+            ctx.fillStyle = '#ffffff';
+            ctx.font = 'bold 44px Arial, sans-serif';
+            const maxWidth = size - 100;
+            const words = title.split(' ');
+            let line = '';
+            let y = 820;
+            const lineHeight = 58;
+            const maxLines = 4;
+            let lines = 0;
+
+            for (let n = 0; n < words.length; n++) {{
+                const testLine = line + words[n] + ' ';
+                const metrics = ctx.measureText(testLine);
+                if (metrics.width > maxWidth && n > 0) {{
+                    ctx.fillText(line, 50, y);
+                    line = words[n] + ' ';
+                    y += lineHeight;
+                    lines++;
+                    if (lines >= maxLines) break;
+                }} else {{
+                    line = testLine;
+                }}
+            }}
+            if (lines < maxLines) {{
+                ctx.fillText(line, 50, y);
+            }}
+
+            // Footer
+            ctx.fillStyle = '#94a3b8';
+            ctx.font = '28px Arial, sans-serif';
+            ctx.fillText('🌐 ' + siteUrl, 50, size - 40);
+
+            // Download
+            const link = document.createElement('a');
+            link.download = 'instagram-news-' + Date.now() + '.png';
+            link.href = canvas.toDataURL('image/png');
+            link.click();
+
+            document.getElementById('copy-status').innerHTML = '<span style="color: #dc2743;">✅ ફોટો ડાઉનલોડ થયો + Caption Copy થયો! Instagram ખોલો...</span>';
+            setTimeout(function() {{ window.open(ig, '_blank'); }}, 1200);
         }}
-        if (navigator.clipboard) {{ navigator.clipboard.writeText(caption).then(onDone); }}
-        else {{ const t=document.createElement('textarea'); t.value=caption; document.body.appendChild(t); t.select(); document.execCommand('copy'); document.body.removeChild(t); onDone(); }}
+
+        // Load image with CORS
+        const img = new Image();
+        img.crossOrigin = 'anonymous';
+        img.onload = function() {{ drawPost(img); }};
+        img.onerror = function() {{
+            // Fallback image
+            const fbImg = new Image();
+            fbImg.crossOrigin = 'anonymous';
+            fbImg.onload = function() {{ drawPost(fbImg); }};
+            fbImg.onerror = function() {{ drawPost(null); }};
+            fbImg.src = fallbackImg;
+        }};
+        img.src = imgSrc;
     }}
     </script>
     '''
@@ -195,7 +312,7 @@ def generate_article_page(news_item, index, all_news):
     related_news = generate_related_news(index, all_news)
     share_buttons = generate_share_buttons(page_url, title)
     social_follow = generate_social_follow()
-    copy_go_button = generate_copy_go_button(title, page_url)
+    copy_go_button = generate_copy_go_button(title, page_url, image_url)
 
     title_lower = title.lower()
     summary_lower = summary.lower()
@@ -205,7 +322,11 @@ def generate_article_page(news_item, index, all_news):
         category = "share_market"
     elif any(k in title_lower or k in summary_lower for k in ["bank", "rbi", "loan", "insurance", "બેંક", "લોન", "વીમો"]):
         category = "banking"
-    elif any(k in title_lower or k in summary_lower for k in ["tech", "ai", "mobile", "iphone", "google", "meta", "electronic", "semiconductor", "manufacturing", "ટેક", "મોબાઇલ", "ઇલેક્ટ્રોનિક", "સેમીકન્ડક્ટર"]):
+    elif any(k in title_lower or k in summary_lower for k in [
+        "tech", "ai", "mobile", "iphone", "google", "meta", "electronic", "semiconductor", "manufacturing",
+        "whatsapp", "telegram", "sim", "cyber", "digital", "app", "online", "internet",
+        "ટેક", "મોબાઇલ", "ઇલેક્ટ્રોનિક", "સેમીકન્ડક્ટર", "વ્હાટ્સએપ", "ટેલિગ્રામ", "સિમ", "સાઇબર", "ડિજિટલ"
+    ]):
         category = "technology"
     elif any(k in title_lower or k in summary_lower for k in ["politics", "bjp", "congress", "election", "parliament", "રાજકારણ", "ચૂંટણી"]):
         category = "politics"
@@ -695,32 +816,18 @@ def generate_index_page(news_list, generated_files):
 # ═══════════════════════════════════════════════════════
 
 def generate_sitemap(generated_files):
-    """
-    આ ફંક્શન news/ ફોલ્ડરમાંની બધી જૂની અને નવી HTML ફાઇલોને sitemapમાં ઉમેરે છે.
-    જેથી એક પણ URL મિસ ન થાય.
-    """
     today = datetime.now(IST).strftime('%Y-%m-%d')
-    
-    # news ફોલ્ડરમાંથી બધી html ફાઇલો શોધો
     all_news_files = set(os.path.basename(f) for f in glob.glob('news/*.html'))
-    
-    # નવી બનેલી ફાઇલો પણ ઉમેરો
     all_news_files.update(generated_files)
-    
-    # સૌથી નવી ફાઇલો પહેલા આવે તે માટે ક્રમ ગોઠવો (optional)
     sorted_files = sorted(all_news_files, reverse=True)
-    
     urls = [f"{SITE_URL}/"] + [f"{SITE_URL}/news/{f}" for f in sorted_files]
-    
     sitemap = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     for url in urls:
         sitemap += f'    <url>\n        <loc>{escape_xml(url)}</loc>\n        <lastmod>{today}</lastmod>\n    </url>\n'
     sitemap += '</urlset>'
-    
     with open('sitemap.xml', 'w', encoding='utf-8') as f: 
         f.write(sitemap)
-    
-    print(f"🗺️ sitemap.xml માં કુલ {len(urls)} URL ઉમેરાયા (જૂના + નવા બધા)")
+    print(f"🗺️ sitemap.xml માં કુલ {len(urls)} URL ઉમેરાયા")
 
 def generate_news_sitemap(news_list, generated_files):
     cutoff = datetime.now(IST) - timedelta(days=NEWS_SITEMAP_DAYS)
@@ -760,7 +867,6 @@ def generate_robots():
     robots += f"Sitemap: {SITE_URL}/sitemap.xml\n"
     robots += f"Sitemap: {SITE_URL}/news-sitemap.xml\n"
     robots += f"Sitemap: {SITE_URL}/sitemap_index.xml\n"
-    
     with open('robots.txt', 'w', encoding='utf-8') as f:
         f.write(robots)
 
@@ -781,12 +887,10 @@ def generate_rss(news_list, generated_files):
 def cleanup_old_news_files(keep_files, max_age_days=90):
     if not os.path.exists('news'):
         return
-
     keep_set = set(keep_files)
     cutoff = datetime.now(IST) - timedelta(days=max_age_days)
     deleted = 0
     kept = 0
-
     for filename in glob.glob('news/*.html'):
         basename = os.path.basename(filename)
         if basename in keep_set:
@@ -801,7 +905,6 @@ def cleanup_old_news_files(keep_files, max_age_days=90):
                 kept += 1
         except Exception as e:
             print(f"⚠️ {basename} ડિલીટ કરવામાં એરર: {e}")
-
     print(f"🗑️ જૂની ફાઇલો ડિલીટ: {deleted}, રાખેલી: {kept}")
 
 
@@ -809,10 +912,8 @@ def main():
     if not os.path.exists('news_data.json'):
         print("❌ news_data.json મળી નથી!")
         return
-
     with open('news_data.json', 'r', encoding='utf-8') as f:
         news_list = json.load(f)
-
     now_ist = datetime.now(IST)
     for news in news_list:
         try:
@@ -821,10 +922,8 @@ def main():
                 news['date'] = now_ist.strftime("%d-%m-%Y %H:%M")
         except:
             pass
-
     print(f"📰 કુલ {len(news_list)} ન્યૂઝ મળ્યા")
     top_news = news_list[:MAX_NEWS]
-
     generated = []
     for i, news in enumerate(top_news):
         try:
@@ -833,21 +932,16 @@ def main():
             print(f"✅ [{i+1}] {filename}")
         except Exception as e:
             print(f"❌ [{i+1}] એરર: {e}")
-
     print(f"\n🎉 કુલ {len(generated)} પેજ બન્યા!")
-
     cleanup_old_news_files(generated, max_age_days=90)
-
     with open('news_index.json', 'w', encoding='utf-8') as f:
         json.dump(generated, f, ensure_ascii=False, indent=4)
-
     generate_index_page(top_news, generated)
     generate_sitemap(generated)
     generate_news_sitemap(top_news, generated)
     generate_sitemap_index()
     generate_robots()
     generate_rss(top_news, generated)
-
     print("\n✅ બધું તૈયાર! 🎉")
 
 
