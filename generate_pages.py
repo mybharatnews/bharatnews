@@ -18,6 +18,7 @@ SITE_LANG = "hi"
 WHATSAPP_CHANNEL = "https://whatsapp.com/channel/0029VbD6VLP6buMSzAGWNE3V"
 TELEGRAM_CHANNEL = "https://t.me/indianews_official"
 FACEBOOK_PAGE = "https://www.facebook.com/profile.php?id=61595205934642"
+INSTAGRAM_PAGE = "https://www.instagram.com/"  # ✅ તમારું Instagram લિંક અહીં મૂકો
 
 IST = ZoneInfo("Asia/Kolkata")
 MAX_NEWS = 30
@@ -86,12 +87,14 @@ def generate_copy_go_button(title, page_url):
     js_fb = escape_js(FACEBOOK_PAGE)
     js_wa = escape_js(WHATSAPP_CHANNEL)
     js_tg = escape_js(TELEGRAM_CHANNEL)
+    js_ig = escape_js(INSTAGRAM_PAGE)
     js_site = escape_js(SITE_URL + "/")
 
     return f'''
     <div class="copy-go-section">
-        <h3>📤 Post to Facebook Page</h3>
+        <h3>📤 Post to Social Media</h3>
         <button onclick="copyAndGoToFacebook()" class="copy-go-btn">📘 Facebook પર પોસ્ટ કરો (Copy & Go)</button>
+        <button onclick="copyAndGoToInstagram()" class="copy-go-btn" style="background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);">📸 Instagram પર પોસ્ટ કરો (Copy & Go)</button>
         <div id="copy-status" style="margin-top: 10px; font-size: 14px;"></div>
     </div>
     <script>
@@ -100,6 +103,15 @@ def generate_copy_go_button(title, page_url):
         function onDone() {{
             document.getElementById('copy-status').innerHTML = '<span style="color: #25d366;">✅ Caption copy થઈ ગયું!</span>';
             setTimeout(function() {{ window.open("{js_fb}", '_blank'); }}, 500);
+        }}
+        if (navigator.clipboard) {{ navigator.clipboard.writeText(caption).then(onDone); }}
+        else {{ const t=document.createElement('textarea'); t.value=caption; document.body.appendChild(t); t.select(); document.execCommand('copy'); document.body.removeChild(t); onDone(); }}
+    }}
+    function copyAndGoToInstagram() {{
+        const caption = "📰 " + "{js_title}" + "\\n\\n🔗 पूरी खबर: " + "{js_url}" + "\\n\\n📊 Bharat News Hindi\\n🌐 {js_site}\\n💬 WhatsApp: {js_wa}\\n📢 Telegram: {js_tg}\\n\\n#ShareMarket #Nifty #Sensex #Instagram #News";
+        function onDone() {{
+            document.getElementById('copy-status').innerHTML = '<span style="color: #dc2743;">✅ Caption copy થઈ ગયું! Instagram ખોલો...</span>';
+            setTimeout(function() {{ window.open("{js_ig}", '_blank'); }}, 500);
         }}
         if (navigator.clipboard) {{ navigator.clipboard.writeText(caption).then(onDone); }}
         else {{ const t=document.createElement('textarea'); t.value=caption; document.body.appendChild(t); t.select(); document.execCommand('copy'); document.body.removeChild(t); onDone(); }}
@@ -118,6 +130,7 @@ def generate_share_buttons(page_url, title):
             <a href="https://api.whatsapp.com/send?text={e_title}%20{e_url}" target="_blank" class="share-btn whatsapp">💬 WhatsApp</a>
             <a href="https://t.me/share/url?url={e_url}&text={e_title}" target="_blank" class="share-btn telegram">📢 Telegram</a>
             <a href="{FACEBOOK_PAGE}" target="_blank" class="share-btn facebook">📘 Facebook Page</a>
+            <a href="{INSTAGRAM_PAGE}" target="_blank" class="share-btn instagram">📸 Instagram</a>
         </div>
     </div>
     '''
@@ -130,6 +143,7 @@ def generate_social_follow():
             <a href="{WHATSAPP_CHANNEL}" target="_blank" class="follow-btn whatsapp-follow">💬 WhatsApp</a>
             <a href="{TELEGRAM_CHANNEL}" target="_blank" class="follow-btn telegram-follow">📢 Telegram</a>
             <a href="{FACEBOOK_PAGE}" target="_blank" class="follow-btn facebook-follow">📘 Facebook</a>
+            <a href="{INSTAGRAM_PAGE}" target="_blank" class="follow-btn instagram-follow">📸 Instagram</a>
         </div>
     </div>
     '''
@@ -192,11 +206,11 @@ def generate_article_page(news_item, index, all_news):
         category = "share_market"
     elif any(k in title_lower or k in summary_lower for k in ["bank", "rbi", "loan", "insurance", "બેંક", "લોન", "વીમો"]):
         category = "banking"
-    elif any(k in title_lower or k in summary_lower for k in ["tech", "ai", "mobile", "iphone", "google", "meta", "ટેક", "મોબાઇલ"]):
+    elif any(k in title_lower or k in summary_lower for k in ["tech", "ai", "mobile", "iphone", "google", "meta", "electronic", "semiconductor", "manufacturing", "ટેક", "મોબાઇલ", "ઇલેક્ટ્રોનિક", "સેમીકન્ડક્ટર"]):
         category = "technology"
     elif any(k in title_lower or k in summary_lower for k in ["politics", "bjp", "congress", "election", "parliament", "રાજકારણ", "ચૂંટણી"]):
         category = "politics"
-    elif any(k in title_lower or k in summary_lower for k in ["gold", "silver", "petrol", "diesel", "inflation", "સોનું", "ચાંદી", "પેટ્રોલ", "ડીઝલ"]):
+    elif any(k in title_lower or k in summary_lower for k in ["gold", "silver", "petrol", "diesel", "inflation", "trade", "export", "import", "સોનું", "ચાંદી", "પેટ્રોલ", "ડીઝલ", "નિકાસ", "આયાત"]):
         category = "commodity"
     else:
         category = "general"
@@ -413,10 +427,12 @@ def generate_article_page(news_item, index, all_news):
         .back-btn {{ display: inline-block; background: #28a745; color: white; padding: 10px 20px; text-decoration: none; border-radius: 6px; margin-top: 20px; font-weight: 600; }}
         
         .copy-go-section, .share-section, .social-follow, .related-news {{ margin: 25px 0; padding: 20px; background: #fff; border-radius: 8px; border: 1px solid #ddd; text-align: center; box-shadow: 0 2px 5px rgba(0,0,0,0.05); }}
-        .copy-go-btn {{ background: #1877f2; color: white; padding: 12px 25px; border: none; border-radius: 8px; font-weight: 700; cursor: pointer; font-size: 16px; }}
+        .copy-go-btn {{ background: #1877f2; color: white; padding: 12px 25px; border: none; border-radius: 8px; font-weight: 700; cursor: pointer; font-size: 16px; margin: 5px; }}
         .share-buttons, .follow-buttons {{ display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin-top: 15px; }}
         .share-btn, .follow-btn {{ padding: 10px 18px; border-radius: 6px; text-decoration: none; color: white; font-weight: 600; font-size: 14px; }}
         .whatsapp {{ background: #25d366; }} .telegram {{ background: #0088cc; }} .facebook {{ background: #1877f2; }}
+        .instagram {{ background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888); }}
+        .instagram-follow {{ background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888); }}
         .related-news ul {{ list-style: none; padding-left: 0; text-align: left; }}
         .related-news li {{ margin-bottom: 10px; padding-left: 20px; position: relative; border-bottom: 1px dashed #eee; padding-bottom: 8px; }}
         .related-news li::before {{ content: "▸"; position: absolute; left: 0; color: #28a745; }}
@@ -558,6 +574,7 @@ def generate_index_page(news_list, generated_files):
         .social-links .wa {{ background: #25d366; }} 
         .social-links .tg {{ background: #0088cc; }} 
         .social-links .fb {{ background: #1877f2; }}
+        .social-links .ig {{ background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888); }}
 
         .top-5-box {{ background: #fff; padding: 20px; border-radius: 8px; margin-bottom: 25px; border-left: 5px solid #ff6b6b; box-shadow: 0 2px 5px rgba(0,0,0,0.05); }}
         .top-5-box h3 {{ color: #d32f2f; margin-bottom: 10px; font-size: 18px; }}
@@ -631,6 +648,7 @@ def generate_index_page(news_list, generated_files):
             <a href="{WHATSAPP_CHANNEL}" target="_blank" class="wa">💬 WhatsApp</a>
             <a href="{TELEGRAM_CHANNEL}" target="_blank" class="tg">📢 Telegram</a>
             <a href="{FACEBOOK_PAGE}" target="_blank" class="fb">📘 Facebook</a>
+            <a href="{INSTAGRAM_PAGE}" target="_blank" class="ig">📸 Instagram</a>
         </div>
 
         <h2 class="section-title">ताज़ा खबरें (Latest News)</h2>
@@ -781,7 +799,7 @@ def cleanup_old_news_files(keep_files, max_age_days=90):
                 os.remove(filename)
                 deleted += 1
             else:
-                kept += 1  # નવી ફાઇલો પણ રાખો
+                kept += 1
         except Exception as e:
             print(f"⚠️ {basename} ડિલીટ કરવામાં એરર: {e}")
 
