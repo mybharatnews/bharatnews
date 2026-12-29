@@ -18,8 +18,7 @@ SITE_LANG = "hi"
 WHATSAPP_CHANNEL = "https://whatsapp.com/channel/0029VbD6VLP6buMSzAGWNE3V"
 TELEGRAM_CHANNEL = "https://t.me/indianews_official"
 FACEBOOK_PAGE = "https://www.facebook.com/profile.php?id=61595205934642"
-INSTAGRAM_PAGE = "https://www.instagram.com/"  # ✅ તમારું Instagram લિંક અહીં મૂકો
-
+INSTAGRAM_PAGE = "https://www.instagram.com/vi_patel_00/"
 IST = ZoneInfo("Asia/Kolkata")
 MAX_NEWS = 30
 MAX_NEWS_SITEMAP = 10
