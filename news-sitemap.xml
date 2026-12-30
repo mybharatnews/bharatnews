@@ -1,6 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
   <url>
+    <loc>https://mybharatnews.github.io/bharatnews/news/market-news-95e06534b53a.html</loc>
+    <lastmod>2026-12-30</lastmod>
+    <news:news>
+      <news:publication><news:name>भारत न्यूज़</news:name><news:language>hi</news:language></news:publication>
+      <news:publication_date>2026-12-30T02:49:00+05:30</news:publication_date>
+      <news:title>एनएसई के फ्यूचर्स और ऑप्शंस सेगमेंट में जुड़े 7 नए शेयर, अब ग्रो और लेंसकार्ट समेत इन कंपनियों में भी होगी डेर</news:title>
+    </news:news>
+  </url>
+  <url>
     <loc>https://mybharatnews.github.io/bharatnews/news/market-news-5b4f591928f7.html</loc>
     <lastmod>2026-12-30</lastmod>
     <news:news>
@@ -259,15 +268,6 @@
       <news:publication><news:name>भारत न्यूज़</news:name><news:language>hi</news:language></news:publication>
       <news:publication_date>2026-12-29T01:27:00+05:30</news:publication_date>
       <news:title>29 दिसंबर को पेट्रोल-दीज़ल के दाम स्थिर, जानिए आपके शहर में क्या है ईंधन की नई कीमत</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://mybharatnews.github.io/bharatnews/news/market-news-65316f45c6a3.html</loc>
-    <lastmod>2026-12-30</lastmod>
-    <news:news>
-      <news:publication><news:name>भारत न्यूज़</news:name><news:language>hi</news:language></news:publication>
-      <news:publication_date>2026-12-28T22:21:00+05:30</news:publication_date>
-      <news:title>कैलिफोर्निया पर मंडराया बाढ़ का भयंकर खतरा, सैन फ्रांसिस्को में हाई अलर्ट जारी; जानिए क्या हैं हालात</news:title>
     </news:news>
   </url>
 </urlset>
