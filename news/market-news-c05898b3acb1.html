@@ -106,7 +106,7 @@
                 <div style="width:40px; height:40px; background:#28a745; border-radius:50%; display:flex; align-items:center; justify-content:center; color:white; font-weight:bold;">भ</div>
                 <div>
                     <div style="font-weight:600; color:#222;">भारत न्यूज़ टीम</div>
-                    <div style="font-size:12px; color:#777;">સંપાદક: भारत न्यूज़ ડેસ્ક | અપડેટ: 30-12-2026 08:23 IST</div>
+                    <div style="font-size:12px; color:#777;">સંપાદક: भारत न्यूज़ ડેસ્ક | અપડેટ: 30-12-2026 15:17 IST</div>
                 </div>
             </div>
 
@@ -124,7 +124,7 @@
             <div class="source-box"><strong>मूल स्रोत:</strong> <a href="https://www.livemint.com/market/stock-market-news/us-markets-today-coinbase-strategy-mara-holdings-and-other-crypto-stocks-fall-up-to-4-whats-behind-the-selloff-11798596832301.html" target="_blank" rel="nofollow">पूरी न्यूज़ यहाँ पढ़ें →</a></div>
 
             <div style="font-size:12px; color:#888; margin-top:15px; padding:10px; background:#fff8e1; border-left:3px solid #ffc107; border-radius:4px;">
-                ℹ️ <strong>नोट:</strong> यह समाचार AI की सहायता से हिंदी में संक्षिप्त किया गया है और मूल स्रोत पर आधारित है। कृपया पूरी जानकारी के लिए ऊपर दिए मूल स्रोत लिंक पर जाएं।
+                ℹ️ <strong>नोट:</strong> यह समाचार AI की सहायता से हिंदी में संक्षिप्त किया गया है और मूल स्रोत पर आधारित है। કૃપા કરીને પૂરી જાણકારી માટે ઉપર આપેલી મૂળ સ્રોત લિંક પર જાઓ।
             </div>
             
             <a href="../index.html" class="back-btn">← होम पेज पर जाएं</a>
@@ -161,13 +161,11 @@
 
         const caption = "📰 " + title + "\n\n🔗 पूरी खबर: " + url + "\n\n📊 " + siteName + "\n🌐 " + siteUrl + "\n💬 WhatsApp: " + wa + "\n📢 Telegram: " + tg + "\n\n#ShareMarket #Nifty #Sensex #Instagram #News";
 
-        // Copy caption
         if (navigator.clipboard) { navigator.clipboard.writeText(caption); }
         else { const t=document.createElement('textarea'); t.value=caption; document.body.appendChild(t); t.select(); document.execCommand('copy'); document.body.removeChild(t); }
 
         document.getElementById('copy-status').innerHTML = '<span style="color: #dc2743;">⏳ Instagram ફોટો બની રહ્યો છે...</span>';
 
-        // Create canvas
         const canvas = document.createElement('canvas');
         const size = 1080;
         canvas.width = size;
@@ -175,14 +173,12 @@
         const ctx = canvas.getContext('2d');
 
         function drawPost(img) {
-            // Background gradient
             const grad = ctx.createLinearGradient(0, 0, size, size);
             grad.addColorStop(0, '#0f172a');
             grad.addColorStop(1, '#1e293b');
             ctx.fillStyle = grad;
             ctx.fillRect(0, 0, size, size);
 
-            // Draw image area (top half with rounded corners style)
             if (img) {
                 const imgSize = 620;
                 const imgX = (size - imgSize) / 2;
@@ -191,7 +187,6 @@
                 ctx.beginPath();
                 ctx.roundRect(imgX, imgY, imgSize, imgSize, 30);
                 ctx.clip();
-                // Cover fit
                 const ratio = Math.max(imgSize / img.width, imgSize / img.height);
                 const nw = img.width * ratio;
                 const nh = img.height * ratio;
@@ -201,7 +196,6 @@
                 ctx.restore();
             }
 
-            // Site badge
             ctx.fillStyle = '#28a745';
             ctx.beginPath();
             ctx.roundRect(50, 700, 260, 60, 15);
@@ -210,7 +204,6 @@
             ctx.font = 'bold 34px Arial, sans-serif';
             ctx.fillText(siteName, 75, 742);
 
-            // Title text wrapping
             ctx.fillStyle = '#ffffff';
             ctx.font = 'bold 44px Arial, sans-serif';
             const maxWidth = size - 100;
@@ -238,12 +231,10 @@
                 ctx.fillText(line, 50, y);
             }
 
-            // Footer
             ctx.fillStyle = '#94a3b8';
             ctx.font = '28px Arial, sans-serif';
             ctx.fillText('🌐 ' + siteUrl, 50, size - 40);
 
-            // Download
             const link = document.createElement('a');
             link.download = 'instagram-news-' + Date.now() + '.png';
             link.href = canvas.toDataURL('image/png');
@@ -253,12 +244,10 @@
             setTimeout(function() { window.open(ig, '_blank'); }, 1200);
         }
 
-        // Load image with CORS
         const img = new Image();
         img.crossOrigin = 'anonymous';
         img.onload = function() { drawPost(img); };
         img.onerror = function() {
-            // Fallback image
             const fbImg = new Image();
             fbImg.crossOrigin = 'anonymous';
             fbImg.onload = function() { drawPost(fbImg); };

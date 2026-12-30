@@ -106,7 +106,7 @@
                 <div style="width:40px; height:40px; background:#28a745; border-radius:50%; display:flex; align-items:center; justify-content:center; color:white; font-weight:bold;">भ</div>
                 <div>
                     <div style="font-weight:600; color:#222;">भारत न्यूज़ टीम</div>
-                    <div style="font-size:12px; color:#777;">સંપાદક: भारत न्यूज़ ડેસ્ક | અપડેટ: 30-12-2026 08:23 IST</div>
+                    <div style="font-size:12px; color:#777;">સંપાદક: भारत न्यूज़ ડેસ્ક | અપડેટ: 30-12-2026 15:17 IST</div>
                 </div>
             </div>
 
@@ -124,7 +124,7 @@
             <div class="source-box"><strong>मूल स्रोत:</strong> <a href="https://www.livemint.com/market/stock-market-news/nse-f-o-stocks-list-with-lot-size-groww-cupid-lenskart-and-others-join-nses-futures-and-options-segment-from-tod-11798598327403.html" target="_blank" rel="nofollow">पूरी न्यूज़ यहाँ पढ़ें →</a></div>
 
             <div style="font-size:12px; color:#888; margin-top:15px; padding:10px; background:#fff8e1; border-left:3px solid #ffc107; border-radius:4px;">
-                ℹ️ <strong>नोट:</strong> यह समाचार AI की सहायता से हिंदी में संक्षिप्त किया गया है और मूल स्रोत पर आधारित है। कृपया पूरी जानकारी के लिए ऊपर दिए मूल स्रोत लिंक पर जाएं।
+                ℹ️ <strong>नोट:</strong> यह समाचार AI की सहायता से हिंदी में संक्षिप्त किया गया है और मूल स्रोत पर आधारित है। કૃપા કરીને પૂરી જાણકારી માટે ઉપર આપેલી મૂળ સ્રોત લિંક પર જાઓ।
             </div>
             
             <a href="../index.html" class="back-btn">← होम पेज पर जाएं</a>
@@ -161,13 +161,11 @@
 
         const caption = "📰 " + title + "\n\n🔗 पूरी खबर: " + url + "\n\n📊 " + siteName + "\n🌐 " + siteUrl + "\n💬 WhatsApp: " + wa + "\n📢 Telegram: " + tg + "\n\n#ShareMarket #Nifty #Sensex #Instagram #News";
 
-        // Copy caption
         if (navigator.clipboard) { navigator.clipboard.writeText(caption); }
         else { const t=document.createElement('textarea'); t.value=caption; document.body.appendChild(t); t.select(); document.execCommand('copy'); document.body.removeChild(t); }
 
         document.getElementById('copy-status').innerHTML = '<span style="color: #dc2743;">⏳ Instagram ફોટો બની રહ્યો છે...</span>';
 
-        // Create canvas
         const canvas = document.createElement('canvas');
         const size = 1080;
         canvas.width = size;
@@ -175,14 +173,12 @@
         const ctx = canvas.getContext('2d');
 
         function drawPost(img) {
-            // Background gradient
             const grad = ctx.createLinearGradient(0, 0, size, size);
             grad.addColorStop(0, '#0f172a');
             grad.addColorStop(1, '#1e293b');
             ctx.fillStyle = grad;
             ctx.fillRect(0, 0, size, size);
 
-            // Draw image area (top half with rounded corners style)
             if (img) {
                 const imgSize = 620;
                 const imgX = (size - imgSize) / 2;
@@ -191,7 +187,6 @@
                 ctx.beginPath();
                 ctx.roundRect(imgX, imgY, imgSize, imgSize, 30);
                 ctx.clip();
-                // Cover fit
                 const ratio = Math.max(imgSize / img.width, imgSize / img.height);
                 const nw = img.width * ratio;
                 const nh = img.height * ratio;
@@ -201,7 +196,6 @@
                 ctx.restore();
             }
 
-            // Site badge
             ctx.fillStyle = '#28a745';
             ctx.beginPath();
             ctx.roundRect(50, 700, 260, 60, 15);
@@ -210,7 +204,6 @@
             ctx.font = 'bold 34px Arial, sans-serif';
             ctx.fillText(siteName, 75, 742);
 
-            // Title text wrapping
             ctx.fillStyle = '#ffffff';
             ctx.font = 'bold 44px Arial, sans-serif';
             const maxWidth = size - 100;
@@ -238,12 +231,10 @@
                 ctx.fillText(line, 50, y);
             }
 
-            // Footer
             ctx.fillStyle = '#94a3b8';
             ctx.font = '28px Arial, sans-serif';
             ctx.fillText('🌐 ' + siteUrl, 50, size - 40);
 
-            // Download
             const link = document.createElement('a');
             link.download = 'instagram-news-' + Date.now() + '.png';
             link.href = canvas.toDataURL('image/png');
@@ -253,12 +244,10 @@
             setTimeout(function() { window.open(ig, '_blank'); }, 1200);
         }
 
-        // Load image with CORS
         const img = new Image();
         img.crossOrigin = 'anonymous';
         img.onload = function() { drawPost(img); };
         img.onerror = function() {
-            // Fallback image
             const fbImg = new Image();
             fbImg.crossOrigin = 'anonymous';
             fbImg.onload = function() { drawPost(fbImg); };
@@ -291,7 +280,7 @@
         </div>
     </div>
     
-        <div class="related-news"><h3>📚 આ પણ વાંચો</h3><ul><li><a href="market-news-5b4f591928f7.html">रक्षा क्षेत्र में भारत की बड़ी छलांग: सोलर इंडस्ट्रीज को मिले 3,400 करोड़ रुपये </a></li><li><a href="market-news-9db54e40f48b.html">शेयर बाजार में आज तेजी के संकेत: वैश्विक दबाव के बावजूद GIFT Nifty ने दी राहत की</a></li><li><a href="market-news-674fe60f9ecb.html">कमजोर वैश्विक संकेतों के बावजूद भारतीय बाजार में हो सकती है सकारात्मक शुरुआत, नि</a></li><li><a href="market-news-ed106298c3e8.html">29 दिसंबर को पेट्रोल-दीज़ल के दाम स्थिर, जानिए आपके शहर में क्या है ईंधन की नई क</a></li><li><a href="market-news-443398f7a097.html">डिविडेंड और शेयर बायबैक की आज है रिकॉर्ड तारीख: केन फिन होम्स और वेदांता लिमिटेड</a></li></ul></div>
+        <div class="related-news"><h3>📚 આ પણ વાંચો</h3><ul><li><a href="market-news-5b4f591928f7.html">रक्षा क्षेत्र में भारत की बड़ी छलांग: सोलर इंडस्ट्रीज को मिले 3,400 करोड़ रुपये </a></li><li><a href="market-news-9db54e40f48b.html">शेयर बाजार में आज तेजी के संकेत: वैश्विक दबाव के बावजूद GIFT Nifty ने दी राहत की</a></li><li><a href="market-news-674fe60f9ecb.html">कमजोर वैश्विक संकेतों के बावजूद भारतीय बाजार में हो सकती है सकारात्मक शुरुआत, नि</a></li><li><a href="market-news-ef669127e3da.html">वर्ष 2027 में भी मजबूत बनी रहेगी भारत की आर्थिक रफ्तार, पूंजीगत व्यय और निर्यात </a></li><li><a href="market-news-dc40b3722bef.html">भारत के तीन नए व्यापार समझौतों से बदली तस्वीर: जानिए कैसे फ़ैक्ट्री फ़्लोर पर गू</a></li></ul></div>
 
         <footer>
             <p>© 2026 भारत न्यूज़. All rights reserved.</p>
