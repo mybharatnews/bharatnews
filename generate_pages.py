@@ -124,13 +124,11 @@ def generate_copy_go_button(title, page_url, image_url):
 
         const caption = "📰 " + title + "\\n\\n🔗 पूरी खबर: " + url + "\\n\\n📊 " + siteName + "\\n🌐 " + siteUrl + "\\n💬 WhatsApp: " + wa + "\\n📢 Telegram: " + tg + "\\n\\n#ShareMarket #Nifty #Sensex #Instagram #News";
 
-        // Copy caption
         if (navigator.clipboard) {{ navigator.clipboard.writeText(caption); }}
         else {{ const t=document.createElement('textarea'); t.value=caption; document.body.appendChild(t); t.select(); document.execCommand('copy'); document.body.removeChild(t); }}
 
         document.getElementById('copy-status').innerHTML = '<span style="color: #dc2743;">⏳ Instagram ફોટો બની રહ્યો છે...</span>';
 
-        // Create canvas
         const canvas = document.createElement('canvas');
         const size = 1080;
         canvas.width = size;
@@ -138,14 +136,12 @@ def generate_copy_go_button(title, page_url, image_url):
         const ctx = canvas.getContext('2d');
 
         function drawPost(img) {{
-            // Background gradient
             const grad = ctx.createLinearGradient(0, 0, size, size);
             grad.addColorStop(0, '#0f172a');
             grad.addColorStop(1, '#1e293b');
             ctx.fillStyle = grad;
             ctx.fillRect(0, 0, size, size);
 
-            // Draw image area (top half with rounded corners style)
             if (img) {{
                 const imgSize = 620;
                 const imgX = (size - imgSize) / 2;
@@ -154,7 +150,6 @@ def generate_copy_go_button(title, page_url, image_url):
                 ctx.beginPath();
                 ctx.roundRect(imgX, imgY, imgSize, imgSize, 30);
                 ctx.clip();
-                // Cover fit
                 const ratio = Math.max(imgSize / img.width, imgSize / img.height);
                 const nw = img.width * ratio;
                 const nh = img.height * ratio;
@@ -164,7 +159,6 @@ def generate_copy_go_button(title, page_url, image_url):
                 ctx.restore();
             }}
 
-            // Site badge
             ctx.fillStyle = '#28a745';
             ctx.beginPath();
             ctx.roundRect(50, 700, 260, 60, 15);
@@ -173,7 +167,6 @@ def generate_copy_go_button(title, page_url, image_url):
             ctx.font = 'bold 34px Arial, sans-serif';
             ctx.fillText(siteName, 75, 742);
 
-            // Title text wrapping
             ctx.fillStyle = '#ffffff';
             ctx.font = 'bold 44px Arial, sans-serif';
             const maxWidth = size - 100;
@@ -201,12 +194,10 @@ def generate_copy_go_button(title, page_url, image_url):
                 ctx.fillText(line, 50, y);
             }}
 
-            // Footer
             ctx.fillStyle = '#94a3b8';
             ctx.font = '28px Arial, sans-serif';
             ctx.fillText('🌐 ' + siteUrl, 50, size - 40);
 
-            // Download
             const link = document.createElement('a');
             link.download = 'instagram-news-' + Date.now() + '.png';
             link.href = canvas.toDataURL('image/png');
@@ -216,12 +207,10 @@ def generate_copy_go_button(title, page_url, image_url):
             setTimeout(function() {{ window.open(ig, '_blank'); }}, 1200);
         }}
 
-        // Load image with CORS
         const img = new Image();
         img.crossOrigin = 'anonymous';
         img.onload = function() {{ drawPost(img); }};
         img.onerror = function() {{
-            // Fallback image
             const fbImg = new Image();
             fbImg.crossOrigin = 'anonymous';
             fbImg.onload = function() {{ drawPost(fbImg); }};
@@ -315,20 +304,33 @@ def generate_article_page(news_item, index, all_news):
     title_lower = title.lower()
     summary_lower = summary.lower()
 
-    # ✅ કેટેગરી નક્કી કરો (title અને summary માંથી)
-    if any(k in title_lower or k in summary_lower for k in ["share", "stock", "market", "sensex", "nifty", "ipo", "mutual fund", "શેર", "બજાર"]):
+    # ✅ કેટેગરી નક્કી કરો (બધા keywords એકસાથે અપડેટ કરેલા)
+    if any(k in title_lower or k in summary_lower for k in [
+        "share", "stock", "market", "sensex", "nifty", "ipo", "mutual fund",
+        "defense", "defence", "export", "import", "trade", "manufacturing",
+        "શેર", "બજાર", "રક્ષા", "નિર્યાત", "આયાત", "વેપાર", "ઉત્પાદન"
+    ]):
         category = "share_market"
-    elif any(k in title_lower or k in summary_lower for k in ["bank", "rbi", "loan", "insurance", "બેંક", "લોન", "વીમો"]):
+    elif any(k in title_lower or k in summary_lower for k in [
+        "bank", "rbi", "loan", "insurance", "finance",
+        "બેંક", "લોન", "વીમો", "ફાઇનાન્સ"
+    ]):
         category = "banking"
     elif any(k in title_lower or k in summary_lower for k in [
-        "tech", "ai", "mobile", "iphone", "google", "meta", "electronic", "semiconductor", "manufacturing",
+        "tech", "ai", "mobile", "iphone", "google", "meta", "electronic", "semiconductor",
         "whatsapp", "telegram", "sim", "cyber", "digital", "app", "online", "internet",
         "ટેક", "મોબાઇલ", "ઇલેક્ટ્રોનિક", "સેમીકન્ડક્ટર", "વ્હાટ્સએપ", "ટેલિગ્રામ", "સિમ", "સાઇબર", "ડિજિટલ"
     ]):
         category = "technology"
-    elif any(k in title_lower or k in summary_lower for k in ["politics", "bjp", "congress", "election", "parliament", "રાજકારણ", "ચૂંટણી"]):
+    elif any(k in title_lower or k in summary_lower for k in [
+        "politics", "bjp", "congress", "election", "parliament", "government", "minister",
+        "રાજકારણ", "ચૂંટણી", "સંસદ", "સરકાર", "મંત્રી", "નેતા"
+    ]):
         category = "politics"
-    elif any(k in title_lower or k in summary_lower for k in ["gold", "silver", "petrol", "diesel", "inflation", "trade", "export", "import", "સોનું", "ચાંદી", "પેટ્રોલ", "ડીઝલ", "નિકાસ", "આયાત"]):
+    elif any(k in title_lower or k in summary_lower for k in [
+        "gold", "silver", "petrol", "diesel", "inflation", "crude", "oil",
+        "સોનું", "ચાંદી", "પેટ્રોલ", "ડીઝલ", "મોંઘવારી", "કાચું તેલ"
+    ]):
         category = "commodity"
     else:
         category = "general"
@@ -592,7 +594,7 @@ def generate_article_page(news_item, index, all_news):
             <div class="source-box"><strong>मूल स्रोत:</strong> <a href="{lnk_esc}" target="_blank" rel="nofollow">पूरी न्यूज़ यहाँ पढ़ें →</a></div>
 
             <div style="font-size:12px; color:#888; margin-top:15px; padding:10px; background:#fff8e1; border-left:3px solid #ffc107; border-radius:4px;">
-                ℹ️ <strong>नोट:</strong> यह समाचार AI की सहायता से हिंदी में संक्षिप्त किया गया है और मूल स्रोत पर आधारित है। कृपया पूरी जानकारी के लिए ऊपर दिए मूल स्रोत लिंक पर जाएं।
+                ℹ️ <strong>नोट:</strong> यह समाचार AI की सहायता से हिंदी में संक्षिप्त किया गया है और मूल स्रोत पर आधारित है। કૃપા કરીને પૂરી જાણકારી માટે ઉપર આપેલી મૂળ સ્રોત લિંક પર જાઓ।
             </div>
             
             <a href="../index.html" class="back-btn">← होम पेज पर जाएं</a>
