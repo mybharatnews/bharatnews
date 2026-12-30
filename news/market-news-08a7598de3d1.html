@@ -106,7 +106,7 @@
                 <div style="width:40px; height:40px; background:#28a745; border-radius:50%; display:flex; align-items:center; justify-content:center; color:white; font-weight:bold;">भ</div>
                 <div>
                     <div style="font-weight:600; color:#222;">भारत न्यूज़ टीम</div>
-                    <div style="font-size:12px; color:#777;">સંપાદક: भारत न्यूज़ ડેસ્ક | અપડેટ: 29-12-2026 20:53 IST</div>
+                    <div style="font-size:12px; color:#777;">સંપાદક: भारत न्यूज़ ડેસ્ક | અપડેટ: 30-12-2026 08:16 IST</div>
                 </div>
             </div>
 
@@ -134,7 +134,7 @@
     <div class="copy-go-section">
         <h3>📤 Post to Social Media</h3>
         <button onclick="copyAndGoToFacebook()" class="copy-go-btn">📘 Facebook પર પોસ્ટ કરો (Copy & Go)</button>
-        <button onclick="copyAndGoToInstagram()" class="copy-go-btn" style="background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);">📸 Instagram પર પોસ્ટ કરો (Copy & Go)</button>
+        <button onclick="copyAndGoToInstagram()" class="copy-go-btn" style="background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);">📸 Instagram ફોટો + કેપ્શન બનાવો (Download & Go)</button>
         <div id="copy-status" style="margin-top: 10px; font-size: 14px;"></div>
     </div>
     <script>
@@ -147,14 +147,125 @@
         if (navigator.clipboard) { navigator.clipboard.writeText(caption).then(onDone); }
         else { const t=document.createElement('textarea'); t.value=caption; document.body.appendChild(t); t.select(); document.execCommand('copy'); document.body.removeChild(t); onDone(); }
     }
+
     function copyAndGoToInstagram() {
-        const caption = "📰 " + "घरेलू मोर्चे पर फसल खराब होने के बाद चीनी मिलों ने विदेश का रुख किया, आयात बढ़कर 30 लाख टन तक पहुंचने की उम्मीद" + "\n\n🔗 पूरी खबर: " + "https://mybharatnews.github.io/bharatnews/news/market-news-08a7598de3d1.html" + "\n\n📊 Bharat News Hindi\n🌐 https://mybharatnews.github.io/bharatnews/\n💬 WhatsApp: https://whatsapp.com/channel/0029VbD6VLP6buMSzAGWNE3V\n📢 Telegram: https://t.me/indianews_official\n\n#ShareMarket #Nifty #Sensex #Instagram #News";
-        function onDone() {
-            document.getElementById('copy-status').innerHTML = '<span style="color: #dc2743;">✅ Caption copy થઈ ગયું! Instagram ખોલો...</span>';
-            setTimeout(function() { window.open("https://www.instagram.com/vi_patel_00/", '_blank'); }, 500);
+        const title = "घरेलू मोर्चे पर फसल खराब होने के बाद चीनी मिलों ने विदेश का रुख किया, आयात बढ़कर 30 लाख टन तक पहुंचने की उम्मीद";
+        const url = "https://mybharatnews.github.io/bharatnews/news/market-news-08a7598de3d1.html";
+        const imgSrc = "https://img.etimg.com/photo/msid-137127549,imgsize-125402.cms";
+        const fallbackImg = "https://mybharatnews.github.io/bharatnews/market.jpg";
+        const siteName = "भारत न्यूज़";
+        const siteUrl = "https://mybharatnews.github.io/bharatnews/";
+        const wa = "https://whatsapp.com/channel/0029VbD6VLP6buMSzAGWNE3V";
+        const tg = "https://t.me/indianews_official";
+        const ig = "https://www.instagram.com/vi_patel_00/";
+
+        const caption = "📰 " + title + "\n\n🔗 पूरी खबर: " + url + "\n\n📊 " + siteName + "\n🌐 " + siteUrl + "\n💬 WhatsApp: " + wa + "\n📢 Telegram: " + tg + "\n\n#ShareMarket #Nifty #Sensex #Instagram #News";
+
+        // Copy caption
+        if (navigator.clipboard) { navigator.clipboard.writeText(caption); }
+        else { const t=document.createElement('textarea'); t.value=caption; document.body.appendChild(t); t.select(); document.execCommand('copy'); document.body.removeChild(t); }
+
+        document.getElementById('copy-status').innerHTML = '<span style="color: #dc2743;">⏳ Instagram ફોટો બની રહ્યો છે...</span>';
+
+        // Create canvas
+        const canvas = document.createElement('canvas');
+        const size = 1080;
+        canvas.width = size;
+        canvas.height = size;
+        const ctx = canvas.getContext('2d');
+
+        function drawPost(img) {
+            // Background gradient
+            const grad = ctx.createLinearGradient(0, 0, size, size);
+            grad.addColorStop(0, '#0f172a');
+            grad.addColorStop(1, '#1e293b');
+            ctx.fillStyle = grad;
+            ctx.fillRect(0, 0, size, size);
+
+            // Draw image area (top half with rounded corners style)
+            if (img) {
+                const imgSize = 620;
+                const imgX = (size - imgSize) / 2;
+                const imgY = 50;
+                ctx.save();
+                ctx.beginPath();
+                ctx.roundRect(imgX, imgY, imgSize, imgSize, 30);
+                ctx.clip();
+                // Cover fit
+                const ratio = Math.max(imgSize / img.width, imgSize / img.height);
+                const nw = img.width * ratio;
+                const nh = img.height * ratio;
+                const nx = imgX + (imgSize - nw) / 2;
+                const ny = imgY + (imgSize - nh) / 2;
+                ctx.drawImage(img, nx, ny, nw, nh);
+                ctx.restore();
+            }
+
+            // Site badge
+            ctx.fillStyle = '#28a745';
+            ctx.beginPath();
+            ctx.roundRect(50, 700, 260, 60, 15);
+            ctx.fill();
+            ctx.fillStyle = '#ffffff';
+            ctx.font = 'bold 34px Arial, sans-serif';
+            ctx.fillText(siteName, 75, 742);
+
+            // Title text wrapping
+            ctx.fillStyle = '#ffffff';
+            ctx.font = 'bold 44px Arial, sans-serif';
+            const maxWidth = size - 100;
+            const words = title.split(' ');
+            let line = '';
+            let y = 820;
+            const lineHeight = 58;
+            const maxLines = 4;
+            let lines = 0;
+
+            for (let n = 0; n < words.length; n++) {
+                const testLine = line + words[n] + ' ';
+                const metrics = ctx.measureText(testLine);
+                if (metrics.width > maxWidth && n > 0) {
+                    ctx.fillText(line, 50, y);
+                    line = words[n] + ' ';
+                    y += lineHeight;
+                    lines++;
+                    if (lines >= maxLines) break;
+                } else {
+                    line = testLine;
+                }
+            }
+            if (lines < maxLines) {
+                ctx.fillText(line, 50, y);
+            }
+
+            // Footer
+            ctx.fillStyle = '#94a3b8';
+            ctx.font = '28px Arial, sans-serif';
+            ctx.fillText('🌐 ' + siteUrl, 50, size - 40);
+
+            // Download
+            const link = document.createElement('a');
+            link.download = 'instagram-news-' + Date.now() + '.png';
+            link.href = canvas.toDataURL('image/png');
+            link.click();
+
+            document.getElementById('copy-status').innerHTML = '<span style="color: #dc2743;">✅ ફોટો ડાઉનલોડ થયો + Caption Copy થયો! Instagram ખોલો...</span>';
+            setTimeout(function() { window.open(ig, '_blank'); }, 1200);
         }
-        if (navigator.clipboard) { navigator.clipboard.writeText(caption).then(onDone); }
-        else { const t=document.createElement('textarea'); t.value=caption; document.body.appendChild(t); t.select(); document.execCommand('copy'); document.body.removeChild(t); onDone(); }
+
+        // Load image with CORS
+        const img = new Image();
+        img.crossOrigin = 'anonymous';
+        img.onload = function() { drawPost(img); };
+        img.onerror = function() {
+            // Fallback image
+            const fbImg = new Image();
+            fbImg.crossOrigin = 'anonymous';
+            fbImg.onload = function() { drawPost(fbImg); };
+            fbImg.onerror = function() { drawPost(null); };
+            fbImg.src = fallbackImg;
+        };
+        img.src = imgSrc;
     }
     </script>
     
