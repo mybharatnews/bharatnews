@@ -1,8 +1,80 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
   <url>
+    <loc>https://mybharatnews.github.io/bharatnews/news/market-news-bd7bb4bcbbad.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <news:news>
+      <news:publication><news:name>भारत न्यूज़</news:name><news:language>hi</news:language></news:publication>
+      <news:publication_date>2026-12-31T15:04:00+05:30</news:publication_date>
+      <news:title>भारतीय रेलवे का बड़ा कदम: 15 जनवरी से 8 शहरों में शुरू होगी डोर-टू-डोर पार्सल सेवा, ऐसे करें ऑनलाइन बुकिंग</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://mybharatnews.github.io/bharatnews/news/market-news-3b95f2a82ddc.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <news:news>
+      <news:publication><news:name>भारत न्यूज़</news:name><news:language>hi</news:language></news:publication>
+      <news:publication_date>2026-12-31T12:52:00+05:30</news:publication_date>
+      <news:title>डच बैंकों पर मंडराया बड़ा खतरा: सेंट्रल बैंक की चेतावनी, साइबर हमलों में बेतहाशा बढ़ोतरी</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://mybharatnews.github.io/bharatnews/news/market-news-81bdf42958e9.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <news:news>
+      <news:publication><news:name>भारत न्यूज़</news:name><news:language>hi</news:language></news:publication>
+      <news:publication_date>2026-12-31T11:13:00+05:30</news:publication_date>
+      <news:title>इटली में साइबर हमले से हड़कंप: ब्रुनेलो कुसिनेली को मिला फिरौती का संदेश, छुट्टियों के बीच डिजिटल सेवाएं सस्पे</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://mybharatnews.github.io/bharatnews/news/market-news-825049d5ee2f.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <news:news>
+      <news:publication><news:name>भारत न्यूज़</news:name><news:language>hi</news:language></news:publication>
+      <news:publication_date>2026-12-31T11:05:00+05:30</news:publication_date>
+      <news:title>लेन्सकार्ट की नई जापानी हनीकॉम्ब लेंस तकनीक भारत में लॉन्च: मात्र 5,000 रुपये में रात में गाड़ी चलाना और स्क्र</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://mybharatnews.github.io/bharatnews/news/market-news-2c59bd2ab47e.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <news:news>
+      <news:publication><news:name>भारत न्यूज़</news:name><news:language>hi</news:language></news:publication>
+      <news:publication_date>2026-12-31T04:21:00+05:30</news:publication_date>
+      <news:title>कैलिफोर्निया में सोशल मीडिया कंपनियों को बड़ा झटका, कोर्ट ने बच्चों की सुरक्षा से जुड़े कानून पर रोक लगाने से </news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://mybharatnews.github.io/bharatnews/news/market-news-f14f1eb0f75c.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <news:news>
+      <news:publication><news:name>भारत न्यूज़</news:name><news:language>hi</news:language></news:publication>
+      <news:publication_date>2026-12-31T02:09:00+05:30</news:publication_date>
+      <news:title>सिलिकॉन वैली में एआई सुरक्षा पर बड़ा खतरा: गूगल के बाद अब एंथ्रोपिक को भी हैक करने की हुई थी नाकाम कोशिश</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://mybharatnews.github.io/bharatnews/news/market-news-2c3894588641.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <news:news>
+      <news:publication><news:name>भारत न्यूज़</news:name><news:language>hi</news:language></news:publication>
+      <news:publication_date>2026-12-31T01:53:00+05:30</news:publication_date>
+      <news:title>एलन मस्क का बड़ा दावा: ग्रोक एआई की ट्रेनिंग के सामने एंथ्रोपिक का डेटा ऊंट के मुंह में जीरा</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://mybharatnews.github.io/bharatnews/news/market-news-602568be0c51.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <news:news>
+      <news:publication><news:name>भारत न्यूज़</news:name><news:language>hi</news:language></news:publication>
+      <news:publication_date>2026-12-30T14:00:00+05:30</news:publication_date>
+      <news:title>एंटरप्राइज़ एआई और एआई एजेंट्स का नया दौर: जानिए कैसे बदल रही है कंपनियों की कार्यशैली और भविष्य</news:title>
+    </news:news>
+  </url>
+  <url>
     <loc>https://mybharatnews.github.io/bharatnews/news/market-news-9037d3ce6acc.html</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <news:news>
       <news:publication><news:name>भारत न्यूज़</news:name><news:language>hi</news:language></news:publication>
       <news:publication_date>2026-12-31T15:53:00+05:30</news:publication_date>
@@ -11,7 +83,7 @@
   </url>
   <url>
     <loc>https://mybharatnews.github.io/bharatnews/news/market-news-02cc93fc31c7.html</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <news:news>
       <news:publication><news:name>भारत न्यूज़</news:name><news:language>hi</news:language></news:publication>
       <news:publication_date>2026-12-31T15:52:00+05:30</news:publication_date>
@@ -20,7 +92,7 @@
   </url>
   <url>
     <loc>https://mybharatnews.github.io/bharatnews/news/market-news-48b2e3812a15.html</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <news:news>
       <news:publication><news:name>भारत न्यूज़</news:name><news:language>hi</news:language></news:publication>
       <news:publication_date>2026-12-31T15:43:00+05:30</news:publication_date>
@@ -29,7 +101,7 @@
   </url>
   <url>
     <loc>https://mybharatnews.github.io/bharatnews/news/market-news-f89fe8171bfe.html</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <news:news>
       <news:publication><news:name>भारत न्यूज़</news:name><news:language>hi</news:language></news:publication>
       <news:publication_date>2026-12-31T11:15:00+05:30</news:publication_date>
@@ -38,7 +110,7 @@
   </url>
   <url>
     <loc>https://mybharatnews.github.io/bharatnews/news/market-news-b0a77621be76.html</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <news:news>
       <news:publication><news:name>भारत न्यूज़</news:name><news:language>hi</news:language></news:publication>
       <news:publication_date>2026-12-31T10:51:00+05:30</news:publication_date>
@@ -47,7 +119,7 @@
   </url>
   <url>
     <loc>https://mybharatnews.github.io/bharatnews/news/market-news-c817e65ecc34.html</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <news:news>
       <news:publication><news:name>भारत न्यूज़</news:name><news:language>hi</news:language></news:publication>
       <news:publication_date>2026-12-31T09:45:00+05:30</news:publication_date>
@@ -56,7 +128,7 @@
   </url>
   <url>
     <loc>https://mybharatnews.github.io/bharatnews/news/market-news-a89bcb5b48b3.html</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <news:news>
       <news:publication><news:name>भारत न्यूज़</news:name><news:language>hi</news:language></news:publication>
       <news:publication_date>2026-12-31T08:43:00+05:30</news:publication_date>
@@ -65,7 +137,7 @@
   </url>
   <url>
     <loc>https://mybharatnews.github.io/bharatnews/news/market-news-81edd1dbc44b.html</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <news:news>
       <news:publication><news:name>भारत न्यूज़</news:name><news:language>hi</news:language></news:publication>
       <news:publication_date>2026-12-31T14:34:00+05:30</news:publication_date>
@@ -74,7 +146,7 @@
   </url>
   <url>
     <loc>https://mybharatnews.github.io/bharatnews/news/market-news-5b23a063acbf.html</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <news:news>
       <news:publication><news:name>भारत न्यूज़</news:name><news:language>hi</news:language></news:publication>
       <news:publication_date>2026-12-31T13:32:00+05:30</news:publication_date>
@@ -83,7 +155,7 @@
   </url>
   <url>
     <loc>https://mybharatnews.github.io/bharatnews/news/market-news-d57357fac496.html</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <news:news>
       <news:publication><news:name>भारत न्यूज़</news:name><news:language>hi</news:language></news:publication>
       <news:publication_date>2026-12-31T08:50:00+05:30</news:publication_date>
@@ -92,7 +164,7 @@
   </url>
   <url>
     <loc>https://mybharatnews.github.io/bharatnews/news/market-news-fd7fdec73f12.html</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <news:news>
       <news:publication><news:name>भारत न्यूज़</news:name><news:language>hi</news:language></news:publication>
       <news:publication_date>2026-12-31T02:57:00+05:30</news:publication_date>
@@ -101,7 +173,7 @@
   </url>
   <url>
     <loc>https://mybharatnews.github.io/bharatnews/news/market-news-a944c3d1a95e.html</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <news:news>
       <news:publication><news:name>भारत न्यूज़</news:name><news:language>hi</news:language></news:publication>
       <news:publication_date>2026-12-30T09:52:00+05:30</news:publication_date>
@@ -110,7 +182,7 @@
   </url>
   <url>
     <loc>https://mybharatnews.github.io/bharatnews/news/market-news-7c705ad883e4.html</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <news:news>
       <news:publication><news:name>भारत न्यूज़</news:name><news:language>hi</news:language></news:publication>
       <news:publication_date>2026-12-31T09:01:00+05:30</news:publication_date>
@@ -119,7 +191,7 @@
   </url>
   <url>
     <loc>https://mybharatnews.github.io/bharatnews/news/market-news-52056b86239b.html</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <news:news>
       <news:publication><news:name>भारत न्यूज़</news:name><news:language>hi</news:language></news:publication>
       <news:publication_date>2026-12-31T08:30:00+05:30</news:publication_date>
@@ -128,7 +200,7 @@
   </url>
   <url>
     <loc>https://mybharatnews.github.io/bharatnews/news/market-news-be5e1763cdc4.html</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <news:news>
       <news:publication><news:name>भारत न्यूज़</news:name><news:language>hi</news:language></news:publication>
       <news:publication_date>2026-12-31T02:19:00+05:30</news:publication_date>
@@ -137,7 +209,7 @@
   </url>
   <url>
     <loc>https://mybharatnews.github.io/bharatnews/news/market-news-652a966e03d0.html</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <news:news>
       <news:publication><news:name>भारत न्यूज़</news:name><news:language>hi</news:language></news:publication>
       <news:publication_date>2026-12-31T02:16:00+05:30</news:publication_date>
@@ -146,7 +218,7 @@
   </url>
   <url>
     <loc>https://mybharatnews.github.io/bharatnews/news/market-news-9ad14f432045.html</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <news:news>
       <news:publication><news:name>भारत न्यूज़</news:name><news:language>hi</news:language></news:publication>
       <news:publication_date>2026-12-31T02:10:00+05:30</news:publication_date>
@@ -155,7 +227,7 @@
   </url>
   <url>
     <loc>https://mybharatnews.github.io/bharatnews/news/market-news-b7bcbe832c82.html</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <news:news>
       <news:publication><news:name>भारत न्यूज़</news:name><news:language>hi</news:language></news:publication>
       <news:publication_date>2026-12-31T02:46:00+05:30</news:publication_date>
@@ -164,7 +236,7 @@
   </url>
   <url>
     <loc>https://mybharatnews.github.io/bharatnews/news/market-news-b4c7c1e84a18.html</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <news:news>
       <news:publication><news:name>भारत न्यूज़</news:name><news:language>hi</news:language></news:publication>
       <news:publication_date>2026-12-31T02:37:00+05:30</news:publication_date>
@@ -173,7 +245,7 @@
   </url>
   <url>
     <loc>https://mybharatnews.github.io/bharatnews/news/market-news-88ba4d8e9a3e.html</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <news:news>
       <news:publication><news:name>भारत न्यूज़</news:name><news:language>hi</news:language></news:publication>
       <news:publication_date>2026-12-30T14:10:00+05:30</news:publication_date>
@@ -182,7 +254,7 @@
   </url>
   <url>
     <loc>https://mybharatnews.github.io/bharatnews/news/market-news-894cdca00a2f.html</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <news:news>
       <news:publication><news:name>भारत न्यूज़</news:name><news:language>hi</news:language></news:publication>
       <news:publication_date>2026-12-30T13:16:00+05:30</news:publication_date>
@@ -191,83 +263,11 @@
   </url>
   <url>
     <loc>https://mybharatnews.github.io/bharatnews/news/market-news-b0ecc3015d54.html</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <news:news>
       <news:publication><news:name>भारत न्यूज़</news:name><news:language>hi</news:language></news:publication>
       <news:publication_date>2026-12-30T12:45:00+05:30</news:publication_date>
       <news:title>मिंट एक्सप्लेनेर: क्या सिम बाइंडिंग से व्हाट्सएप और टेलीग्राम जैसे मैसेजिंग ऐप्स बन जाएंगे ज्यादा सुरक्षित?</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://mybharatnews.github.io/bharatnews/news/market-news-a4dbaf87cedc.html</loc>
-    <lastmod>2026-12-31</lastmod>
-    <news:news>
-      <news:publication><news:name>भारत न्यूज़</news:name><news:language>hi</news:language></news:publication>
-      <news:publication_date>2026-12-30T07:23:00+05:30</news:publication_date>
-      <news:title>नेक्सस और बेसेमर समर्थित मोइनसिंक ने आईपीओ के लिए दाखिल किए शुरुआती दस्तावेज, निवेशकों को मिलेगा बड़ा फायदा</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://mybharatnews.github.io/bharatnews/news/market-news-ed3d21f5583f.html</loc>
-    <lastmod>2026-12-31</lastmod>
-    <news:news>
-      <news:publication><news:name>भारत न्यूज़</news:name><news:language>hi</news:language></news:publication>
-      <news:publication_date>2026-12-30T03:20:00+05:30</news:publication_date>
-      <news:title>ऑरेकल का बड़ा दांव: ओपनएआई की कस्टमाइज्ड &apos;जलापीनो&apos; चिप्स खरीदने के लिए जुटा रही है 16 अरब डॉलर का भारी-भरकम कर</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://mybharatnews.github.io/bharatnews/news/market-news-56ec6260838a.html</loc>
-    <lastmod>2026-12-31</lastmod>
-    <news:news>
-      <news:publication><news:name>भारत न्यूज़</news:name><news:language>hi</news:language></news:publication>
-      <news:publication_date>2026-12-30T09:39:00+05:30</news:publication_date>
-      <news:title>मार्च 2027 में उड़ान भरने को तैयार एयर अयोध्या, अगले 10 वर्षों में 50 विमानों का बेड़ा बनाने और धार्मिक सर्किट</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://mybharatnews.github.io/bharatnews/news/market-news-9faa5bd14cec.html</loc>
-    <lastmod>2026-12-31</lastmod>
-    <news:news>
-      <news:publication><news:name>भारत न्यूज़</news:name><news:language>hi</news:language></news:publication>
-      <news:publication_date>2026-12-30T16:54:00+05:30</news:publication_date>
-      <news:title>आठवें वेतन आयोग से केंद्रीय कर्मचारियों की चमकेगी किस्मत, लेवल 10 के अधिकारियों को मिल सकता है 35,000 रुपये तक</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://mybharatnews.github.io/bharatnews/news/market-news-576808a61b7d.html</loc>
-    <lastmod>2026-12-31</lastmod>
-    <news:news>
-      <news:publication><news:name>भारत न्यूज़</news:name><news:language>hi</news:language></news:publication>
-      <news:publication_date>2026-12-30T16:39:00+05:30</news:publication_date>
-      <news:title>वसीयत के लिए प्रोबेट अब अनिवार्य नहीं, फिर भी बैंक क्यों मांग रहे हैं? जानिए वारिसों के लिए क्या हैं राहत के न</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://mybharatnews.github.io/bharatnews/news/market-news-12c1e264db81.html</loc>
-    <lastmod>2026-12-31</lastmod>
-    <news:news>
-      <news:publication><news:name>भारत न्यूज़</news:name><news:language>hi</news:language></news:publication>
-      <news:publication_date>2026-12-30T16:18:00+05:30</news:publication_date>
-      <news:title>हिमाचल प्रदेश में महिलाओं के खातों में पहुंचे 1500 रुपये: सीएम सुखविंदर सिंह सुखू ने MMAPSP योजना के तहत ट्रां</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://mybharatnews.github.io/bharatnews/news/market-news-96815797a552.html</loc>
-    <lastmod>2026-12-31</lastmod>
-    <news:news>
-      <news:publication><news:name>भारत न्यूज़</news:name><news:language>hi</news:language></news:publication>
-      <news:publication_date>2026-12-30T10:40:00+05:30</news:publication_date>
-      <news:title>वर्ष 2027 में सोने की चाल को लेकर वर्ल्ड गोल्ड काउंसिल की बड़ी चेतावनी, कीमतों में आ सकता है भारी उतार-चढ़ाव</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://mybharatnews.github.io/bharatnews/news/market-news-ce37539be24d.html</loc>
-    <lastmod>2026-12-31</lastmod>
-    <news:news>
-      <news:publication><news:name>भारत न्यूज़</news:name><news:language>hi</news:language></news:publication>
-      <news:publication_date>2026-12-30T09:21:00+05:30</news:publication_date>
-      <news:title>वर्ष 2026 में भारतीय बीमा क्षेत्र में बड़े बदलाव: एफडीआई से लेकर साइबर सुरक्षा और दावों के निपटान तक के नियम ह</news:title>
     </news:news>
   </url>
 </urlset>
