@@ -1,6 +1,33 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
   <url>
+    <loc>https://mybharatnews.github.io/bharatnews/news/market-news-b2ff4393fc2d.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <news:news>
+      <news:publication><news:name>भारत न्यूज़</news:name><news:language>hi</news:language></news:publication>
+      <news:publication_date>2027-01-01T15:33:00+05:30</news:publication_date>
+      <news:title>निर्यातकों के लिए बड़ी राहत की तैयारी: वाणिज्य और कपड़ा मंत्रालय मिलकर ला रहे हैं नई RoDTEP व्यवस्था</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://mybharatnews.github.io/bharatnews/news/market-news-ebaa4ea5cb00.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <news:news>
+      <news:publication><news:name>भारत न्यूज़</news:name><news:language>hi</news:language></news:publication>
+      <news:publication_date>2027-01-01T17:54:00+05:30</news:publication_date>
+      <news:title>पीएनजी कनेक्शन में कोताही पड़ी भारी: टारगेट चूके तो गैस कंपनियों को देना होगा 750 रुपये का तगड़ा जुर्माना</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://mybharatnews.github.io/bharatnews/news/market-news-bcada21248e9.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <news:news>
+      <news:publication><news:name>भारत न्यूज़</news:name><news:language>hi</news:language></news:publication>
+      <news:publication_date>2027-01-01T17:20:00+05:30</news:publication_date>
+      <news:title>अब और भी टिकाऊ होंगे 100 रुपये के नए नोट, जानें 10 और 20 के नोटों में क्या हुआ है खास बदलाव</news:title>
+    </news:news>
+  </url>
+  <url>
     <loc>https://mybharatnews.github.io/bharatnews/news/market-news-17240b009b71.html</loc>
     <lastmod>2027-01-01</lastmod>
     <news:news>
@@ -241,33 +268,6 @@
       <news:publication><news:name>भारत न्यूज़</news:name><news:language>hi</news:language></news:publication>
       <news:publication_date>2026-12-30T14:00:00+05:30</news:publication_date>
       <news:title>एंटरप्राइज़ एआई और एआई एजेंट्स का नया दौर: जानिए कैसे बदल रही है कंपनियों की कार्यशैली और भविष्य</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://mybharatnews.github.io/bharatnews/news/market-news-9037d3ce6acc.html</loc>
-    <lastmod>2027-01-01</lastmod>
-    <news:news>
-      <news:publication><news:name>भारत न्यूज़</news:name><news:language>hi</news:language></news:publication>
-      <news:publication_date>2026-12-31T15:53:00+05:30</news:publication_date>
-      <news:title>बैंक ऑफ इंडिया का बड़ा फैसला: 1 जनवरी से बंद हो सकते हैं आपके पुराने चेक, तुरंत चेक करें ये जरूरी नियम</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://mybharatnews.github.io/bharatnews/news/market-news-02cc93fc31c7.html</loc>
-    <lastmod>2027-01-01</lastmod>
-    <news:news>
-      <news:publication><news:name>भारत न्यूज़</news:name><news:language>hi</news:language></news:publication>
-      <news:publication_date>2026-12-31T15:52:00+05:30</news:publication_date>
-      <news:title>8वां वेतन आयोग 2027: केंद्रीय कर्मचारियों और पेंशनभोगियों की सैलरी, पेंशन और एरियर पर क्या होगी बड़ी सौगात, जा</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://mybharatnews.github.io/bharatnews/news/market-news-48b2e3812a15.html</loc>
-    <lastmod>2027-01-01</lastmod>
-    <news:news>
-      <news:publication><news:name>भारत न्यूज़</news:name><news:language>hi</news:language></news:publication>
-      <news:publication_date>2026-12-31T15:43:00+05:30</news:publication_date>
-      <news:title>आरबीआई की वित्तीय स्थिरता रिपोर्ट ने बढ़ाई चिंता: क्या साल 2027 में और महंगे हो जाएंगे कर्ज?</news:title>
     </news:news>
   </url>
 </urlset>
