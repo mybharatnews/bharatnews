@@ -1,6 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
   <url>
+    <loc>https://mybharatnews.github.io/bharatnews/news/market-news-afff607e9ef1.html</loc>
+    <lastmod>2027-01-02</lastmod>
+    <news:news>
+      <news:publication><news:name>भारत न्यूज़</news:name><news:language>hi</news:language></news:publication>
+      <news:publication_date>2027-01-02T07:55:00+05:30</news:publication_date>
+      <news:title>दिल्ली विकास प्राधिकरण का बड़ा कमाल: अप्रैल से दिसंबर 2026 के बीच बिके 12,310 फ्लैट, बिक्री में 73 प्रतिशत की </news:title>
+    </news:news>
+  </url>
+  <url>
     <loc>https://mybharatnews.github.io/bharatnews/news/market-news-df8565692aba.html</loc>
     <lastmod>2027-01-02</lastmod>
     <news:news>
@@ -259,15 +268,6 @@
       <news:publication><news:name>भारत न्यूज़</news:name><news:language>hi</news:language></news:publication>
       <news:publication_date>2027-01-01T04:40:00+05:30</news:publication_date>
       <news:title>भारत में रेडिट का धमाकेदार आगाज: पहले ही साल में की 10 करोड़ से ज्यादा की कमाई, घाटे में भी आई भारी कमी</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://mybharatnews.github.io/bharatnews/news/market-news-2c49db96dd22.html</loc>
-    <lastmod>2027-01-02</lastmod>
-    <news:news>
-      <news:publication><news:name>भारत न्यूज़</news:name><news:language>hi</news:language></news:publication>
-      <news:publication_date>2027-01-01T01:30:00+05:30</news:publication_date>
-      <news:title>आसमान में टिके रहने की जद्दोजहद: एयर इंडिया, स्पाइसजेट और अकासा एयर ने मांगे 35,500 करोड़ रुपये, विस्तार नहीं </news:title>
     </news:news>
   </url>
 </urlset>
