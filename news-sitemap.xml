@@ -1,6 +1,33 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
   <url>
+    <loc>https://mybharatnews.github.io/bharatnews/news/market-news-4a931ec2b5e4.html</loc>
+    <lastmod>2027-01-02</lastmod>
+    <news:news>
+      <news:publication><news:name>भारत न्यूज़</news:name><news:language>hi</news:language></news:publication>
+      <news:publication_date>2027-01-02T12:50:00+05:30</news:publication_date>
+      <news:title>एयर इंडिया में 7.72 करोड़ रुपये का बड़ा वेतन घोटाला: दो पूर्व कर्मचारियों और उनके पतियों पर कसा शिकंजा, जानिए </news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://mybharatnews.github.io/bharatnews/news/market-news-8422999e001f.html</loc>
+    <lastmod>2027-01-02</lastmod>
+    <news:news>
+      <news:publication><news:name>भारत न्यूज़</news:name><news:language>hi</news:language></news:publication>
+      <news:publication_date>2027-01-02T10:23:00+05:30</news:publication_date>
+      <news:title>क्या आप जानते हैं टाटा समूह की कंपनी ट्रेंट के पास है फैशन ब्रांड ज़ारा की हिस्सेदारी, जानिए कैसे जुड़ा है दोन</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://mybharatnews.github.io/bharatnews/news/market-news-ed20a3a09eee.html</loc>
+    <lastmod>2027-01-02</lastmod>
+    <news:news>
+      <news:publication><news:name>भारत न्यूज़</news:name><news:language>hi</news:language></news:publication>
+      <news:publication_date>2027-01-02T09:28:00+05:30</news:publication_date>
+      <news:title>हारोड्स लंदन स्टोर से हटा रहा है विवादित मालिक मोहम्मद अल फayed की मूर्तियां, एस्केलेटर भी हटेंगे</news:title>
+    </news:news>
+  </url>
+  <url>
     <loc>https://mybharatnews.github.io/bharatnews/news/market-news-afff607e9ef1.html</loc>
     <lastmod>2027-01-02</lastmod>
     <news:news>
@@ -241,33 +268,6 @@
       <news:publication><news:name>भारत न्यूज़</news:name><news:language>hi</news:language></news:publication>
       <news:publication_date>2026-12-31T07:48:00+05:30</news:publication_date>
       <news:title>वर्ष 2026 में भारत ने बुनियादी ढांचे में रचा नया इतिहास: देश की तस्वीर बदलने वाली 10 सबसे बड़ी विकास परियोजनाए</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://mybharatnews.github.io/bharatnews/news/market-news-f929b6312541.html</loc>
-    <lastmod>2027-01-02</lastmod>
-    <news:news>
-      <news:publication><news:name>भारत न्यूज़</news:name><news:language>hi</news:language></news:publication>
-      <news:publication_date>2027-01-01T09:34:00+05:30</news:publication_date>
-      <news:title>बैटरी पैक की कीमतें बढ़ने से बिजली दरों में हो सकता है बड़ा इजाफा, ऊर्जा क्षेत्र पर मंडराया संकट</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://mybharatnews.github.io/bharatnews/news/market-news-30aaa85aa67c.html</loc>
-    <lastmod>2027-01-02</lastmod>
-    <news:news>
-      <news:publication><news:name>भारत न्यूज़</news:name><news:language>hi</news:language></news:publication>
-      <news:publication_date>2027-01-01T08:42:00+05:30</news:publication_date>
-      <news:title>बैंक ऑफ महाराष्ट्र की बड़ी लापरवाही: वेतन खाते में जमा होने के बावजूद कर्मचारियों के खाते में दिखा शून्य बैलें</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://mybharatnews.github.io/bharatnews/news/market-news-997955293fc9.html</loc>
-    <lastmod>2027-01-02</lastmod>
-    <news:news>
-      <news:publication><news:name>भारत न्यूज़</news:name><news:language>hi</news:language></news:publication>
-      <news:publication_date>2027-01-01T04:40:00+05:30</news:publication_date>
-      <news:title>भारत में रेडिट का धमाकेदार आगाज: पहले ही साल में की 10 करोड़ से ज्यादा की कमाई, घाटे में भी आई भारी कमी</news:title>
     </news:news>
   </url>
 </urlset>
